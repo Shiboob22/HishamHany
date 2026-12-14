@@ -1,30 +1,37 @@
 import type { Metadata } from 'next'
-import { Bodoni_Moda, Spline_Sans_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
 import { SITE, SITE_URL, personJsonLd } from '@/lib/site'
 import { LOAD } from '@/animations/tokens'
 import { SettingsProvider } from '@/components/SettingsProvider'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
+// Fonts are self-hosted (latin variable woff2 from Google Fonts, OFL) so the
+// build never fetches from Google: a bad Google response once failed a
+// production build inside next/font/google.
+
 // Display face — high-contrast didone for the editorial headlines.
-const bodoni = Bodoni_Moda({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
+const bodoni = localFont({
+  src: [
+    { path: './fonts/BodoniModa.woff2', weight: '400 700', style: 'normal' },
+    { path: './fonts/BodoniModa-Italic.woff2', weight: '400 700', style: 'italic' },
+  ],
   variable: '--font-serif',
   display: 'swap',
-  // Bodoni Moda has no fallback-metric override data in next/font — disable the
-  // automatic adjustment (and its noisy warning); `display: swap` still applies.
+  // No fallback-metric override for Bodoni; `display: swap` still applies.
   adjustFontFallback: false,
 })
 
 // Label / body face — a monospaced grotesque for the atelier captions.
-const splineMono = Spline_Sans_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
+const splineMono = localFont({
+  src: [
+    { path: './fonts/SplineSansMono.woff2', weight: '400 600', style: 'normal' },
+    { path: './fonts/SplineSansMono-Italic.woff2', weight: '400 600', style: 'italic' },
+  ],
   variable: '--font-mono',
   display: 'swap',
+  // The default Arial metric override would be wrong for a monospace face.
+  adjustFontFallback: false,
 })
 
 /**
