@@ -1,7 +1,7 @@
 'use client'
 
 import { Fragment, useEffect, useRef } from 'react'
-import Image from 'next/image'
+import { getImageProps } from 'next/image'
 import Link from 'next/link'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -17,6 +17,8 @@ import type { Work } from './Editorial'
  *   scale     [from, to]
  *   opacity   [from, to]   (start below 1 for planes that should reveal, e.g. light)
  *   x         [from, to] xPercent, optional
+ *   mobileSrc portrait re-crop (750x1334) used on portrait screens, optional.
+ *             Crop each plane on its own offset so near planes still frame the subject.
  *
  * Near planes travel and grow the most; far planes barely move. That spread IS the depth.
  * ─────────────────────────────────────────────────────────────────────────── */
@@ -29,15 +31,16 @@ export type Layer = {
   scale: [number, number]
   opacity: [number, number]
   x?: [number, number]
+  mobileSrc?: string
 }
 
 const DIR = '/images/monograph/stage'
 
 export const LAYERS: Layer[] = [
-  { src: `${DIR}/far.webp`, alt: '', depth: 0, initialY: 0, targetY: -2, scale: [1.02, 1.06], opacity: [1, 1] },
-  { src: `${DIR}/mid.webp`, alt: '', depth: 0.3, initialY: 0, targetY: -3, scale: [1.02, 1.1], opacity: [1, 1] },
+  { src: `${DIR}/far.webp`, mobileSrc: `${DIR}/far-m.webp`, alt: '', depth: 0, initialY: 0, targetY: -2, scale: [1.02, 1.06], opacity: [1, 1] },
+  { src: `${DIR}/mid.webp`, mobileSrc: `${DIR}/mid-m.webp`, alt: '', depth: 0.3, initialY: 0, targetY: -3, scale: [1.02, 1.1], opacity: [1, 1] },
   {
-    src: `${DIR}/stage.webp`,
+    src: `${DIR}/stage.webp`, mobileSrc: `${DIR}/stage-m.webp`,
     alt: 'A singer on stage before the pyramids at the Binghatti Cairo launch',
     depth: 0.5,
     initialY: 0,
@@ -45,8 +48,8 @@ export const LAYERS: Layer[] = [
     scale: [1.02, 1.16],
     opacity: [1, 1],
   },
-  { src: `${DIR}/crowd.webp`, alt: '', depth: 0.8, initialY: 0, targetY: 26, scale: [1.02, 1.5], opacity: [1, 0] },
-  { src: `${DIR}/hand.webp`, alt: '', depth: 1, initialY: 0, targetY: 22, scale: [1.02, 1.9], opacity: [1, 0], x: [0, -28] },
+  { src: `${DIR}/crowd.webp`, mobileSrc: `${DIR}/crowd-m.webp`, alt: '', depth: 0.8, initialY: 0, targetY: 26, scale: [1.02, 1.5], opacity: [1, 0] },
+  { src: `${DIR}/hand.webp`, mobileSrc: `${DIR}/hand-m.webp`, alt: '', depth: 1, initialY: 0, targetY: 22, scale: [1.02, 1.9], opacity: [1, 0], x: [0, -28] },
 ]
 
 /** The headline is placed directly after this layer index, so every nearer plane passes in front of it. */
@@ -111,9 +114,7 @@ export default function HeroStage({ tile }: { tile: Work }) {
         <div className="ed-hero-stage">
           {LAYERS.map((L, i) => (
             <Fragment key={L.src}>
-              <div className="ed-layer">
-                <Image src={L.src} alt={L.alt} fill priority={i < 3} sizes="100vw" quality={80} />
-              </div>
+              <LayerPicture L={L} priority={i < 3} />
               {i === TITLE_AFTER && (
                 <h1 className="ed-hero-title">
                   Hisham <em>Hany</em>
@@ -145,5 +146,19 @@ export default function HeroStage({ tile }: { tile: Work }) {
         </div>
       </div>
     </section>
+  )
+}
+
+// Art direction: next/image has no <picture> mode, so build both srcsets with getImageProps.
+function LayerPicture({ L, priority }: { L: Layer; priority: boolean }) {
+  const common = { alt: L.alt, sizes: '100vw', quality: 80, priority }
+  const { props: wide } = getImageProps({ ...common, src: L.src, width: 2000, height: 1334 })
+  const portrait = L.mobileSrc && getImageProps({ ...common, src: L.mobileSrc, width: 750, height: 1334 }).props.srcSet
+  return (
+    <picture className="ed-layer">
+      {portrait && <source media="(orientation: portrait)" srcSet={portrait} sizes="100vw" />}
+      {/* eslint-disable-next-line jsx-a11y/alt-text -- alt comes from getImageProps */}
+      <img {...wide} />
+    </picture>
   )
 }

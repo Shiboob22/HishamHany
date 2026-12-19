@@ -84,7 +84,8 @@
 .ed-hero-bone { position: absolute; inset: 0; background: var(--e-bone); opacity: 0; }
 .ed-hero-stage { position: absolute; inset: 0; background: #000; color: var(--e-bone); will-change: clip-path; }
 .ed-layer { position: absolute; inset: 0; will-change: transform, opacity; transform: scale(1.02); }
-.ed-layer img { object-fit: cover; }
+.ed-layer { display: block; }
+.ed-layer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* Marker for the header: active from 86% of the stage's travel, when the bone ground is up. */
 .ed-hero-tone { position: absolute; inset: calc((100% - 100svh) * 0.86) 0 0; pointer-events: none; }
 .ed-hero:not(.is-live) .ed-hero-tone { display: none; }
@@ -111,6 +112,9 @@
   /* Scrim only behind the line of copy, not the frame. */
   padding: 1rem 0 0;
   background: linear-gradient(to top, rgb(0 0 0 / 0.55), transparent);
+}
+@media (orientation: portrait) {
+  .ed-hero-copy { padding-top: 4rem; background: linear-gradient(to top, rgb(0 0 0 / 0.8) 40%, transparent); }
 }
 @media (min-width: 768px) {
   .ed-hero-copy { inset: auto 2.5rem 2.5rem; flex-direction: row; justify-content: space-between; align-items: end; }
