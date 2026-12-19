@@ -10,7 +10,8 @@
 3. **Energy:** loud at the very start (crowd rushing past), calm through the collection, a small lift at the case-study pan, quiet at the close.
 4. **Feeling:** pulled in → oriented → curious → absorbed → trust → resolved. The moment to remember: walking through the crowd until the stage stands still and hangs on the wall as a print.
 5. **The new thing:** a contact strip along the bottom of the page whose frames develop from negative to positive as you actually look at each plate. It is the record of what you saw and the way to jump back to it.
-6. **Range:** editorial-catalogue, not premium-minimal: paper ground, black plates, small factual type, one red-orange accent taken from the stage lights.
+6. **Range:** owner revision (2026-12-19): "Dark all the way". Night ground on every page, matching the concert hero; one warm gold accent taken from the stage lights and the Skyrise model; small factual type.
+   **Scope:** owner revision: "All six, fully". Home, contents, case study, about, services and contact are all rebuilt to the gallery grammar.
 7. **Structure:** distinct objects in a collection (gallery / catalog grammar), not one unbroken world.
 8. **Assets:** owner's photographs plus the layered concert scene. Nothing generated.
 
