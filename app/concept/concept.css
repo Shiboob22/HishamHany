@@ -12,7 +12,7 @@
 .cx-hud i { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: #fff; transform-origin: left; transform: scaleX(0); }
 
 /* 1 Hero */
-.cx-hero { position: relative; height: 100vh; display: grid; place-items: center; overflow: hidden; }
+.cx-hero { position: relative; height: 100svh; display: grid; place-items: center; overflow: hidden; }
 .cx-aperture { position: absolute; inset: 0; clip-path: inset(34% 38% 34% 38%); }
 .cx-aperture::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgb(var(--ink-rgb) / 0.7)); }
 .cx-name { position: relative; z-index: 2; display: flex; gap: 32vw; font-size: clamp(3rem, 7.6vw, 9rem); line-height: 1; mix-blend-mode: difference; color: #fff; }
@@ -26,7 +26,7 @@
 .cx-statement-text { font-family: var(--font-serif), serif; font-size: clamp(2rem, 5.2vw, 5.5rem); line-height: 1.08; letter-spacing: -0.03em; max-width: 18ch; }
 
 /* 3 Reel */
-.cx-reel { height: 100vh; overflow: hidden; display: flex; align-items: center; }
+.cx-reel { height: 100svh; overflow: hidden; display: flex; align-items: center; }
 .cx-reel-track { display: flex; gap: 4vw; padding: 0 8vw; align-items: center; width: max-content; }
 .cx-reel-intro { width: 34vw; flex: none; }
 .cx-reel-intro h2 { font-size: clamp(2.5rem, 6vw, 6.5rem); line-height: 1; }
@@ -40,7 +40,7 @@
 .cx-frame figcaption span:last-child { opacity: 0.55; }
 
 /* 4 Zoom grid */
-.cx-zoom { position: relative; height: 100vh; overflow: hidden; display: grid; place-items: center; }
+.cx-zoom { position: relative; height: 100svh; overflow: hidden; display: grid; place-items: center; }
 .cx-grid { display: grid; grid-template-columns: repeat(3, 26vw); grid-template-rows: repeat(3, 26vh); gap: 2vw; }
 .cx-tile { overflow: hidden; }
 .cx-tile.is-center { position: relative; z-index: 2; }
@@ -58,7 +58,7 @@
 .cx-card p { align-self: end; max-width: 34ch; font-size: 0.95rem; line-height: 1.7; }
 
 /* 6 End */
-.cx-end { position: relative; height: 100vh; overflow: hidden; }
+.cx-end { position: relative; height: 100svh; overflow: hidden; }
 .cx-iris { position: absolute; inset: 0; clip-path: circle(75% at 50% 50%); }
 .cx-iris img { object-position: center 25%; filter: grayscale(1) contrast(1.05); }
 .cx-end-copy { position: absolute; z-index: 2; left: 0; right: 0; bottom: 8vh; text-align: center; color: var(--paper); }
@@ -66,8 +66,23 @@
 .cx-end-copy a { display: inline-block; padding: 14px 28px; border: 1px solid currentColor; font-size: 0.6875rem; letter-spacing: 0.25em; text-transform: uppercase; }
 
 @media (max-width: 768px) {
-  .cx-name { gap: 6vw; flex-direction: column; align-items: center; }
-  .cx-reel-intro, .cx-frame { width: 78vw; }
-  .cx-card { grid-template-columns: 1fr; }
+  /* Portrait: frame sits between the two words instead of under them. */
+  .cx-aperture { clip-path: inset(30% 16% 30% 16%); }
+  .cx-name { flex-direction: column; align-items: center; gap: 44svh; font-size: clamp(2.75rem, 15vw, 5rem); }
+  .cx-hero-meta { bottom: 56px; font-size: 0.5625rem; }
   .cx-hero-meta span:nth-child(2) { display: none; }
+  .cx-hero-caption { bottom: 56px; padding: 0 24px; font-size: 0.625rem; line-height: 1.8; }
+  .cx-statement { min-height: 0; padding: 22svh 7vw 18svh; }
+  .cx-reel-track { gap: 6vw; padding: 0 7vw; }
+  .cx-reel-intro, .cx-frame { width: 80vw; }
+  .cx-frame:nth-child(even), .cx-frame:nth-child(odd) { margin: 0; }
+  .cx-frame-img { height: 56svh; }
+  .cx-frame figcaption { grid-template-columns: 2rem 1fr auto; font-size: 0.5625rem; letter-spacing: 0.15em; }
+  .cx-zoom-title { left: 7vw; bottom: 12svh; }
+  .cx-process { padding: 14svh 5vw 20svh; }
+  .cx-card { height: 58svh; padding: 8vw; grid-template-columns: 1fr; }
+  .cx-card h3 { font-size: clamp(3rem, 17vw, 5rem); }
+  .cx-card p { font-size: 0.8125rem; }
+  .cx-end-copy { padding: 0 6vw; }
+  .cx-hud { padding: 12px 16px; font-size: 0.5rem; letter-spacing: 0.2em; }
 }

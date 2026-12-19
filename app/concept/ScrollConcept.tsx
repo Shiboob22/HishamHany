@@ -46,6 +46,8 @@ export default function ScrollConcept() {
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger)
+    // Mobile address-bar show/hide resizes the viewport; don't re-measure pins on it.
+    ScrollTrigger.config({ ignoreMobileResize: true })
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduced) return
 
@@ -67,17 +69,6 @@ export default function ScrollConcept() {
           if (bar) bar.style.transform = `scaleX(${s.progress})`
         },
       })
-      gsap.utils.toArray<HTMLElement>('[data-chapter]').forEach((el) => {
-        ScrollTrigger.create({
-          trigger: el,
-          start: 'top center',
-          end: 'bottom center',
-          onToggle: (s) => {
-            if (s.isActive) document.querySelector('[data-hud-label]')!.textContent = el.dataset.chapter!
-          },
-        })
-      })
-
       // 1. Aperture opens: a small frame grows to full bleed, the name splits around it.
       gsap
         .timeline({ scrollTrigger: { trigger: '.cx-hero', start: 'top top', end: '+=200%', scrub: 1, pin: true } })
@@ -139,9 +130,9 @@ export default function ScrollConcept() {
         if (i === cards.length - 1) return
         gsap.to(card, {
           scale: 0.9,
-          opacity: 0.35,
+          filter: 'brightness(0.6)',
           ease: 'none',
-          scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 20%', scrub: true },
+          scrollTrigger: { trigger: cards[i + 1], start: 'top 55%', end: 'top 15%', scrub: true },
         })
       })
 
@@ -150,6 +141,19 @@ export default function ScrollConcept() {
         .timeline({ scrollTrigger: { trigger: '.cx-end', start: 'top top', end: '+=150%', scrub: 1, pin: true } })
         .fromTo('.cx-iris', { clipPath: 'circle(75% at 50% 50%)' }, { clipPath: 'circle(17% at 50% 30%)', ease: 'none' }, 0)
         .fromTo('.cx-end-copy', { opacity: 0, y: 50 }, { opacity: 1, y: 0 }, 0.5)
+
+      // Created after the pins so their start/end include pin spacing.
+      gsap.utils.toArray<HTMLElement>('[data-chapter]').forEach((el) => {
+        const spacer = el.parentElement?.classList.contains('pin-spacer') ? el.parentElement : el
+        ScrollTrigger.create({
+          trigger: spacer,
+          start: 'top center',
+          end: 'bottom center',
+          onToggle: (s) => {
+            if (s.isActive) document.querySelector('[data-hud-label]')!.textContent = el.dataset.chapter!
+          },
+        })
+      })
     }, root)
 
     return () => {
