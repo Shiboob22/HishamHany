@@ -61,3 +61,4 @@ If you want to see what a filled-in table looks like, and which shapes tend to
 collide, read `EXAMPLES.md` in the scroll-craft repository. Treat it as
 illustration only: those rows are somebody else's builds and they do **not**
 constrain yours.
+| editorial | Printed chapters (one pin, then flow) | Fixed hairline bar, tone-flips per ground, progress hairline | 5-plane photographic parallax, title between planes | 1 pinned act + 4 flow chapters | Full-screen bone CTA, one mahogany email link | Hero stage clips down into the first works tile | Photographic (Binghatti stage) | 4600 |

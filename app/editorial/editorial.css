@@ -1,0 +1,151 @@
+/* Editorial concept. Four colours, fixed roles:
+   bone + midnight carry all type (7:1). Olive is hairlines only (fails AA as text on both grounds).
+   Mahogany is the one CTA and the active nav state, always ≥24px on bone (3.5:1, large-text AA). */
+.ed {
+  --e-bone: #dfd7c5;
+  --e-midnight: #00495b;
+  --e-olive: #686d59;
+  --e-mahogany: #be4c00;
+  --e-bone-line: rgb(223 215 197 / 0.25);
+  --e-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--e-bone);
+  color: var(--e-midnight);
+  font-family: var(--font-grotesk), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.ed ::selection { background: var(--e-midnight); color: var(--e-bone); }
+
+.ed-bone { background: var(--e-bone); color: var(--e-midnight); }
+.ed-midnight { background: var(--e-midnight); color: var(--e-bone); }
+
+.ed-display {
+  font-family: var(--font-serif), 'Bodoni Moda', serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-transform: none;
+}
+.ed-display em { font-style: italic; }
+.ed-mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ed-meta { color: var(--e-midnight); }
+.ed-meta-dark { color: var(--e-bone); opacity: 0.85; }
+
+/* ── Header ─────────────────────────────────────────── */
+.ed-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  color: var(--e-bone);
+  transition: color 0.4s var(--e-ease);
+}
+@media (min-width: 768px) { .ed-header { padding: 1.25rem 2.5rem; } }
+.ed-header[data-tone='light'] { color: var(--e-midnight); }
+.ed-progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.ed-nav-link { position: relative; padding-block: 0.75rem; display: inline-block; }
+.ed-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0.45rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s var(--e-ease);
+}
+.ed-nav-link:hover::after, .ed-nav-link[data-active]::after { transform: scaleX(1); transform-origin: left; }
+/* Mahogany only on bone, where it holds; on midnight the active state is the underline alone. */
+.ed-header[data-tone='light'] .ed-nav-link[data-active] { color: var(--e-mahogany); }
+
+.ed a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.ed-skip { position: fixed; left: 1rem; top: -4rem; z-index: 60; padding: 0.75rem 1rem; background: var(--e-midnight); color: var(--e-bone); }
+.ed-skip:focus { top: 1rem; }
+
+/* ── Hero stage ─────────────────────────────────────── */
+.ed-hero { position: relative; height: 100svh; background: #000; }
+.ed-hero.is-live { height: 280svh; }
+.ed-hero-sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.ed-hero-bone { position: absolute; inset: 0; background: var(--e-bone); opacity: 0; }
+.ed-hero-stage { position: absolute; inset: 0; background: #000; color: var(--e-bone); will-change: clip-path; }
+.ed-layer { position: absolute; inset: 0; will-change: transform, opacity; transform: scale(1.02); }
+.ed-layer img { object-fit: cover; }
+/* Marker for the header: active from 86% of the stage's travel, when the bone ground is up. */
+.ed-hero-tone { position: absolute; inset: calc((100% - 100svh) * 0.86) 0 0; pointer-events: none; }
+.ed-hero:not(.is-live) .ed-hero-tone { display: none; }
+
+.ed-hero-title {
+  position: absolute;
+  inset: 13svh 0 auto;
+  text-align: center;
+  font-family: var(--font-serif), serif;
+  font-weight: 400;
+  font-size: clamp(3.75rem, 9vw, 11rem);
+  text-transform: none;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  will-change: transform;
+}
+.ed-hero-title em { font-style: italic; }
+.ed-hero-copy {
+  position: absolute;
+  inset: auto 1.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  /* Scrim only behind the line of copy, not the frame. */
+  padding: 1rem 0 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.55), transparent);
+}
+@media (min-width: 768px) {
+  .ed-hero-copy { inset: auto 2.5rem 2.5rem; flex-direction: row; justify-content: space-between; align-items: end; }
+}
+.ed-spec { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; }
+.ed-hero.is-live .ed-spec li { opacity: 0; } /* revealed by scroll; static frame shows them */
+
+/* The closed tile's caption, in the bone column beside it (desktop) or below it (phone). */
+.ed-hero-tile { position: absolute; left: 6%; right: 6%; top: 67%; opacity: 0; color: var(--e-midnight); }
+@media (min-width: 768px) { .ed-hero-tile { left: 59%; right: 5%; top: auto; bottom: 9%; } }
+.ed-hero:not(.is-live) .ed-hero-tile { display: none; }
+
+/* ── Works ──────────────────────────────────────────── */
+.ed-card-img { transition: transform 1.2s var(--e-ease); }
+.ed-card:hover .ed-card-img { transform: scale(1.03); }
+.ed-reduced-only { display: none; }
+
+/* ── Links & CTA ────────────────────────────────────── */
+.ed-link { border-bottom: 1px solid currentColor; padding-bottom: 0.2rem; font-size: 1rem; }
+.ed-link:hover { color: var(--e-mahogany); }
+.ed-cta {
+  color: var(--e-mahogany);
+  font-family: var(--font-serif), serif;
+  font-style: italic;
+  font-size: clamp(1.75rem, 4vw, 3.5rem);
+  line-height: 1.1;
+  border-bottom: 2px solid currentColor;
+  padding-bottom: 0.25rem;
+  overflow-wrap: anywhere;
+  transition: color 0.3s var(--e-ease);
+}
+.ed-cta:hover { color: var(--e-midnight); }
+
+/* ── Reduced motion: the composed first frame, layers still stacked for depth. ── */
+@media (prefers-reduced-motion: reduce) {
+  .ed-reduced-only { display: block; }
+  .ed-card-img, .ed-nav-link::after, .ed-header { transition: none; }
+}
