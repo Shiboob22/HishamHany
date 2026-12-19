@@ -29,15 +29,15 @@
 /* Background and cut-out share this box, so the car stays registered on its own photograph. */
 /* Centred with left/top, not a transform: GSAP owns this element's transform. */
 .mg-cover-media { --w: max(100vw, 150svh); position: absolute; z-index: 1; left: calc(50% - var(--w) / 2); top: calc(50% - var(--w) / 3); width: var(--w); aspect-ratio: 3 / 2; }
-.mg-cover-media--front { z-index: 3; pointer-events: none; }
-.mg-cover-bg, .mg-cover-car { position: absolute; inset: 0; }
-.mg-cover-bg img, .mg-cover-car img { object-fit: cover; }
-.mg-cover-car { z-index: 3; transform-origin: 50% 62%; }
+.mg-cover-title ~ .mg-cover-media { z-index: 3; pointer-events: none; }
+.mg-layer { position: absolute; inset: 0; transform-origin: 48% 45%; }
+.mg-layer img { object-fit: cover; }
+.mg-layer--crowd, .mg-layer--hand { transform-origin: 50% 100%; }
 /* Above the plate at first; the car grows up over it once the plate is full bleed. */
 .mg-cover-title { position: absolute; z-index: 2; left: 0; right: 0; top: 13svh; text-align: center; font-size: clamp(3.5rem, 11.5vw, 13rem); line-height: 0.9; color: var(--paper); white-space: nowrap; }
 .mg-cover-title em { color: var(--paper); }
-.mg-cover-lines { position: absolute; z-index: 4; inset: auto 28px 56px; display: flex; justify-content: space-between; font-size: 0.625rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--paper); }
-.mg-cover-vol { position: absolute; z-index: 4; left: 0; right: 0; bottom: 22svh; text-align: center; font-family: var(--font-serif), serif; font-size: clamp(1.5rem, 3vw, 2.6rem); font-style: italic; }
+.mg-cover-lines { position: absolute; z-index: 5; inset: auto 28px 56px; display: flex; justify-content: space-between; font-size: 0.625rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--paper); }
+.mg-cover-vol { position: absolute; z-index: 5; left: 0; right: 0; bottom: 22svh; text-align: center; font-family: var(--font-serif), serif; font-size: clamp(1.5rem, 3vw, 2.6rem); font-style: italic; }
 .mg-cover-vol span { display: block; margin-top: 1rem; font-family: var(--font-mono), monospace; font-style: normal; font-size: 0.625rem; letter-spacing: 0.25em; text-transform: uppercase; opacity: 0.6; }
 
 /* Foreword */
@@ -186,7 +186,7 @@
   .mg-head nav { gap: 12px; }
   .mg-folio { padding: 12px 16px; font-size: 0.5625rem; }
 
-  .mg-cover-title { top: 20svh; font-size: 19vw; white-space: normal; line-height: 0.88; }
+  .mg-cover-title { top: 11svh; font-size: 19vw; white-space: normal; line-height: 0.88; }
   .mg-cover-title em { display: block; }
   .mg-cover-lines { inset: auto 16px 48px; flex-direction: column; gap: 6px; align-items: center; font-size: 0.5625rem; }
   .mg-cover-vol { bottom: 16svh; padding: 0 8vw; }

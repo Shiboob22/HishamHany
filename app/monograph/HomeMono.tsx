@@ -27,8 +27,8 @@ export default function HomeMono({
   const root = useRef<HTMLDivElement>(null)
 
   useScene(root, () => {
-    // Cover: a printed plate under the title grows to full bleed; then the car
-    // leaves its own photograph and comes forward over the title.
+    // Cover: a printed plate grows to full bleed, then the camera walks through
+    // the crowd: near layers rush past, the stage and the pyramid barely move.
     const media = document.querySelector<HTMLElement>('.mg-cover-media')!
     const medias = gsap.utils.toArray<HTMLElement>('.mg-cover-media')
     const plate = () => Math.min(0.55, (innerWidth * 0.9) / media.offsetWidth, (innerHeight * 0.5) / media.offsetHeight)
@@ -37,9 +37,13 @@ export default function HomeMono({
       .fromTo(medias, { scale: plate, yPercent: 10 }, { scale: 1, yPercent: 0, ease: 'power2.inOut', duration: 0.45 }, 0)
       .to('.mg-cover-lines', { opacity: 0, ease: 'none', duration: 0.2 }, 0)
       .to('.mg-cover-title', { yPercent: 30, ease: 'none', duration: 0.45 }, 0)
-      .to('.mg-cover-bg', { scale: 1.1, filter: 'brightness(0.35)', ease: 'none', duration: 0.55 }, 0.4)
-      .to('.mg-cover-car', { scale: 1.55, yPercent: 8, ease: 'power1.in', duration: 0.55 }, 0.4)
-      .to('.mg-cover-car', { opacity: 0, ease: 'none', duration: 0.12 }, 0.88)
+      .to('.mg-layer--far', { scale: 1.06, ease: 'none', duration: 0.55 }, 0.4)
+      .to('.mg-layer--mid', { scale: 1.12, ease: 'none', duration: 0.55 }, 0.4)
+      .to('.mg-layer--stage', { scale: 1.25, ease: 'none', duration: 0.55 }, 0.4)
+      .to('.mg-layer--crowd', { scale: 1.8, yPercent: 18, ease: 'power1.in', duration: 0.5 }, 0.4)
+      .to('.mg-layer--hand', { scale: 2.4, xPercent: -30, yPercent: 15, ease: 'power1.in', duration: 0.42 }, 0.4)
+      .to('.mg-layer--crowd, .mg-layer--hand', { opacity: 0, ease: 'none', duration: 0.1 }, 0.8)
+      .to('.mg-layer--far, .mg-layer--mid, .mg-layer--stage', { filter: 'brightness(0.35)', ease: 'none', duration: 0.15 }, 0.8)
       .fromTo('.mg-cover-vol', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.12 }, 0.88)
 
     // Foreword: each line is set, like type dropping into the forme.
@@ -82,21 +86,36 @@ export default function HomeMono({
 
   return (
     <div ref={root}>
-      {/* Cover — one photograph split into three layers */}
+      {/* Cover — one concert photograph (Binghatti, Giza) split into depth planes */}
       <section className="mg-cover" data-chapter="Cover">
-        {/* Two identical boxes (photo, cut-out) with the title between them: same size and
-            the same scale tween keep the car registered on its own photograph. */}
+        {/* Identical boxes sharing one scale tween keep every plane registered;
+            the title sits behind everything but the sky and pyramid. */}
         <div className="mg-cover-media">
-          <div className="mg-cover-bg">
-            <Image src="/images/Automotive/Seat%20ibiza/Hero.JPG" alt="" fill priority sizes="150vw" />
+          <div className="mg-layer mg-layer--far">
+            <Image src="/images/monograph/stage/far.webp" alt="" fill priority sizes="150vw" />
           </div>
         </div>
         <h1 className="mg-cover-title">
           Hisham <em>Hany</em>
         </h1>
-        <div className="mg-cover-media mg-cover-media--front">
-          <div className="mg-cover-car">
-            <Image src="/images/monograph/seat-cutout.webp" alt="Seat Ibiza, front on" fill priority sizes="150vw" />
+        <div className="mg-cover-media">
+          <div className="mg-layer mg-layer--mid">
+            <Image src="/images/monograph/stage/mid.webp" alt="" fill priority sizes="150vw" />
+          </div>
+        </div>
+        <div className="mg-cover-media">
+          <div className="mg-layer mg-layer--stage">
+            <Image src="/images/monograph/stage/stage.webp" alt="A singer on stage before the pyramids, Binghatti event" fill priority sizes="150vw" />
+          </div>
+        </div>
+        <div className="mg-cover-media">
+          <div className="mg-layer mg-layer--crowd">
+            <Image src="/images/monograph/stage/crowd.webp" alt="" fill priority sizes="150vw" />
+          </div>
+        </div>
+        <div className="mg-cover-media">
+          <div className="mg-layer mg-layer--hand">
+            <Image src="/images/monograph/stage/hand.webp" alt="" fill priority sizes="150vw" />
           </div>
         </div>
         <div className="mg-cover-lines">
