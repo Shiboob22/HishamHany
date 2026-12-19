@@ -8,7 +8,9 @@ import './concept.css'
 
 const img = (p: string) => encodeURI(`/images/${p}`)
 
-const HERO = img('Automotive/GLE-450/Hero_GLE450_car-004.JPG')
+// Hero is two separated layers of one New Capital shot: dome behind, chandelier cut out in front.
+const HERO_DOME = '/images/concept/hero-dome.webp'
+const HERO_CHANDELIER = '/images/concept/hero-chandelier.webp'
 
 const STATEMENT =
   'I make photographs for brands that want to be looked at twice. Cars, clothes, buildings, crowds. Same rule every time: find the light first, then the frame.'
@@ -77,6 +79,7 @@ export default function ScrollConcept() {
         .to('.cx-name-l', { xPercent: -140, opacity: 0, ease: 'power1.in' }, 0)
         .to('.cx-name-r', { xPercent: 140, opacity: 0, ease: 'power1.in' }, 0)
         .to('.cx-hero-meta', { opacity: 0, y: -40, ease: 'none' }, 0)
+        .fromTo('.cx-chandelier', { yPercent: -105, scale: 0.8 }, { yPercent: 0, scale: 1, ease: 'power2.out' }, 0.1)
         .fromTo('.cx-hero-caption', { opacity: 0, y: 40 }, { opacity: 1, y: 0, ease: 'none' }, 0.6)
 
       // 2. Statement develops word by word, like a print in the tray.
@@ -177,12 +180,13 @@ export default function ScrollConcept() {
       {/* 1 — Aperture */}
       <section className="cx-hero" data-chapter="Open">
         <div className="cx-aperture">
-          <img src={HERO} alt="Mercedes GLE 450 at dusk" />
+          <img src={HERO_DOME} alt="Mosque dome, New Capital" />
         </div>
         <h1 className="cx-name">
           <span className="cx-name-l">Hisham</span>
           <span className="cx-name-r">Hany</span>
         </h1>
+        <img className="cx-chandelier" src={HERO_CHANDELIER} alt="" />
         <div className="cx-hero-meta">
           <span>Photographer — Cairo</span>
           <span>1/250 · f2.8 · ISO 100</span>

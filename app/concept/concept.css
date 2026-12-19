@@ -17,6 +17,7 @@
 .cx-aperture::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgb(var(--ink-rgb) / 0.7)); }
 .cx-name { position: relative; z-index: 2; display: flex; gap: 32vw; font-size: clamp(3rem, 7.6vw, 9rem); line-height: 1; mix-blend-mode: difference; color: #fff; }
 .cx-name span { display: inline-block; }
+.cx .cx-chandelier { position: absolute; z-index: 3; top: -2%; left: 50%; width: min(46vw, 70svh); height: auto; margin-left: calc(min(46vw, 70svh) / -2); transform-origin: 50% 0; filter: drop-shadow(0 30px 40px rgb(0 0 0 / .45)); pointer-events: none; }
 .cx-name-r { font-style: italic; }
 .cx-hero-meta { position: absolute; z-index: 2; inset: auto 24px 64px; display: flex; justify-content: space-between; font-size: 0.6875rem; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.75; }
 .cx-hero-caption { position: absolute; z-index: 2; bottom: 64px; left: 0; right: 0; text-align: center; font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; opacity: 0; }
@@ -68,6 +69,7 @@
 @media (max-width: 768px) {
   /* Portrait: frame sits between the two words instead of under them. */
   .cx-aperture { clip-path: inset(30% 16% 30% 16%); }
+  .cx .cx-chandelier { width: 92vw; margin-left: -46vw; }
   .cx-name { flex-direction: column; align-items: center; gap: 44svh; font-size: clamp(2.75rem, 15vw, 5rem); }
   .cx-hero-meta { bottom: 56px; font-size: 0.5625rem; }
   .cx-hero-meta span:nth-child(2) { display: none; }
