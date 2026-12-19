@@ -1,0 +1,90 @@
+/* Concept-only styles, scoped under .cx. Uses the site's ink/paper/accent tokens. */
+.cx { background: var(--ink); color: var(--paper); font-family: var(--font-mono), monospace; overflow-x: clip; }
+.cx img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cx h1, .cx h2, .cx h3 { font-family: var(--font-serif), serif; font-weight: 400; letter-spacing: -0.03em; }
+.cx em { font-style: italic; color: rgb(var(--accent-rgb)); filter: brightness(1.9); }
+.cx-eyebrow { font-size: 0.6875rem; letter-spacing: 0.25em; text-transform: uppercase; opacity: 0.6; margin-bottom: 1.5rem; }
+
+/* HUD */
+.cx-hud { position: fixed; inset: auto 0 0 0; z-index: 50; display: flex; justify-content: space-between; padding: 14px 24px;
+  font-size: 0.625rem; letter-spacing: 0.25em; text-transform: uppercase; mix-blend-mode: difference; color: #fff; pointer-events: none; }
+.cx-hud b { font-weight: 500; }
+.cx-hud i { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: #fff; transform-origin: left; transform: scaleX(0); }
+
+/* 1 Hero */
+.cx-hero { position: relative; height: 100svh; display: grid; place-items: center; overflow: hidden; }
+.cx-aperture { position: absolute; inset: 0; clip-path: inset(34% 38% 34% 38%); }
+.cx-aperture::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgb(var(--ink-rgb) / 0.7)); }
+.cx-name { position: relative; z-index: 2; display: flex; gap: 32vw; font-size: clamp(3rem, 7.6vw, 9rem); line-height: 1; mix-blend-mode: difference; color: #fff; }
+.cx-name span { display: inline-block; }
+.cx .cx-chandelier { position: absolute; z-index: 3; top: -2%; left: 50%; width: min(46vw, 70svh); height: auto; margin-left: calc(min(46vw, 70svh) / -2); transform-origin: 50% 0; filter: drop-shadow(0 30px 40px rgb(0 0 0 / .45)); pointer-events: none; }
+.cx-name-r { font-style: italic; }
+.cx-hero-meta { position: absolute; z-index: 2; inset: auto 24px 64px; display: flex; justify-content: space-between; font-size: 0.6875rem; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.75; }
+.cx-hero-caption { position: absolute; z-index: 2; bottom: 64px; left: 0; right: 0; text-align: center; font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; opacity: 0; }
+
+/* 2 Statement */
+.cx-statement { min-height: 140vh; padding: 30vh 8vw 20vh; background: var(--paper); color: var(--ink); }
+.cx-statement-text { font-family: var(--font-serif), serif; font-size: clamp(2rem, 5.2vw, 5.5rem); line-height: 1.08; letter-spacing: -0.03em; max-width: 18ch; }
+
+/* 3 Reel */
+.cx-reel { height: 100svh; overflow: hidden; display: flex; align-items: center; }
+.cx-reel-track { display: flex; gap: 4vw; padding: 0 8vw; align-items: center; width: max-content; }
+.cx-reel-intro { width: 34vw; flex: none; }
+.cx-reel-intro h2 { font-size: clamp(2.5rem, 6vw, 6.5rem); line-height: 1; }
+.cx-frame { flex: none; width: 34vw; }
+.cx-frame:nth-child(even) { margin-top: 14vh; }
+.cx-frame:nth-child(odd) { margin-bottom: 14vh; }
+.cx-frame-img { height: 58vh; overflow: hidden; }
+.cx-frame-img img { width: 124%; margin-left: -12%; }
+.cx-frame figcaption { display: grid; grid-template-columns: 3rem 1fr auto; padding-top: 12px; font-size: 0.6875rem; letter-spacing: 0.2em; text-transform: uppercase; border-top: 1px solid rgb(var(--paper-rgb) / 0.25); margin-top: 12px; }
+.cx-frame figcaption strong { font-weight: 500; }
+.cx-frame figcaption span:last-child { opacity: 0.55; }
+
+/* 4 Zoom grid */
+.cx-zoom { position: relative; height: 100svh; overflow: hidden; display: grid; place-items: center; }
+.cx-grid { display: grid; grid-template-columns: repeat(3, 26vw); grid-template-rows: repeat(3, 26vh); gap: 2vw; }
+.cx-tile { overflow: hidden; }
+.cx-tile.is-center { position: relative; z-index: 2; }
+.cx-zoom-title { position: absolute; z-index: 3; left: 8vw; bottom: 14vh; color: var(--paper); text-shadow: 0 2px 30px rgb(0 0 0 / .6); }
+.cx-zoom::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(0deg, rgb(var(--ink-rgb) / .75), transparent 55%); }
+.cx-zoom-title h2 { font-size: clamp(2.5rem, 7vw, 7.5rem); line-height: 1; }
+
+/* 5 Process */
+.cx-process { padding: 20vh 8vw 30vh; background: var(--paper); color: var(--ink); }
+.cx-card { position: sticky; height: 62vh; margin-bottom: 8vh; padding: 5vw; display: grid; grid-template-columns: 1fr 2fr; align-content: end; gap: 2vw;
+  background: var(--ink); color: var(--paper); transform-origin: center top; }
+.cx-card:nth-child(odd) { background: rgb(var(--accent-rgb)); }
+.cx-card-no { grid-column: 1 / -1; align-self: start; font-size: 0.6875rem; letter-spacing: 0.25em; opacity: 0.6; margin-bottom: auto; }
+.cx-card h3 { font-size: clamp(3rem, 9vw, 9rem); line-height: 0.9; }
+.cx-card p { align-self: end; max-width: 34ch; font-size: 0.95rem; line-height: 1.7; }
+
+/* 6 End */
+.cx-end { position: relative; height: 100svh; overflow: hidden; }
+.cx-iris { position: absolute; inset: 0; clip-path: circle(75% at 50% 50%); }
+.cx-iris img { object-position: center 25%; filter: grayscale(1) contrast(1.05); }
+.cx-end-copy { position: absolute; z-index: 2; left: 0; right: 0; bottom: 8vh; text-align: center; color: var(--paper); }
+.cx-end-copy h2 { font-size: clamp(2.2rem, 6vw, 6rem); line-height: 1; margin-bottom: 2rem; }
+.cx-end-copy a { display: inline-block; padding: 14px 28px; border: 1px solid currentColor; font-size: 0.6875rem; letter-spacing: 0.25em; text-transform: uppercase; }
+
+@media (max-width: 768px) {
+  /* Portrait: frame sits between the two words instead of under them. */
+  .cx-aperture { clip-path: inset(30% 16% 30% 16%); }
+  .cx .cx-chandelier { width: 92vw; margin-left: -46vw; }
+  .cx-name { flex-direction: column; align-items: center; gap: 44svh; font-size: clamp(2.75rem, 15vw, 5rem); }
+  .cx-hero-meta { bottom: 56px; font-size: 0.5625rem; }
+  .cx-hero-meta span:nth-child(2) { display: none; }
+  .cx-hero-caption { bottom: 56px; padding: 0 24px; font-size: 0.625rem; line-height: 1.8; }
+  .cx-statement { min-height: 0; padding: 22svh 7vw 18svh; }
+  .cx-reel-track { gap: 6vw; padding: 0 7vw; }
+  .cx-reel-intro, .cx-frame { width: 80vw; }
+  .cx-frame:nth-child(even), .cx-frame:nth-child(odd) { margin: 0; }
+  .cx-frame-img { height: 56svh; }
+  .cx-frame figcaption { grid-template-columns: 2rem 1fr auto; font-size: 0.5625rem; letter-spacing: 0.15em; }
+  .cx-zoom-title { left: 7vw; bottom: 12svh; }
+  .cx-process { padding: 14svh 5vw 20svh; }
+  .cx-card { height: 58svh; padding: 8vw; grid-template-columns: 1fr; }
+  .cx-card h3 { font-size: clamp(3rem, 17vw, 5rem); }
+  .cx-card p { font-size: 0.8125rem; }
+  .cx-end-copy { padding: 0 6vw; }
+  .cx-hud { padding: 12px 16px; font-size: 0.5rem; letter-spacing: 0.2em; }
+}
