@@ -9,10 +9,11 @@
 2. **Journey:** you are in the crowd at the concert → the photograph becomes Plate 01 on a wall → you walk the collection, each plate labelled with facts → you open one plate → you read who made them and what he offers → you leave an inquiry, typeset like one more label.
 3. **Energy:** loud at the very start (crowd rushing past), calm through the collection, a small lift at the case-study pan, quiet at the close.
 4. **Feeling:** pulled in → oriented → curious → absorbed → trust → resolved. The moment to remember: walking through the crowd until the stage stands still and hangs on the wall as a print.
-5. **The new thing:** a contact strip along the bottom of the page whose frames develop from negative to positive as you actually look at each plate. It is the record of what you saw and the way to jump back to it.
-6. **Range:** owner revision (2026-12-19): "Dark all the way". Night ground on every page, matching the concert hero; one warm gold accent taken from the stage lights and the Skyrise model; small factual type.
-   **Scope:** owner revision: "All six, fully". Home, contents, case study, about, services and contact are all rebuilt to the gallery grammar.
-7. **Structure:** distinct objects in a collection (gallery / catalog grammar), not one unbroken world.
+5. **The new thing:** an exposure dial that re-lights the whole night, every photo at once (owner pick, revision 2). The contact-strip idea is dropped.
+6. **Range:** owner revision 2 (2026-12-19): "Louder, maximalist". Big display type, dense layered copy, strong stage colour (gold and deep red on night black).
+   **Scope:** owner revision 2: "Home and contents". Case study, about, services and contact stay as they are.
+7. **Structure:** owner revision 2: "One continuous scene" (continuous world grammar, one fixed stage, waypoints not sections).
+   **Signature move:** owner revision 2: "Exposure dial", one control that re-lights every photo, ground and accent on the page at once, night to day.
 8. **Assets:** owner's photographs plus the layered concert scene. Nothing generated.
 
 ## Feeling curve
