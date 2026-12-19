@@ -35,6 +35,7 @@ export default function MonoChrome({ children }: { children: React.ReactNode }) 
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return () => removeEventListener('scroll', onScroll)
     const lenis = new Lenis({ lerp: 0.09 })
     lenisRef.current = lenis
+    Object.assign(window, { mgLenis: lenis }) // the home page's stop map scrolls through it
     lenis.on('scroll', ScrollTrigger.update)
     const tick = (t: number) => lenis.raf(t * 1000)
     gsap.ticker.add(tick)
@@ -53,10 +54,10 @@ export default function MonoChrome({ children }: { children: React.ReactNode }) 
   }, [pathname])
 
   return (
-    <div className="mg">
+    <div className={pathname === '/monograph' ? 'mg mg--world' : 'mg'}>
       <header className="mg-head">
         <Link href="/monograph" className="mg-head-title">
-          Hisham Hany <em>— Monograph</em>
+          Hisham Hany <em>· Monograph</em>
         </Link>
         <span className="mg-head-chapter" data-mg-chapter aria-hidden>
           Cover

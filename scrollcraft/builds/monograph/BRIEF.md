@@ -16,21 +16,21 @@
    **Signature move:** owner revision 2: "Exposure dial", one control that re-lights every photo, ground and accent on the page at once, night to day.
 8. **Assets:** owner's photographs plus the layered concert scene. Nothing generated.
 
-## Feeling curve
-| Act | Feeling | Cause on screen |
+## Feeling curve (revision 2, as built)
+| Leg | Feeling | Cause on screen |
 |---|---|---|
-| Hero, Plate 01 | pulled in | crowd and phone rush past, stage holds, pyramid barely moves |
-| Hang | oriented | the scene shrinks onto a paper wall and gains its label |
-| Collection walk | curious | plates drift sideways past as you scroll down, each labelled |
-| Index | in control | the plate list, with a sticky preview, jumps to any plate |
-| Maker | trust | portrait and facts, set like a catalogue essay |
-| Inquiry | resolved | the last label is the inquiry; the contact strip is fully developed |
+| The crowd (2.4vh) | pulled in | phone and heads rush past, the stage holds, the pyramid barely moves; the name sinks behind the singer |
+| Mercedes-Benz (1.3vh) | held breath | red tail lamps rise out of the stage's black |
+| SEAT (1.2vh) | release | a bright white car, the first daylight-ish frame |
+| New Administrative Capital (1.4vh) | awe | the gold dome, the accent colour's source |
+| Glitch Goods (1.1vh) | energy | a face, close, against a painted backdrop |
+| Hisham (1.2vh) | trust, resolved | the camera pulls back from the photographer; contact and "Write a brief" stay on screen |
 
 ## Peak
-"You scroll through the crowd at a concert at the pyramids and it turns into a print on the wall." Lives in the hero act; it gets the most scroll room (about 2.4 viewport heights).
+"You scroll through the crowd at a concert at the pyramids and it goes dark, then the next photo rises out of the black." Leg 1, the largest span (2.4vh of 8.6).
 
 ## Tell-someone sentence
-It's the site where you walk through a concert crowd at the pyramids, and every photo you look at develops on a strip of film at the bottom of the screen.
+It's the site where you walk through a concert crowd at the pyramids, and a dial on the corner re-lights the whole night.
 
 ## Authored silence
-None. Any still frame longer than half a viewport is a defect.
+The seams: about 0.2vh of near-black between legs, where one photo hands to the next. Anything darker or longer is a defect.

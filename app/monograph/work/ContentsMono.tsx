@@ -19,12 +19,12 @@ export default function ContentsMono({ projects }: { projects: Project[] }) {
   })
 
   return (
-    <div ref={root} className="mg-paper">
+    <div ref={root} className="mg-loud">
       <section className="mg-contents" data-chapter="Contents">
         <header className="mg-contents-head">
           <p className="mg-eyebrow">Contents</p>
           <h1 className="mg-contents-title">
-            {projects.length} chapters, <em>one practice.</em>
+            {projects.length} commissions, <em>one night at a time.</em>
           </h1>
         </header>
         <div className="mg-contents-grid">
@@ -32,11 +32,9 @@ export default function ContentsMono({ projects }: { projects: Project[] }) {
             {projects.map((p, i) => (
               <li key={p.slug} className={`mg-toc-row${i === active ? ' is-active' : ''}`}>
                 <Link href={`/monograph/work/${p.slug}`} onMouseEnter={() => setActive(i)}>
-                  <span className="mg-toc-no">{String(i + 1).padStart(2, '0')}</span>
                   <span className="mg-toc-name">
                     {p.title} <em>{p.subtitle}</em>
                   </span>
-                  <span className="mg-toc-dots" aria-hidden />
                   <span className="mg-toc-meta">
                     {p.category} · {p.year}
                   </span>
@@ -51,7 +49,7 @@ export default function ContentsMono({ projects }: { projects: Project[] }) {
               </div>
             ))}
             <span className="mg-plate-no">
-              Plate {String(active + 1).padStart(2, '0')} — {projects[active].client}
+              {projects[active].client} · {projects[active].location ?? 'Cairo'}
             </span>
           </div>
         </div>

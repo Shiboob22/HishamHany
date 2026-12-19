@@ -28,9 +28,7 @@ changes only grammar and world will fail it.
 
 | Build | Grammar | Nav treatment | Hero device | Act-sequence shape | Close pattern | Signature move | World | Port |
 |---|---|---|---|---|---|---|---|---|
-
-*(empty: your first build has nothing to clear, so build whatever the interview
-points at. From the second onwards, this table is the constraint.)*
+| hisham-hany-monograph (2026-12-19) | Continuous world (stills, no video) | Waypoint map along the top (bottom strip on phones), clickable, current stop marked | Five-plane photographic cut-out of a concert crowd; camera dollies through it | 6 legs, 8.6vh + 1 landing, one-sided crossfades through near-black | Arrival at the photographer's portrait; channels and a red "Write a brief" button inside the scene | Exposure dial: one range control re-lights every photo, ground and accent at once | Photographic, Cairo at night, owner's own photographs | Next.js App Router page at /monograph, GSAP ScrollTrigger + Lenis (not the scroll-craft engine) |
 
 ---
 

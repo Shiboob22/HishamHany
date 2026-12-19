@@ -1,211 +1,220 @@
 'use client'
 
-import { useRef } from 'react'
+import { Fragment, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import type { Project } from '@/lib/projects'
-import type { Service } from '@/lib/services'
 import { useScene, gsap } from './scene'
 
-const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII']
+export type Stop = {
+  slug: string
+  image: string
+  focus: string
+  word: string
+  title: string
+  subtitle: string
+  facts: string
+  line: string
+}
+type Channel = { k: string; v: string; href: string }
 
-const FOREWORD = [
-  'This book is a working record.',
-  'Cars under hard Cairo light, clothes on the street,',
-  'a city still being built, and the people in between.',
-  'Every plate began the same way:',
-  'one conversation, then the light, then the frame.',
-]
+const PLANES = ['far', 'mid', 'stage', 'crowd', 'hand'] as const
+const SEAM = 0.14 // crossfade band, in viewport heights of scroll
+// Scroll each leg owns, in viewport heights: the crowd (the peak) gets the most.
+const W = [2.4, 1.3, 1.2, 1.4, 1.1, 1.2]
+const START = W.map((_, i) => W.slice(0, i).reduce((a, b) => a + b, 0))
+const TOTAL = W.reduce((a, b) => a + b, 0)
 
-export default function HomeMono({
-  spreads,
-  chapters,
-}: {
-  spreads: Project[]
-  chapters: (Service & { cover: string })[]
-}) {
+/**
+ * One night, one fixed stage. Scroll is the camera: it walks through the concert
+ * crowd, pushes into the dark of the stage, and every next photograph rises out of
+ * that same black. Nothing scrolls past; the only element in flow is the track.
+ */
+export default function HomeMono({ stops, channels }: { stops: Stop[]; channels: Channel[] }) {
   const root = useRef<HTMLDivElement>(null)
+  const [active, setActive] = useState(0)
+  const names = ['The crowd', ...stops.map((s) => s.title), 'Hisham']
 
   useScene(root, () => {
-    // Cover: a printed plate grows to full bleed, then the camera walks through
-    // the crowd: near layers rush past, the stage and the pyramid barely move.
-    const media = document.querySelector<HTMLElement>('.mg-cover-media')!
-    const medias = gsap.utils.toArray<HTMLElement>('.mg-cover-media')
-    const plate = () => Math.min(0.55, (innerWidth * 0.9) / media.offsetWidth, (innerHeight * 0.5) / media.offsetHeight)
-    gsap
-      .timeline({ scrollTrigger: { trigger: '.mg-cover', start: 'top top', end: '+=240%', scrub: 1, pin: true, invalidateOnRefresh: true } })
-      .fromTo(medias, { scale: plate, yPercent: 10 }, { scale: 1, yPercent: 0, ease: 'power2.inOut', duration: 0.45 }, 0)
-      .to('.mg-cover-lines', { opacity: 0, ease: 'none', duration: 0.2 }, 0)
-      .to('.mg-cover-title', { yPercent: 30, ease: 'none', duration: 0.45 }, 0)
-      .to('.mg-layer--far', { scale: 1.06, ease: 'none', duration: 0.55 }, 0.4)
-      .to('.mg-layer--mid', { scale: 1.12, ease: 'none', duration: 0.55 }, 0.4)
-      .to('.mg-layer--stage', { scale: 1.25, ease: 'none', duration: 0.55 }, 0.4)
-      .to('.mg-layer--crowd', { scale: 1.8, yPercent: 18, ease: 'power1.in', duration: 0.5 }, 0.4)
-      .to('.mg-layer--hand', { scale: 2.4, xPercent: -30, yPercent: 15, ease: 'power1.in', duration: 0.42 }, 0.4)
-      .to('.mg-layer--crowd, .mg-layer--hand', { opacity: 0, ease: 'none', duration: 0.1 }, 0.8)
-      .to('.mg-layer--far, .mg-layer--mid, .mg-layer--stage', { filter: 'brightness(0.35)', ease: 'none', duration: 0.15 }, 0.8)
-      .fromTo('.mg-cover-vol', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.12 }, 0.88)
-
-    // Foreword: each line is set, like type dropping into the forme.
-    gsap.utils.toArray<HTMLElement>('.mg-foreword-line > span').forEach((line) => {
-      gsap.fromTo(
-        line,
-        { yPercent: 110 },
-        { yPercent: 0, ease: 'none', scrollTrigger: { trigger: line.parentElement, start: 'top 88%', end: 'top 62%', scrub: true } },
-      )
-    })
-
-    // Plates: each spread turns in over the last, its shadow riding the turning edge.
-    const turns = gsap.utils.toArray<HTMLElement>('.mg-spread').slice(1)
     const tl = gsap.timeline({
-      scrollTrigger: { trigger: '.mg-plates', start: 'top top', end: `+=${turns.length * 100}%`, scrub: 1, pin: true },
-    })
-    turns.forEach((s, i) => {
-      tl.fromTo(s, { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', ease: 'power1.inOut' }, i)
-        .fromTo(s.querySelector('.mg-spread-edge'), { left: '100%', opacity: 1 }, { left: '0%', opacity: 0, ease: 'power1.inOut' }, i)
-        .fromTo(s.querySelector('.mg-spread-img img'), { scale: 1.25 }, { scale: 1, ease: 'none' }, i)
-    })
-
-    // Chapter openers: the numeral shrinks to a folio mark while the plate develops.
-    gsap.utils.toArray<HTMLElement>('.mg-chapter').forEach((ch) => {
-      gsap.fromTo(
-        ch.querySelector('.mg-chapter-num'),
-        { scale: 1.6, opacity: 0.15 },
-        { scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: ch, start: 'top bottom', end: 'top 20%', scrub: true } },
-      )
-      gsap.fromTo(
-        ch.querySelector('.mg-chapter-plate'),
-        { clipPath: 'inset(100% 0 0 0)' },
-        { clipPath: 'inset(0% 0 0 0)', ease: 'none', scrollTrigger: { trigger: ch, start: 'top 80%', end: 'top 10%', scrub: true } },
-      )
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: '.wf-track',
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 0.6,
+        onUpdate: (self) => {
+          const t = self.progress * TOTAL
+          let i = 0
+          while (i < W.length - 1 && t >= START[i + 1]) i++
+          setActive(i)
+        },
+      },
     })
 
-    // Colophon: the closing line draws across the page.
-    gsap.fromTo('.mg-rule', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.mg-colophon', start: 'top 80%', end: 'top 30%', scrub: true } })
+    // Leg 0: the crowd. Near planes rush past, the stage barely moves, the sky not at all.
+    tl.to('.wf-hero-intro', { opacity: 0, duration: 0.3 }, 0.1)
+      .to('.mg-cover-title', { yPercent: -60, duration: 1.4 }, 0)
+      .to('.mg-cover-title', { opacity: 0, duration: 0.4 }, 1.0)
+      .to('.mg-layer--far', { scale: 1.08, duration: 2.4 }, 0)
+      .to('.mg-layer--mid', { scale: 1.16, duration: 2.4 }, 0)
+      .to('.mg-layer--stage', { scale: 1.45, duration: 2.4 }, 0)
+      .to('.mg-layer--crowd', { scale: 1.9, yPercent: 20, ease: 'power1.in', duration: 1.4 }, 0.2)
+      .to('.mg-layer--crowd', { opacity: 0, duration: 0.3 }, 1.4)
+      .to('.mg-layer--hand', { scale: 2.6, xPercent: -35, yPercent: 15, ease: 'power1.in', duration: 1.2 }, 0.2)
+      .to('.mg-layer--hand', { opacity: 0, duration: 0.3 }, 1.2)
+      .fromTo('.wf-hero-peak', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.25 }, 1.45)
+      .to('.wf-hero-peak', { opacity: 0, duration: 0.15 }, 1.95)
+      .to('.wf-hero .mg-layer', { filter: 'brightness(0.06)', duration: 0.22 }, W[0] - 0.22)
+
+    // Legs 1..n: each rises out of the previous one's black, one-sided, so the ground never shows.
+    gsap.utils.toArray<HTMLElement>('.wf-leg').forEach((leg, i) => {
+      if (i === 0) return
+      const c = START[i]
+      const w = W[i]
+      const last = i === W.length - 1
+      const q = gsap.utils.selector(leg)
+      tl.fromTo(leg, { autoAlpha: 0 }, { autoAlpha: 1, duration: SEAM }, c - SEAM / 2)
+        .set('.wf-leg', { autoAlpha: (j: number) => (j === i ? 1 : 0) }, c + SEAM / 2)
+        .fromTo(q('.wf-img'), { filter: 'brightness(0.06)' }, { filter: 'brightness(1)', duration: 0.22 }, c - SEAM / 2)
+        .fromTo(q('.wf-img'), { scale: last ? 1.18 : 1 }, { scale: last ? 1 : 1.3, duration: w + SEAM / 2 }, c - SEAM / 2)
+        .fromTo(q('.wf-copy'), { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.2 }, c + 0.15)
+      if (q('.wf-word').length) tl.fromTo(q('.wf-word'), { xPercent: 8 }, { xPercent: -22, duration: w }, c)
+      if (!last) {
+        tl.to(q('.wf-copy'), { opacity: 0, y: -30, duration: 0.15 }, c + w - 0.4)
+          .to(q('.wf-img'), { filter: 'brightness(0.06)', duration: 0.22 }, c + w - 0.22)
+      }
+    })
   })
 
+  const go = (i: number) => (e: React.MouseEvent) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return // plain anchor jump
+    e.preventDefault()
+    const y = i === 0 ? 0 : (START[i] + SEAM) * innerHeight
+    const lenis = (window as unknown as { mgLenis?: { scrollTo: (y: number) => void } }).mgLenis
+    if (lenis) lenis.scrollTo(y)
+    else scrollTo({ top: y, behavior: 'smooth' })
+  }
+
+  // The dial writes one variable; every photograph, ground and accent reads it.
+  const expose = (e: React.ChangeEvent<HTMLInputElement>) => root.current?.style.setProperty('--ev', e.target.value)
+
   return (
-    <div ref={root}>
-      {/* Cover — one concert photograph (Binghatti, Giza) split into depth planes */}
-      <section className="mg-cover" data-chapter="Cover">
-        {/* Identical boxes sharing one scale tween keep every plane registered;
-            the title sits behind everything but the sky and pyramid. */}
-        <div className="mg-cover-media">
-          <div className="mg-layer mg-layer--far">
-            <Image src="/images/monograph/stage/far.webp" alt="" fill priority sizes="150vw" />
+    <div ref={root} className="wf">
+      <div className="wf-stage">
+        {/* Leg 0: the concert, five planes; the title sits behind all but the sky. */}
+        <section className="wf-leg wf-hero" id="stop-0" aria-label="The crowd">
+          <div className="wf-media">
+            {PLANES.map((n, i) => (
+              <Fragment key={n}>
+                {i === 1 && (
+                  <h1 className="mg-cover-title">
+                    Hisham <em>Hany</em>
+                  </h1>
+                )}
+                <div className="mg-cover-media">
+                  <div className={`mg-layer mg-layer--${n}`}>
+                    <Image
+                      src={`/images/monograph/stage/${n}.webp`}
+                      alt={n === 'stage' ? 'A singer on stage before the pyramids at a Binghatti launch' : ''}
+                      fill
+                      priority
+                      sizes="150vw"
+                    />
+                  </div>
+                </div>
+              </Fragment>
+            ))}
           </div>
-        </div>
-        <h1 className="mg-cover-title">
-          Hisham <em>Hany</em>
-        </h1>
-        <div className="mg-cover-media">
-          <div className="mg-layer mg-layer--mid">
-            <Image src="/images/monograph/stage/mid.webp" alt="" fill priority sizes="150vw" />
+          <p className="wf-hero-intro">Photographer · Cairo · Commercial · Automotive · Fashion · Editorial</p>
+          <div className="wf-hero-peak">
+            <p className="wf-facts">Editorial · Binghatti · 2024 · Cairo</p>
+            <p className="wf-big">
+              Every frame had to stand alone <em>as a portrait.</em>
+            </p>
+            <Link href="/monograph/work/binghatti-cairo-launch-activation" className="wf-link">
+              Open the project
+            </Link>
           </div>
-        </div>
-        <div className="mg-cover-media">
-          <div className="mg-layer mg-layer--stage">
-            <Image src="/images/monograph/stage/stage.webp" alt="A singer on stage before the pyramids, Binghatti event" fill priority sizes="150vw" />
-          </div>
-        </div>
-        <div className="mg-cover-media">
-          <div className="mg-layer mg-layer--crowd">
-            <Image src="/images/monograph/stage/crowd.webp" alt="" fill priority sizes="150vw" />
-          </div>
-        </div>
-        <div className="mg-cover-media">
-          <div className="mg-layer mg-layer--hand">
-            <Image src="/images/monograph/stage/hand.webp" alt="" fill priority sizes="150vw" />
-          </div>
-        </div>
-        <div className="mg-cover-lines">
-          <span>Vol. 01</span>
-          <span>Commercial · Automotive · Fashion</span>
-          <span>Cairo, 2019 — 2026</span>
-        </div>
-        <p className="mg-cover-vol">
-          A monograph in plates. <span>Scroll to open ↓</span>
-        </p>
-      </section>
+        </section>
 
-      {/* Foreword */}
-      <section className="mg-foreword mg-paper" data-chapter="Foreword">
-        <p className="mg-eyebrow">Foreword</p>
-        <p className="mg-foreword-text">
-          {FOREWORD.map((l) => (
-            <span key={l} className="mg-foreword-line">
-              <span>{l}</span>
+        {stops.map((s, i) => (
+          <section key={s.slug} className="wf-leg" id={`stop-${i + 1}`} aria-label={s.title}>
+            <div className="wf-media">
+              <div className="wf-img" style={{ transformOrigin: s.focus }}>
+                <Image src={s.image} alt={`${s.title}, ${s.subtitle}`} fill sizes="100vw" style={{ objectPosition: s.focus }} />
+              </div>
+            </div>
+            <span className="wf-word" aria-hidden>
+              {s.word}
             </span>
-          ))}
-        </p>
-        <p className="mg-sign">— Hisham Hany, photographer</p>
-      </section>
-
-      {/* Plates — spreads that turn */}
-      <section className="mg-plates" data-chapter="Plates">
-        {spreads.map((p, i) => (
-          <article key={p.slug} className="mg-spread" style={{ zIndex: i + 1 }}>
-            <div className="mg-spread-img">
-              <Image src={p.image} alt={`${p.title} — ${p.subtitle ?? ''}`} fill sizes="(max-width: 768px) 100vw, 55vw" />
-            </div>
-            <div className="mg-spread-text">
-              <span className="mg-plate-no">Plate {String(i + 1).padStart(2, '0')}</span>
-              <h2>
-                {p.title}
-                <br />
-                <em>{p.subtitle}</em>
+            <div className={`wf-copy ${i % 2 ? 'wf-copy--trail' : 'wf-copy--lead'}`}>
+              <p className="wf-facts">{s.facts}</p>
+              <h2 className="wf-title">
+                {s.title} <em>{s.subtitle}</em>
               </h2>
-              <dl>
-                <dt>Client</dt>
-                <dd>{p.client}</dd>
-                <dt>Year</dt>
-                <dd>{p.year}</dd>
-                <dt>Field</dt>
-                <dd>{p.category}</dd>
-              </dl>
-              <Link href={`/monograph/work/${p.slug}`} className="mg-link">
-                Read the chapter →
+              <p className="wf-line">{s.line}</p>
+              <Link href={`/monograph/work/${s.slug}`} className="wf-link">
+                Open the project
               </Link>
             </div>
-            <i className="mg-spread-edge" aria-hidden />
-          </article>
+          </section>
         ))}
-      </section>
 
-      {/* Chapters — the five productions */}
-      <section className="mg-chapters mg-paper" data-chapter="Chapters">
-        {chapters.map((c, i) => (
-          <article key={c.slug} className="mg-chapter">
-            <span className="mg-chapter-num">{ROMAN[i]}</span>
-            <div className="mg-chapter-body">
-              <p className="mg-eyebrow">{c.eyebrow}</p>
-              <h3>{c.title}</h3>
-              <p>{c.description}</p>
-              <Link href="/monograph/services" className="mg-link">
-                The production →
-              </Link>
+        {/* Arrival: the man behind the camera, and the way to reach him. */}
+        <section className="wf-leg wf-arrive" id={`stop-${W.length - 1}`} aria-label="Hisham Hany">
+          <div className="wf-media">
+            <div className="wf-img" style={{ transformOrigin: '40% 40%' }}>
+              <Image src="/images/hisham-portrait-v2.jpg" alt="Hisham Hany with his camera" fill sizes="100vw" style={{ objectPosition: '40% 30%' }} />
             </div>
-            <div className="mg-chapter-plate">
-              <Image src={c.cover} alt="" fill sizes="(max-width: 768px) 90vw, 30vw" />
-            </div>
-          </article>
-        ))}
-      </section>
+          </div>
+          <div className="wf-copy wf-copy--trail">
+            <p className="wf-facts">Photographer · Cairo, Egypt</p>
+            <h2 className="wf-title">
+              Hisham <em>Hany</em>
+            </h2>
+            <ul className="wf-channels">
+              {channels.map((c) => (
+                <li key={c.k}>
+                  <span>{c.k}</span>
+                  <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
+                    {c.v}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <Link href="/contact" className="wf-cta">
+              Write a brief
+            </Link>
+          </div>
+        </section>
+      </div>
 
-      {/* Colophon */}
-      <section className="mg-colophon" data-chapter="Colophon">
-        <p className="mg-eyebrow">Colophon</p>
-        <h2>
-          This book is still being made.
-          <br />
-          <em>The next chapter could be yours.</em>
-        </h2>
-        <i className="mg-rule" />
-        <div className="mg-colophon-links">
-          <Link href="/monograph/work" className="mg-link">Contents</Link>
-          <Link href="/monograph/contact" className="mg-btn">Commission a chapter →</Link>
-        </div>
-      </section>
+      {/* The map: every stop of the night, clickable, with the current one marked. */}
+      <nav className="wf-map" aria-label="Stops">
+        <Link href="/monograph" className="wf-mark">
+          Hisham Hany
+        </Link>
+        <ol>
+          {names.map((n, i) => (
+            <li key={n}>
+              <a href={`#stop-${i}`} onClick={go(i)} aria-current={i === active ? 'location' : undefined}>
+                {n}
+              </a>
+            </li>
+          ))}
+        </ol>
+        <p className="wf-pages">
+          <Link href="/monograph/work">Contents</Link> <Link href="/monograph/about">About</Link>{' '}
+          <Link href="/monograph/services">Services</Link>
+        </p>
+      </nav>
+
+      <label className="wf-dial">
+        <span>Exposure</span>
+        <input type="range" min={-1} max={1} step={0.01} defaultValue={0} onChange={expose} aria-label="Exposure, night to day" />
+      </label>
+
+      <div className="wf-track" style={{ height: `${(TOTAL + 1) * 100}svh` }} aria-hidden />
     </div>
   )
 }
