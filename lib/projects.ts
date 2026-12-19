@@ -343,6 +343,20 @@ const raw: Omit<Project, 'slug'>[] = [
     image: '/images/Eicons_construction/Eicons_landscape-001.jpg',
     aspect: 'landscape',
   },
+  {
+    id: 19,
+    title: 'Cairo International Festival',
+    subtitle: 'Experimental Theatre, 29th Edition',
+    category: 'Editorial',
+    year: '2022',
+    client: 'Cairo International Festival for Experimental Theatre',
+    location: 'Cairo',
+    scope: 'Event + Editorial Coverage',
+    output: '12 selects',
+    description: 'The 29th Cairo International Festival for Experimental Theatre carried the name of Peter Brook, and its opening night drew ministers, directors and actors from across the region and beyond. Minister of Culture Neveen El Kilany opened the festival alongside its president, Gamal Yakout, with guests including Québécois playwright Dominic Champagne and Syrian actress Marwa Al-Atrash. We covered the night from the red carpet into the hall, photographing arrivals, interviews and greetings as they happened. Twelve selects make up the series.',
+    image: '/images/Events/Cairo%20theatre%20festival/CIFET_theatre-002.jpg',
+    aspect: 'landscape',
+  },
 ]
 
 /**
