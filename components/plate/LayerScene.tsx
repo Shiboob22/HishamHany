@@ -12,6 +12,7 @@ import type { Scene } from '@/lib/scenes'
 
 const ease = (t: number) => 1 - (1 - Math.min(1, Math.max(0, t))) ** 3
 const SIZES = 'max(100vw, 150svh)'
+const SIZES_TALL = '100vw'
 
 /**
  * A plate built from its own parts. The stage pins and the floor plate drifts
@@ -24,12 +25,18 @@ const SIZES = 'max(100vw, 150svh)'
 export default function LayerScene({ plate, scene, id }: { plate: Plate; scene: Scene; id?: string }) {
   const sectionRef = useRef<HTMLElement>(null)
   const mediaRef = useRef<HTMLDivElement>(null)
+  const boxRef = useRef<HTMLDivElement>(null)
   const floorRef = useRef<HTMLDivElement>(null)
   const layerRefs = useRef<(HTMLDivElement | null)[]>([])
   const shadowRef = useRef<HTMLDivElement>(null)
   const move = useCallback(
     (p: number) => {
-      if (floorRef.current) floorRef.current.style.transform = `translate3d(0, ${(0.5 - p) * 4}%, 0)`
+      const box = boxRef.current
+      if (scene.tall && box) {
+        // Portrait frame: pan it through the screen (stops at 60% so the seat and nose both stay in view); if it is shorter, centre it.
+        const over = box.offsetHeight - (box.parentElement?.clientHeight ?? 0)
+        box.style.transform = `translate3d(0, ${over > 0 ? -p * over * 0.6 : -over / 2}px, 0)`
+      } else if (floorRef.current) floorRef.current.style.transform = `translate3d(0, ${(0.5 - p) * 4}%, 0)`
       scene.layers.forEach((l, i) => {
         const el = layerRefs.current[i]
         if (!el) return
@@ -39,7 +46,7 @@ export default function LayerScene({ plate, scene, id }: { plate: Plate; scene: 
       })
       if (shadowRef.current) shadowRef.current.style.opacity = String(ease((p - 0.04) / 0.38))
     },
-    [scene.layers],
+    [scene.layers, scene.tall],
   )
   useScrollProgress(sectionRef, move, 'pin')
   useFullPlate(sectionRef, mediaRef)
@@ -47,10 +54,10 @@ export default function LayerScene({ plate, scene, id }: { plate: Plate; scene: 
   return (
     <section ref={sectionRef} id={id} data-plate data-credit={plate.credit} className="plate-pin plate-scene">
       <div className="plate-pin__stage">
-        <div ref={mediaRef} className="plate-full__media plate-scene__media">
-          <div className="plate-scene__box">
+        <div ref={mediaRef} className={`plate-full__media plate-scene__media${scene.tall ? ' plate-scene__media--tall' : ''}`}>
+          <div ref={boxRef} className={`plate-scene__box${scene.tall ? ' plate-scene__box--tall' : ''}`}>
             <div ref={floorRef} className="plate-layer" style={{ inset: '-3% 0' }}>
-              <Image src={scene.floor} alt={plate.alt} fill quality={90} sizes={SIZES} className="object-cover" />
+              <Image src={scene.floor} alt={plate.alt} fill quality={90} sizes={scene.tall ? SIZES_TALL : SIZES} className="object-cover" />
             </div>
             {scene.shadow && (
               <div
@@ -68,7 +75,7 @@ export default function LayerScene({ plate, scene, id }: { plate: Plate; scene: 
             )}
             {scene.layers.map((l, i) => (
               <div key={l.src} ref={(el) => { layerRefs.current[i] = el }} data-layer className="plate-layer inset-0">
-                <Image src={l.src} alt="" fill quality={90} sizes={SIZES} className="object-fill" />
+                <Image src={l.src} alt="" fill quality={90} sizes={scene.tall ? SIZES_TALL : SIZES} className="object-fill" />
               </div>
             ))}
           </div>

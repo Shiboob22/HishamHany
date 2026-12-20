@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import BriefClose from '@/components/plate/BriefClose'
 import LayerScene from '@/components/plate/LayerScene'
 import Photographer from '@/components/plate/Photographer'
-import PlateCard from '@/components/plate/PlateCard'
 import PlateCredit from '@/components/plate/PlateCredit'
 import PlateHero from '@/components/plate/PlateHero'
 import PlateIndex from '@/components/plate/PlateIndex'
@@ -25,17 +24,18 @@ export default function Home() {
   return (
     <main id="main" tabIndex={-1}>
       <PlateHero plate={hero} />
+      <LayerScene plate={hero} scene={SCENES.capital} />
       <LayerScene id="plate-detail" plate={mercedes} scene={SCENES.mercedes} />
 
       <section aria-label="Automotive">
         <LayerScene plate={seat} scene={SCENES.seat} />
         <LayerScene plate={vw} scene={SCENES.vw} />
-        <PlateCard plate={glide} pan />
+        <LayerScene plate={glide} scene={SCENES.glide} />
       </section>
 
       <section aria-label="People">
-        <PlateCard plate={first} />
-        <PlateCard plate={second} />
+        <LayerScene plate={first} scene={SCENES.glitch} />
+        <LayerScene plate={second} scene={SCENES.clay} />
       </section>
 
       <Photographer />
