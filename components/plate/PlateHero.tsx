@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useRef } from 'react'
+import BriefToggle from '@/components/plate/BriefToggle'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useScrollProgress } from '@/hooks/useScrollProgress'
@@ -67,6 +68,7 @@ export default function PlateHero({ plate }: { plate: Plate }) {
           <Link href={plate.href} className="link-underline text-fg">
             View series
           </Link>
+          <BriefToggle slug={plate.slug} name={plate.credit} />
         </figcaption>
       </figure>
     </section>

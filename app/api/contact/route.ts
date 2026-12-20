@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { checkRateLimit, getIp } from '@/lib/rate-limiter'
+import { getProject } from '@/lib/projects'
+import { SITE_URL } from '@/lib/site'
+import { BRIEF_MAX } from '@/lib/brief-shared'
 import { BUDGET_BANDS, LOCATIONS, USAGE, buildInquiryEmail, isShootMonth, isValidEmail } from './email'
 
 const TO_EMAIL = process.env.CONTACT_EMAIL || 'hishamshiboob@gmail.com'
@@ -79,6 +82,18 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'One of the fields is too long or invalid.' }, { status: 400 })
   }
 
+  // Series the visitor marked while browsing: a short list of known slugs, or nothing.
+  let references: { title: string; url: string }[] | undefined
+  if (body?.references !== undefined) {
+    const refs = body.references
+    const known = Array.isArray(refs) && refs.length <= BRIEF_MAX && refs.every((r) => typeof r === 'string' && getProject(r))
+    if (!known) return NextResponse.json({ error: 'One of the fields is too long or invalid.' }, { status: 400 })
+    references = Array.from(new Set(refs as string[])).map((slug) => {
+      const p = getProject(slug)!
+      return { title: [p.title, p.subtitle].filter(Boolean).join(' '), url: `${SITE_URL}/work/${slug}` }
+    })
+  }
+
   if (!name || !email || !message) {
     return NextResponse.json({ error: 'Name, email, and message are required.' }, { status: 400 })
   }
@@ -101,7 +116,7 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const { subject, html } = buildInquiryEmail({ name, email, project, budget, usage, location, month, message })
+    const { subject, html } = buildInquiryEmail({ name, email, project, budget, usage, location, month, message, references })
     // Resend returns { error } instead of throwing; treating it as success
     // once hid a dead API key while visitors saw "Message received".
     const { error } = await resend.emails.send({

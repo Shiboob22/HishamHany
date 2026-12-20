@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import PageHeader from '@/components/PageHeader'
 import ContactForm from '@/components/contact/ContactForm'
 import SocialIcon from '@/components/SocialIcons'
+import { getBriefCatalog } from '@/lib/plates'
 import { SITE, SOCIAL_LINKS, contactJsonLd } from '@/lib/site'
 
 export const metadata: Metadata = {
@@ -41,7 +42,7 @@ export default function ContactPage() {
         <div className="grid md:grid-cols-12 gap-x-8 gap-y-16">
           {/* Form */}
           <div className="md:col-span-7">
-            <ContactForm />
+            <ContactForm catalog={getBriefCatalog()} />
           </div>
 
           {/* Direct channels */}

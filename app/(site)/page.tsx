@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
-import ContactCta from '@/components/home/ContactCta'
+import BriefClose from '@/components/plate/BriefClose'
 import DetailStudy from '@/components/plate/DetailStudy'
 import Photographer from '@/components/plate/Photographer'
 import PlateCard from '@/components/plate/PlateCard'
 import PlateCredit from '@/components/plate/PlateCredit'
 import PlateHero from '@/components/plate/PlateHero'
 import PlateIndex from '@/components/plate/PlateIndex'
-import { getHomePlates } from '@/lib/plates'
+import { getBriefCatalog, getHomePlates } from '@/lib/plates'
 import { projects } from '@/lib/projects'
 
 export const metadata: Metadata = {
@@ -39,7 +39,7 @@ export default function Home() {
 
       <Photographer />
       <PlateIndex />
-      <ContactCta />
+      <BriefClose catalog={getBriefCatalog()} />
       <PlateCredit count={projects.length} />
     </main>
   )

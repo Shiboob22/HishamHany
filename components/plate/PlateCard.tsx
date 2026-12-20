@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import BriefToggle from '@/components/plate/BriefToggle'
 import PlateReveal from '@/components/plate/PlateReveal'
 import type { Plate } from '@/lib/plates'
 
@@ -30,6 +31,7 @@ export default function PlateCard({
               {plate.title}
             </h3>
             <p className="mt-1 font-sans text-label-sm uppercase text-muted">{plate.credit}</p>
+            <BriefToggle slug={plate.slug} name={plate.credit} className="mt-4" />
           </figcaption>
         </figure>
       </PlateReveal>

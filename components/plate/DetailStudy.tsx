@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useRef } from 'react'
+import BriefToggle from '@/components/plate/BriefToggle'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useScrollProgress } from '@/hooks/useScrollProgress'
@@ -42,6 +43,7 @@ export default function DetailStudy({ plate, frames }: { plate: Plate; frames: s
             <Link href={plate.href} className="link-underline text-fg">
               View series
             </Link>
+            <BriefToggle slug={plate.slug} name={plate.credit} />
           </p>
         </div>
         <div className="col-span-12 lg:col-span-6 lg:col-start-7 order-1 lg:order-2">

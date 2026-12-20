@@ -1,7 +1,8 @@
 // Server-only (getGallery reads the gallery manifest from disk). The curated
 // plates of the home page: which series, in which order, with which credit.
 import { getGallery } from '@/lib/galleries'
-import { getProject, type Project } from '@/lib/projects'
+import { getProject, projects, type Project } from '@/lib/projects'
+import type { BriefEntry } from '@/lib/brief-shared'
 
 export interface Plate {
   slug: string
@@ -56,4 +57,12 @@ export function getHomePlates() {
       toPlate('hands-of-clay-documentary-essay'),
     ],
   }
+}
+
+/** Every series, lean, for the brief list and the draft message. */
+export function getBriefCatalog(): BriefEntry[] {
+  return projects.map((p) => {
+    const name = [p.title, p.subtitle].filter(Boolean).join(' ')
+    return { slug: p.slug, name, credit: `${name} · ${p.year}`, src: p.image }
+  })
 }
