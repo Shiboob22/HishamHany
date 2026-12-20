@@ -1009,6 +1009,13 @@ html[data-js] [data-plate-reveal]:not([data-in]) { opacity: 0; transform: transl
 }
 .plate-pin { position: relative; height: 200svh; }
 .plate-pin__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.plate-scene { height: 300svh; }
+.plate-scene__media { display: flex; align-items: center; justify-content: center; padding-bottom: 26svh; }
+@media (min-width: 768px) { .plate-scene__media { padding-bottom: 0; } }
+/* The 3:2 frame the layers are registered to: covers the screen on desktop,
+   shown whole and edge to edge on a phone (the label then sits clear below it). */
+.plate-scene__box { position: relative; flex: none; aspect-ratio: 3 / 2; width: 100vw; overflow: hidden; }
+@media (min-width: 768px) { .plate-scene__box { width: max(100vw, 150svh); } }
 .plate-stack { position: absolute; inset: 0; }
 .plate-stack__frame { position: absolute; inset: 0; }
 .plate-stack__frame:not(:first-child) { opacity: 0; }
@@ -1017,6 +1024,9 @@ html[data-js] [data-plate-reveal]:not([data-in]) { opacity: 0; transform: transl
    --cut (clip-path) and --pan are written by hooks/useFullPlate. */
 .plate-over { --fg-rgb: 236 231 220; --muted-rgb: 205 200 190; --bg-rgb: 22 20 15; }
 .plate-scrim { background: linear-gradient(to top, rgb(22 20 15 / 0.8), rgb(22 20 15 / 0)); }
+@media (min-width: 768px) {
+  .plate-over-wide { --fg-rgb: 236 231 220; --muted-rgb: 205 200 190; --bg-rgb: 22 20 15; background: linear-gradient(to top, rgb(22 20 15 / 0.8), rgb(22 20 15 / 0)); }
+}
 .plate-full { position: relative; }
 .plate-full--pan { height: 220svh; }
 .plate-full__stage { position: relative; height: 72svh; overflow: hidden; }
@@ -1031,12 +1041,12 @@ html[data-js] .plate-full__media { clip-path: inset(0 calc(var(--cut, 1) * 38%))
   html[data-js] [data-plate-reveal]:not([data-in]) { opacity: 1; transform: none; }
   .plate-full--pan { height: auto; }
   .plate-full--pan .plate-full__stage { position: relative; height: 100svh; }
-  .plate-pin { height: auto; }
+  .plate-pin, .plate-scene { height: auto; }
   .plate-pin__stage { position: static; height: auto; overflow: visible; }
   .plate-pin__stage .plate-full__media { position: relative; }
   .plate-stack { position: relative; }
   .plate-stack__frame { position: relative; inset: auto; aspect-ratio: 3 / 2; opacity: 1 !important; }
-  .plate-pin__stage .plate-over { --fg-rgb: unset; --muted-rgb: unset; --bg-rgb: unset; position: static; background: none; }
+  .plate-pin__stage :is(.plate-over, .plate-over-wide) { --fg-rgb: unset; --muted-rgb: unset; --bg-rgb: unset; position: static; background: none; }
 }
 
 /* The NN / 100 readout is a counter, and Route A has none. The top bar stays. */

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import BriefClose from '@/components/plate/BriefClose'
-import DetailStudy from '@/components/plate/DetailStudy'
+import LayerScene from '@/components/plate/LayerScene'
 import Photographer from '@/components/plate/Photographer'
 import PlateCard from '@/components/plate/PlateCard'
 import PlateCredit from '@/components/plate/PlateCredit'
@@ -8,6 +8,7 @@ import PlateHero from '@/components/plate/PlateHero'
 import PlateIndex from '@/components/plate/PlateIndex'
 import { getBriefCatalog, getHomePlates } from '@/lib/plates'
 import { projects } from '@/lib/projects'
+import { SCENES } from '@/lib/scenes'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -18,17 +19,17 @@ export const metadata: Metadata = {
  * the pinned detail study, the arrival fades and the credit bar are client code.
  */
 export default function Home() {
-  const { hero, mercedes, details, automotive, people } = getHomePlates()
+  const { hero, mercedes, automotive, people } = getHomePlates()
   const [seat, vw, glide] = automotive
   const [first, second] = people
   return (
     <main id="main" tabIndex={-1}>
       <PlateHero plate={hero} />
-      <DetailStudy plate={mercedes} frames={details} />
+      <LayerScene id="plate-detail" plate={mercedes} scene={SCENES.mercedes} />
 
       <section aria-label="Automotive">
-        <PlateCard plate={seat} />
-        <PlateCard plate={vw} />
+        <LayerScene plate={seat} scene={SCENES.seat} />
+        <LayerScene plate={vw} scene={SCENES.vw} />
         <PlateCard plate={glide} pan />
       </section>
 

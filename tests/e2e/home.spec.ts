@@ -20,10 +20,10 @@ test.describe('Home page (Plate)', () => {
   test('hangs the curated plates, each linking to its series', async ({ page }) => {
     await page.goto('/')
     await expect(page.locator('#contact')).toBeVisible({ timeout: 30_000 })
-    // Hero + Mercedes detail study + three automotive + two people plates.
+    // Hero + Mercedes, SEAT and Volkswagen layered scenes + Glide + two people plates.
     const series = await page.locator('main [data-plate] a[href^="/work/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
     expect(new Set(series).size).toBe(7)
-    await expect(page.locator('#plate-detail .plate-stack__frame')).toHaveCount(3)
+    await expect(page.locator('#plate-detail [data-layer]')).toHaveCount(3)
   })
 
   test('the index links every project', async ({ page }) => {

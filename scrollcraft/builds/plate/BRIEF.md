@@ -46,3 +46,4 @@ Act 5 holds still on purpose: no motion for about 0.8 viewport heights, so the t
 ## Change log
 
 - 2026-12-20: home plates go full bleed (cover, clip-path reveal). Owner chose type over the photograph for these plates, so "no type over photographs" now applies to case studies and refit pages only. Labels sit on a bottom scrim, clear of the credit bar.
+- 2026-12-20: Mercedes, SEAT and Volkswagen plates become layered scenes (pinned, parts assemble by vertical slide and fade). Layers are the owner-supplied cut-outs, registered to one 3:2 frame; whole frame shown on phones. components/plate/DetailStudy.tsx is now unused.
