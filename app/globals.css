@@ -993,3 +993,33 @@ html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .site-hea
   /* The index arrives over the last scene the same way. */
   html[data-js] .after-chapters { margin-top: -100lvh; position: relative; z-index: 20; }
 }
+
+
+/* ─── Plate home ────────────────────────────────────────────────────────────
+   Route A motion: 600 ms ease-out fades and short vertical slides, nothing else.
+   The hidden starting states are gated on html[data-js] and reduced motion, so
+   no-JS and reduced-motion readers get the finished page. */
+.plate-frame { position: relative; overflow: hidden; background: rgb(var(--fg-rgb) / 0.06); }
+.plate-layer { position: absolute; will-change: transform; }
+[data-plate-reveal] { transition: opacity 600ms ease-out, transform 600ms ease-out; }
+html[data-js] [data-plate-reveal]:not([data-in]) { opacity: 0; transform: translateY(24px); }
+@keyframes plate-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .plate-enter { animation: plate-in 600ms ease-out backwards; }
+}
+.plate-pin { position: relative; height: 200svh; }
+.plate-pin__stage { position: sticky; top: 0; height: 100svh; }
+.plate-stack { position: relative; }
+.plate-stack__frame { position: absolute; inset: 0; }
+.plate-stack__frame:not(:first-child) { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  [data-plate-reveal] { transition: none; }
+  html[data-js] [data-plate-reveal]:not([data-in]) { opacity: 1; transform: none; }
+  .plate-pin { height: auto; }
+  .plate-pin__stage { position: static; height: auto; padding-top: 6rem; }
+  .plate-stack { aspect-ratio: auto; }
+  .plate-stack__frame { position: relative; inset: auto; aspect-ratio: 3 / 2; margin-bottom: 1.5rem; opacity: 1 !important; }
+}
+
+/* Plate home: the NN / 100 readout is a counter; the credit bar replaces it. */
+body:has(.plate-credit) .z-progress.fixed { display: none; }

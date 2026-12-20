@@ -1,45 +1,29 @@
 import { test, expect } from '@playwright/test'
 import { projects } from '../../lib/projects'
 
-test.describe('Home page', () => {
-  test('loads, reveals content, and shows every major section', async ({ page }) => {
+test.describe('Home page (Plate)', () => {
+  test('loads and shows every act, with one h1 and no runtime errors', async ({ page }) => {
     const pageErrors: string[] = []
     page.on('pageerror', (e) => pageErrors.push(e.message))
 
     await page.goto('/')
+    await expect(page.locator('#contact')).toBeVisible({ timeout: 30_000 })
 
-    // Wait for the last section.
-    const contact = page.locator('#contact')
-    await expect(contact).toBeVisible({ timeout: 30_000 })
-
-    // Major sections present: hero, the chapter journey, the index, and the
-    // lower page.
-    await expect(page.locator('#hero-section')).toBeAttached()
-    await expect(page.locator('#work')).toBeAttached()
-    await expect(page.locator('#index')).toBeAttached()
-    await expect(page.locator('#about')).toBeAttached()
-    await expect(page.locator('#services')).toBeAttached()
-
-    // Exactly one <h1> for document structure.
+    for (const id of ['#plate-01', '#plate-detail', '#photographer', '#index']) {
+      await expect(page.locator(id)).toBeAttached()
+    }
     await expect(page.locator('h1')).toHaveCount(1)
-
-    // No uncaught runtime errors during load.
+    await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(/Hisham\s*Hany\s*,\s*photographer in Cairo/)
     expect(pageErrors, pageErrors.join('\n')).toEqual([])
   })
 
-  test('the chapter journey hangs six real project photographs', async ({ page }) => {
+  test('hangs the curated plates, each linking to its series', async ({ page }) => {
     await page.goto('/')
     await expect(page.locator('#contact')).toBeVisible({ timeout: 30_000 })
-
-    const plates = page.locator('#work .chapter .plate-img')
-    await expect(plates).toHaveCount(6)
-
-    // The plates are lazy (only the hero is priority) — scroll the first into
-    // view the way a reader would so every engine's lazy-load distance fires.
-    const first = plates.first()
-    await first.scrollIntoViewIfNeeded()
-    await expect(first).toBeVisible()
-    await expect(first).toHaveJSProperty('complete', true)
+    // Hero + Mercedes detail study + three automotive + two people plates.
+    const series = await page.locator('main [data-plate] a[href^="/work/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
+    expect(new Set(series).size).toBe(7)
+    await expect(page.locator('#plate-detail .plate-stack__frame')).toHaveCount(3)
   })
 
   test('the index links every project', async ({ page }) => {

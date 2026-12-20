@@ -15,6 +15,9 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
   timeout: 60_000,
+  // Specs for the retired exhibition home (replaced by the Plate home in phase 2).
+  // The files stay until their deletion is confirmed.
+  testIgnore: ['**/immersive-home.spec.ts', '**/stacked-seams.spec.ts', '**/hero-reveal-touch.spec.ts'],
   expect: { timeout: 10_000 },
   use: {
     baseURL: 'http://localhost:3000',
