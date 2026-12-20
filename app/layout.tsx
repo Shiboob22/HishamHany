@@ -36,7 +36,7 @@ const splineMono = localFont({
 
 /**
  * Pre-hydration theme + knobs bootstrap. Runs synchronously before paint so the
- * correct theme/accent/intensity are applied with no flash. Reads a manual
+ * correct theme/intensity are applied with no flash. Reads a manual
  * choice from localStorage('hh-theme') first, else the OS preference. Mirrored
  * by SettingsProvider once React hydrates.
  */
@@ -46,7 +46,6 @@ const themeBootstrap = `(function(){try{
   var t=ls.getItem('hh-theme');
   if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
   d.dataset.theme=t;
-  var a=ls.getItem('hh-accent'); if(a){d.style.setProperty('--accent-rgb',a);}
   var i=ls.getItem('hh-intensity')||'balanced'; d.dataset.intensity=i;
   d.style.setProperty('--motion-intensity', i==='subtle'?'0.6':i==='bold'?'1.5':'1');
 }catch(e){}})();`
