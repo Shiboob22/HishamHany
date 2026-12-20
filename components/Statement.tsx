@@ -7,7 +7,7 @@ import { useReveal } from '@/hooks/useReveal'
 registerMotion()
 
 const STATEMENT = 'The image is the message — light, controlled; composition, deliberate.'
-const MARQUEE_WORDS = ['Fashion', 'Automotive', 'Editorial', 'Commercial', 'Cinematic', 'Portraiture']
+const MARQUEE_WORDS = ['Fashion', 'Automotive', 'Editorial', 'Commercial', 'Portraiture']
 
 /**
  * Inverted editorial statement — an always-dark feature panel carrying:

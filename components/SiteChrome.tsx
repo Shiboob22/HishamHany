@@ -10,7 +10,6 @@ import { MotionProvider } from '@/components/MotionProvider'
 // Animation-heavy chrome skips SSR; Navigation renders on the server so the
 // header (and its links) are in the initial HTML of every page.
 const SmoothScroll   = dynamic(() => import('@/components/SmoothScroll'),   { ssr: false })
-const Cursor         = dynamic(() => import('@/components/Cursor'),          { ssr: false })
 const ScrollProgress = dynamic(() => import('@/components/ScrollProgress'),  { ssr: false })
 
 /**
@@ -31,7 +30,6 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
       {/* Side-effect chrome — none of these may wrap `children`, or the page
           content would drop out of the server-rendered HTML (ssr: false). */}
       <RouteWipe />
-      <Cursor />
       <ScrollProgress />
       <SmoothScroll />
       <Navigation />

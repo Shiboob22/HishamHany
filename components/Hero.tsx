@@ -154,7 +154,7 @@ export default function Hero({ stageRef }: { stageRef?: RefObject<HTMLElement> }
             </h1>
 
             <p className="hero-fade mt-6 font-sans text-body-sm text-paper/70">
-              Fashion · Automotive · Cinematic
+              Fashion · Automotive · Commercial
             </p>
 
             <nav aria-label="Jump to" className="hero-fade mt-10 flex items-center gap-8">

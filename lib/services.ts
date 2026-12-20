@@ -58,7 +58,7 @@ export const services: Service[] = [
     title: 'Portraits & Headshots',
     eyebrow: 'Executive · Talent · Artist',
     description:
-      'Cinematic portraits that capture depth, presence, and character with intentional lighting — for the people who are the brand.',
+      'Portraits that capture depth, presence, and character with intentional lighting, for the people who are the brand.',
     idealFor: 'Executives, entrepreneurs, artists, and personal brands.',
     deliverables: ['Portrait session', 'Retouched selects', 'Press + profile crops', 'Usage-ready masters'],
     coverProject: 'hands-of-clay-documentary-essay',

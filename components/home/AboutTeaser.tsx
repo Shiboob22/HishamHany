@@ -39,7 +39,7 @@ export default function AboutTeaser() {
           <h2 className="font-serif text-display-sm text-fg" style={{ fontWeight: 300 }}>
             Commercial precision,
             <br />
-            <em className="text-accent italic">cinematic</em> atmosphere.
+            <em className="text-accent italic">controlled</em> light.
           </h2>
           <p className="font-sans text-body-sm text-muted mt-8 max-w-measure">
             Six years producing high-impact imagery for brands, media organizations,

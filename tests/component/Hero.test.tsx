@@ -51,7 +51,7 @@ describe('Hero — identity scene', () => {
     render(<Hero />)
     const h1 = screen.getByRole('heading', { level: 1 })
     expect(h1).toHaveAccessibleName(/Hisham\s*Hany, photographer in Cairo/)
-    expect(screen.getByText('Fashion · Automotive · Cinematic')).toBeInTheDocument()
+    expect(screen.getByText('Fashion · Automotive · Commercial')).toBeInTheDocument()
   })
 
   it('invites the scroll with real links, not a hover-only cue', () => {

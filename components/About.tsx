@@ -20,7 +20,7 @@ const stats = [
 
 const philosophy = [
   'Photography is the art of translating brand identity into a single, indelible frame. With 6+ years producing high-impact imagery for brands, media organizations, and cultural institutions — I approach every project as a precise visual problem to solve.',
-  'From sleek automotive campaigns to editorial fashion — my work lives at the intersection of commercial precision and cinematic atmosphere. Studio or on-location, I bring controlled light, composition, and narrative to every brief.',
+  'From sleek automotive campaigns to editorial fashion — my work lives at the intersection of commercial precision and atmosphere. Studio or on-location, I bring controlled light, composition, and narrative to every brief.',
   'Trusted to deliver 300+ publication-ready images per project under tight advertising and editorial deadlines. Precision is my discipline. The image is the message.',
 ]
 

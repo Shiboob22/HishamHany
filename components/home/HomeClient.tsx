@@ -20,7 +20,6 @@ import ContactCta from '@/components/home/ContactCta'
 // a reader (or a crawler, or a visitor without JS) needs is server-rendered:
 // hero, chapters, index, statement, about, services, commission, footer.
 const SmoothScroll   = dynamic(() => import('@/components/SmoothScroll'),   { ssr: false })
-const Cursor         = dynamic(() => import('@/components/Cursor'),          { ssr: false })
 const ScrollProgress = dynamic(() => import('@/components/ScrollProgress'),  { ssr: false })
 const TestimonialsDB = dynamic(() => import('@/components/TestimonialsDB'),  { ssr: false })
 
@@ -61,7 +60,6 @@ export default function HomeClient({
       <Loader onOpening={onOpening} onEntered={onEntered} />
       {/* Mounted only after the intro, so no second counter sits under it. */}
       {entered && <ScrollProgress chapters={SECTIONS} />}
-      {entered && <Cursor />}
       {/* Lenis attaches to the document, so SmoothScroll is a sibling, not a
           wrapper: an ssr:false wrapper would pull <main> out of the server HTML. */}
       <SmoothScroll />

@@ -6,8 +6,8 @@ import { startThemeTransition } from '@/lib/theme-transition'
 
 /**
  * Header cluster: the sun/moon theme toggle plus a small "tune" panel exposing
- * the motion/appearance knobs (accent, motion intensity, smooth-scroll, custom
- * cursor). Lives in the top-right of the nav. All controls are real buttons /
+ * the motion/appearance knobs (accent, motion intensity, smooth-scroll).
+ * Lives in the top-right of the nav. All controls are real buttons /
  * inputs so they stay keyboard-accessible.
  */
 export default function HeaderControls() {
@@ -115,12 +115,6 @@ export default function HeaderControls() {
                 label="Smooth scroll"
                 on={s.smoothScroll}
                 onChange={s.setSmoothScroll}
-              />
-              {/* Custom cursor */}
-              <Toggle
-                label="Custom cursor"
-                on={s.cursor}
-                onChange={s.setCursor}
               />
             </div>
           </>

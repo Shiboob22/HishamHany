@@ -19,7 +19,7 @@
   /* Theme-reactive roles (light defaults) */
   --bg-rgb:    var(--paper-rgb);
   --fg-rgb:    var(--ink-rgb);
-  --muted-rgb: 96 88 76;   /* warm taupe — dimmed ink */
+  --muted-rgb: 92 88 79;   /* #5C584F, Route A ink-muted */
   /* Errors only — a muted oxblood, 6.5:1 on paper (tests/unit/contrast.test.ts). */
   --danger-rgb: 150 40 36;
 
@@ -89,10 +89,10 @@
 /* Dark theme — invert the reactive roles; constants stay put. */
 [data-theme="dark"] {
   /* Ultramarine reads as black on ink — lift it for dark ground. */
-  --accent-rgb: 122 119 255;
+  --accent-rgb: 133 132 245;  /* #8584F5, Route A accent on Ink */
   --bg-rgb:    var(--ink-rgb);
   --fg-rgb:    var(--paper-rgb);
-  --muted-rgb: 170 164 152;   /* dimmed paper */
+  --muted-rgb: 169 164 153;   /* #A9A499, Route A ink-muted on Ink */
   --danger-rgb: 226 120 106;  /* lifted oxblood, 6.3:1 on ink */
 }
 
@@ -800,8 +800,8 @@ html[data-vt]::view-transition-group(*) { animation-duration: var(--dur-medium);
 html:not([data-js]) .site-header:has(~ main [data-scene="hero"]) {
   --bg-rgb:     var(--ink-rgb);
   --fg-rgb:     var(--paper-rgb);
-  --muted-rgb:  170 164 152;
-  --accent-rgb: 122 119 255;
+  --muted-rgb:  169 164 153;
+  --accent-rgb: 133 132 245;  /* #8584F5, Route A accent on Ink */
   --danger-rgb: 226 120 106;
   --bg:     rgb(var(--bg-rgb));
   --fg:     rgb(var(--fg-rgb));
