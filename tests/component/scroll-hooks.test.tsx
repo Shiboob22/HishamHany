@@ -84,7 +84,7 @@ describe('scroll-storytelling hooks under prefers-reduced-motion', () => {
 
   it('useProgressiveImage shows the image plainly', () => {
     render(<ProgressiveProbe />)
-    expect(gsapSet).toHaveBeenCalledWith(expect.anything(), { clipPath: 'none', scale: 1 })
+    expect(gsapSet).toHaveBeenCalledWith(expect.anything(), { opacity: 1, y: 0 })
     expect(gsapFromTo).not.toHaveBeenCalled()
   })
 

@@ -1021,5 +1021,5 @@ html[data-js] [data-plate-reveal]:not([data-in]) { opacity: 0; transform: transl
   .plate-stack__frame { position: relative; inset: auto; aspect-ratio: 3 / 2; margin-bottom: 1.5rem; opacity: 1 !important; }
 }
 
-/* Plate home: the NN / 100 readout is a counter; the credit bar replaces it. */
-body:has(.plate-credit) .z-progress.fixed { display: none; }
+/* The NN / 100 readout is a counter, and Route A has none. The top bar stays. */
+.z-progress.fixed { display: none; }
