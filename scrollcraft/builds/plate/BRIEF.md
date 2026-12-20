@@ -42,3 +42,7 @@ It's the site where you mark the photos you like as you scroll, and the last pag
 ## Authored silence
 
 Act 5 holds still on purpose: no motion for about 0.8 viewport heights, so the turn to Ink in act 6 lands. There is no empty viewport anywhere; a blank screen is a defect.
+
+## Change log
+
+- 2026-12-20: home plates go full bleed (cover, clip-path reveal). Owner chose type over the photograph for these plates, so "no type over photographs" now applies to case studies and refit pages only. Labels sit on a bottom scrim, clear of the credit bar.

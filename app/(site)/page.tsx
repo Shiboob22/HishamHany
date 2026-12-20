@@ -29,7 +29,7 @@ export default function Home() {
       <section aria-label="Automotive">
         <PlateCard plate={seat} />
         <PlateCard plate={vw} />
-        <PlateCard plate={glide} />
+        <PlateCard plate={glide} pan />
       </section>
 
       <section aria-label="People">

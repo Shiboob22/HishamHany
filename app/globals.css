@@ -1008,17 +1008,35 @@ html[data-js] [data-plate-reveal]:not([data-in]) { opacity: 0; transform: transl
   .plate-enter { animation: plate-in 600ms ease-out backwards; }
 }
 .plate-pin { position: relative; height: 200svh; }
-.plate-pin__stage { position: sticky; top: 0; height: 100svh; }
-.plate-stack { position: relative; }
+.plate-pin__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.plate-stack { position: absolute; inset: 0; }
 .plate-stack__frame { position: absolute; inset: 0; }
 .plate-stack__frame:not(:first-child) { opacity: 0; }
+
+/* Full-bleed plates: one screen of photograph, the label over a scrim at the foot.
+   --cut (clip-path) and --pan are written by hooks/useFullPlate. */
+.plate-over { --fg-rgb: 236 231 220; --muted-rgb: 205 200 190; --bg-rgb: 22 20 15; }
+.plate-scrim { background: linear-gradient(to top, rgb(22 20 15 / 0.8), rgb(22 20 15 / 0)); }
+.plate-full { position: relative; }
+.plate-full--pan { height: 220svh; }
+.plate-full__stage { position: relative; height: 72svh; overflow: hidden; }
+.plate-full--pan .plate-full__stage { position: sticky; top: 0; height: 100svh; }
+@media (min-width: 768px) { .plate-full__stage { height: 100svh; } }
+.plate-full__media { position: absolute; inset: 0; }
+html[data-js] .plate-full__media { clip-path: inset(0 calc(var(--cut, 1) * 38%)); }
+.plate-pan-img { object-position: 50% var(--pan, 30%); }
 @media (prefers-reduced-motion: reduce) {
+  html[data-js] .plate-full__media { clip-path: none; }
   [data-plate-reveal] { transition: none; }
   html[data-js] [data-plate-reveal]:not([data-in]) { opacity: 1; transform: none; }
+  .plate-full--pan { height: auto; }
+  .plate-full--pan .plate-full__stage { position: relative; height: 100svh; }
   .plate-pin { height: auto; }
-  .plate-pin__stage { position: static; height: auto; padding-top: 6rem; }
-  .plate-stack { aspect-ratio: auto; }
-  .plate-stack__frame { position: relative; inset: auto; aspect-ratio: 3 / 2; margin-bottom: 1.5rem; opacity: 1 !important; }
+  .plate-pin__stage { position: static; height: auto; overflow: visible; }
+  .plate-pin__stage .plate-full__media { position: relative; }
+  .plate-stack { position: relative; }
+  .plate-stack__frame { position: relative; inset: auto; aspect-ratio: 3 / 2; opacity: 1 !important; }
+  .plate-pin__stage .plate-over { --fg-rgb: unset; --muted-rgb: unset; --bg-rgb: unset; position: static; background: none; }
 }
 
 /* The NN / 100 readout is a counter, and Route A has none. The top bar stays. */

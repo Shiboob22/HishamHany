@@ -11,10 +11,11 @@ const DOME = '/images/concept/hero-dome.webp'
 const CHANDELIER = '/images/concept/hero-chandelier.webp'
 
 /**
- * Plate 01. Two planes in one frame, vertical travel only: the dome plate
- * drifts up slowly, the chandelier (true alpha, hung from the top edge of the
- * frame) rises faster, so it hangs in front and leaves first. No zoom, and no
- * type over the photograph: the name sits in its own column.
+ * Plate 01, full bleed. Two planes in one frame, vertical travel only: the dome
+ * plate drifts up slowly, the chandelier (true alpha, hung from the top of the
+ * photograph) rises faster, so it hangs in front and leaves first. The planes
+ * share one 3:2 box that covers the screen, so the chandelier stays on its
+ * anchor at any viewport. The name sits over a scrim at the foot.
  */
 export default function PlateHero({ plate }: { plate: Plate }) {
   const sectionRef = useRef<HTMLElement>(null)
@@ -32,45 +33,43 @@ export default function PlateHero({ plate }: { plate: Plate }) {
       id="plate-01"
       data-plate
       data-credit={plate.credit}
-      className="grid grid-cols-12 gap-x-6 px-6 md:px-20 pt-28 pb-20 lg:min-h-[100svh] lg:items-center"
+      className="plate-enter relative h-[100svh] overflow-hidden"
     >
-      <div className="plate-enter col-span-12 lg:col-span-5 order-2 lg:order-1 mt-10 lg:mt-0">
-        <p className="font-sans text-label-sm uppercase text-muted mb-8">Photographer · Cairo</p>
+      <div
+        className="absolute left-1/2 top-1/2 aspect-[3/2] -translate-x-1/2 -translate-y-1/2"
+        style={{ width: 'max(100vw, 150svh)' }}
+      >
+        <div ref={domeRef} className="plate-layer" style={{ inset: '-6% 0' }}>
+          <Image src={DOME} alt={plate.alt} fill priority quality={90} sizes="max(100vw, 150svh)" className="object-cover" />
+        </div>
+        <div
+          ref={chandelierRef}
+          className="plate-layer"
+          style={{ left: '27.6%', top: 0, width: '44.8%', aspectRatio: '1217 / 1327' }}
+        >
+          <Image src={CHANDELIER} alt="" fill priority sizes="45vw" className="object-contain object-top" />
+        </div>
+      </div>
+
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-bg/80 to-transparent" />
+      <div className="plate-over plate-scrim absolute inset-x-0 bottom-0 px-6 pb-14 pt-48 md:px-20">
+        <p className="mb-6 font-sans text-label-sm uppercase text-muted">Photographer · Cairo</p>
         <h1 className="font-serif text-display-lg text-fg" style={{ fontWeight: 400 }}>
           Hisham
           <br />
           Hany
           <span className="sr-only">, photographer in Cairo</span>
         </h1>
-        <p className="mt-8 font-sans text-body-sm text-muted max-w-measure-narrow">
-          Fashion, automotive, editorial and commercial photography.
-        </p>
-      </div>
-
-      <figure
-        className="plate-enter col-span-12 lg:col-span-6 lg:col-start-7 order-1 lg:order-2 lg:flex lg:flex-col lg:items-start"
-        style={{ animationDelay: '120ms' }}
-      >
-        <div className="plate-frame aspect-[4/5] w-full lg:h-[76svh] lg:w-auto">
-          <div ref={domeRef} className="plate-layer" style={{ inset: '-6% 0' }}>
-            <Image src={DOME} alt={plate.alt} fill priority sizes="(min-width: 1024px) 48vw, 100vw" className="object-cover" />
-          </div>
-          <div
-            ref={chandelierRef}
-            className="plate-layer left-[8%] top-0 w-[84%]"
-            style={{ aspectRatio: '1217 / 1327' }}
-          >
-            <Image src={CHANDELIER} alt="" fill priority sizes="(min-width: 1024px) 40vw, 84vw" className="object-contain object-top" />
-          </div>
-        </div>
-        <figcaption className="mt-4 flex flex-wrap items-baseline gap-x-6 gap-y-2 font-sans text-label-sm uppercase text-muted">
-          <span>{plate.credit}</span>
+        <div className="mt-6 flex flex-wrap items-baseline gap-x-6 gap-y-2 font-sans text-label-sm uppercase text-fg">
+          <p className="max-w-measure-narrow normal-case tracking-normal text-body-sm text-muted">
+            Fashion, automotive, editorial and commercial photography.
+          </p>
           <Link href={plate.href} className="link-underline text-fg">
             View series
           </Link>
           <BriefToggle slug={plate.slug} name={plate.credit} />
-        </figcaption>
-      </figure>
+        </div>
+      </div>
     </section>
   )
 }
