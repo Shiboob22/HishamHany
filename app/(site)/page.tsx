@@ -26,15 +26,15 @@ export default function Home() {
       <PlateHero plate={hero} />
       <DetailStudy plate={mercedes} frames={details} />
 
-      <section aria-label="Automotive" className="px-6 md:px-20 py-24 grid grid-cols-12 gap-x-6 gap-y-24 lg:gap-y-40">
-        <PlateCard plate={seat} className="col-span-12 lg:col-span-7 lg:col-start-6" sizes="(min-width: 1024px) 58vw, 100vw" />
-        <PlateCard plate={vw} className="col-span-12 lg:col-span-7" sizes="(min-width: 1024px) 58vw, 100vw" />
-        <PlateCard plate={glide} className="col-span-12 lg:col-span-6 lg:col-start-7" />
+      <section aria-label="Automotive">
+        <PlateCard plate={seat} />
+        <PlateCard plate={vw} />
+        <PlateCard plate={glide} />
       </section>
 
-      <section aria-label="People" className="px-6 md:px-20 py-24 grid grid-cols-12 gap-x-6 gap-y-16">
-        <PlateCard plate={first} aspect="aspect-[4/5]" className="col-span-12 md:col-span-6" sizes="(min-width: 768px) 46vw, 100vw" />
-        <PlateCard plate={second} aspect="aspect-[4/5]" className="col-span-12 md:col-span-6 md:mt-40" sizes="(min-width: 768px) 46vw, 100vw" />
+      <section aria-label="People">
+        <PlateCard plate={first} />
+        <PlateCard plate={second} />
       </section>
 
       <Photographer />
