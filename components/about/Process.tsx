@@ -7,12 +7,12 @@ const PRINCIPLES = [
   {
     num: '01',
     title: 'One conversation before any camera',
-    body: 'Every commission starts with the brief, not the gear. What the images need to do decides everything that follows — casting, location, light, and edit.',
+    body: 'Every commission starts with the brief, not the gear. What the images need to do decides everything that follows: casting, location, light, and edit.',
   },
   {
     num: '02',
     title: 'Controlled light, wherever the location',
-    body: 'Studio discipline travels. A street, a site office, or a dawn roadside gets the same intentional light as a cyclorama — that consistency is the signature.',
+    body: 'Studio discipline travels. A street, a site office, or a dawn roadside gets the same intentional light as a cyclorama. That consistency is the signature.',
   },
   {
     num: '03',
@@ -58,7 +58,7 @@ export default function Process() {
 
       <div className="mt-16 border-t border-line pt-8 flex flex-wrap items-baseline justify-between gap-6">
         <p className="font-sans text-body-sm text-muted max-w-measure">
-          The full production workflow — Discovery through Support — lives on the services page.
+          The full production workflow, Discovery through Support, lives on the services page.
         </p>
         <Link
           href="/services"

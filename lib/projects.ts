@@ -324,7 +324,7 @@ const raw: Omit<Project, 'slug'>[] = [
     client: 'Independent Reportage',
     location: 'Egypt',
     scope: 'Documentary Photo Essay',
-    output: 'Photo essay — 6 selects',
+    output: 'Photo essay, 6 selects',
     description: 'Hands of Clay is an independent photo essay made inside a working Egyptian pottery atelier, to document a living craft without staging it. A master potter carves a pierced vessel by window light while hand-thrown pieces dry in rows of matte pink. No lights were brought in and nothing was moved. Six selects tell the story completely, ending where the craft begins, at the hands.',
     image: '/images/Clay_journalism_project/Clay_journalism-008.JPG',
     aspect: 'landscape',
@@ -338,7 +338,7 @@ const raw: Omit<Project, 'slug'>[] = [
     client: 'EI.Cons Construction',
     location: 'Egypt',
     scope: 'Corporate Documentary',
-    output: '40 selects — leadership, crew, site progress',
+    output: '40 selects, leadership, crew, site progress',
     description: 'EI.Cons Construction commissioned a corporate documentary that would present the company through its own people. We walked an active development site with the crews in hard desert light, from the site office to the scaffold line, shooting as the day unfolded. People come first and machinery second, with the scale of the work carried by the frames. Forty selects cover leadership, crew and site progress.',
     image: '/images/Eicons_construction/Eicons_landscape-001.jpg',
     aspect: 'landscape',
@@ -355,8 +355,8 @@ const raw: Omit<Project, 'slug'>[] = [
 const EDITORIAL: Record<string, ProjectEditorial> = {
   'mercedes-benz-gle-450-detail-study': {
     overview: [
-      'A close-study automotive campaign built entirely on detail — light catching chrome badges, tail lamps burning red against lacquered black, the tactile precision of a luxury interior. No wide establishing shots. Every frame is a portrait of engineering.',
-      'The commission came from El Koptan, and the brief was simple to say and hard to do: make inventory feel like desire. The answer was to photograph the GLE the way a watchmaker is photographed — at the distance where craft becomes visible.',
+      'A close-study automotive campaign built entirely on detail, light catching chrome badges, tail lamps burning red against lacquered black, the tactile precision of a luxury interior. No wide establishing shots. Every frame is a portrait of engineering.',
+      'The commission came from El Koptan, and the brief was simple to say and hard to do: make inventory feel like desire. The answer was to photograph the GLE the way a watchmaker is photographed, at the distance where craft becomes visible.',
     ],
     objectives: [
       'Position the GLE 450 as an object of desire, not inventory',
@@ -364,7 +364,7 @@ const EDITORIAL: Record<string, ProjectEditorial> = {
       'Lead the rollout with a hero film cut from the same visual language',
     ],
     direction:
-      'Darkness as the stage, light as the subject. The palette holds to black, chrome, and signal red; each frame isolates one engineering decision and lets it carry the composition. The series reads in sequence — badge, lamp, stitch, line — like turning the pages of a specification written in light.',
+      'Darkness as the stage, light as the subject. The palette holds to black, chrome, and signal red; each frame isolates one engineering decision and lets it carry the composition. The series reads in sequence, badge, lamp, stitch, line, like turning the pages of a specification written in light.',
     approach:
       'A controlled studio-style production applied to a full-size vehicle: incremental lighting passes over the body panels, long exposures for the lamp signatures, macro work through the cabin. Twenty-seven selects and a hero film were delivered from a single sustained session.',
     features: ['mercedes-logo-3d'],
@@ -372,11 +372,11 @@ const EDITORIAL: Record<string, ProjectEditorial> = {
   },
   'volkswagen-jetta-showroom-campaign': {
     overview: [
-      'A dealer campaign for El Koptan’s Cairo showroom. The brief was practical: show the Jetta the way a buyer meets it — on the floor, plate on, under the showroom’s own light — with more care than a listing photo gets.',
+      'A dealer campaign for El Koptan’s Cairo showroom. The brief was practical: show the Jetta the way a buyer meets it, on the floor, plate on, under the showroom’s own light, with more care than a listing photo gets.',
       'The glass front of the showroom did the lighting. The work was placement: turning the car and choosing the angles where that daylight ran cleanly along the body lines, then moving in close on the grille, the lamps and the stitching in the cabin.',
     ],
     objectives: [
-      'Make the car look considered, not listed — inside a working showroom',
+      'Make the car look considered, not listed, inside a working showroom',
       'Work with the available daylight instead of bringing in a lighting rig',
       'Cover the full car and the details buyers ask about, as one consistent set',
     ],
@@ -389,7 +389,7 @@ const EDITORIAL: Record<string, ProjectEditorial> = {
   },
   'glitch-goods-street-edition': {
     overview: [
-      'A fashion campaign for Glitch Goods staged outside the studio — daylight on the brand, motion in the wardrobe. The set was the street itself: handheld, reactive, no marks.',
+      'A fashion campaign for Glitch Goods staged outside the studio, daylight on the brand, motion in the wardrobe. The set was the street itself: handheld, reactive, no marks.',
       'The result reads as document rather than catalogue, which is the whole point. The brand lives where the audience does, and the campaign meets it there.',
     ],
     objectives: [
@@ -398,14 +398,14 @@ const EDITORIAL: Record<string, ProjectEditorial> = {
       'Deliver a lookbook plus social cutdowns from one production',
     ],
     direction:
-      'Documentary grammar applied to fashion: real light, real backgrounds, movement kept in the frame. Styling stays sharp while everything around it stays honest — the tension between the two is the look.',
+      'Documentary grammar applied to fashion: real light, real backgrounds, movement kept in the frame. Styling stays sharp while everything around it stays honest, the tension between the two is the look.',
     approach:
-      'Handheld, fast, and unblocked — the talent moved through the location and the camera kept up. The edit favors frames where the wardrobe reads clean against the accident of the street.',
+      'Handheld, fast, and unblocked, the talent moved through the location and the camera kept up. The edit favors frames where the wardrobe reads clean against the accident of the street.',
     related: ['glitch-goods-germany-tour-editorial', 'glitch-goods-monochrome-color-study', 'baby-gang-childrenswear-campaign'],
   },
   'baby-gang-childrenswear-campaign': {
     overview: [
-      'A childrenswear campaign that resists the genre’s defaults — no over-saturation, no manufactured smiles. We shot kids being kids: mid-jump, mid-thought, mid-mess.',
+      'A childrenswear campaign that resists the genre’s defaults, no over-saturation, no manufactured smiles. We shot kids being kids: mid-jump, mid-thought, mid-mess.',
       'The clothes hold up because the people do. Editorial honesty applied to a category that rarely gets it.',
     ],
     objectives: [
@@ -416,13 +416,13 @@ const EDITORIAL: Record<string, ProjectEditorial> = {
     direction:
       'Let the kids set the tempo and design the frame around what actually happens. The grade stays natural; the humor stays real; the garments read because nothing else is performing.',
     approach:
-      'Play first, photography second — setups that invited motion (the jump-loop began as a game) with the camera positioned to catch it. Forty-four selects were delivered.',
+      'Play first, photography second, setups that invited motion (the jump-loop began as a game) with the camera positioned to catch it. Forty-four selects were delivered.',
     related: ['glitch-goods-street-edition', 'glitch-goods-kanta-product-story', 'glitch-goods-circle-kk-capsule'],
   },
   'binghatti-cairo-launch-activation': {
     overview: [
-      'Editorial coverage for Binghatti’s Cairo activation — a real-estate brand operating in luxury territory. The brief was to document without flattening: capture the room, the principals, the moment a deal is signed, but treat each frame as a portrait.',
-      'The output became the brand’s launch deck — coverage precise enough to function as campaign material.',
+      'Editorial coverage for Binghatti’s Cairo activation, a real-estate brand operating in luxury territory. The brief was to document without flattening: capture the room, the principals, the moment a deal is signed, but treat each frame as a portrait.',
+      'The output became the brand’s launch deck, coverage precise enough to function as campaign material.',
     ],
     objectives: [
       'Cover the activation without reducing it to event photography',
@@ -432,13 +432,13 @@ const EDITORIAL: Record<string, ProjectEditorial> = {
     direction:
       'Event coverage held to editorial standards: deliberate compositions, clean backgrounds found in real time, available light shaped rather than overpowered. Every frame had to survive as a standalone portrait.',
     approach:
-      'Two registers shot in parallel — the room as it happened, and portrait moments carved out of it. Twenty-two selects and a press kit were delivered on an event timeline.',
+      'Two registers shot in parallel, the room as it happened, and portrait moments carved out of it. Twenty-two selects and a press kit were delivered on an event timeline.',
     related: ['isis-festival-press-coverage', 'ayman-and-salma-private-celebration', 'new-administrative-capital-architectural-editorial'],
   },
   'new-administrative-capital-architectural-editorial': {
     overview: [
-      'An architectural editorial of Egypt’s New Administrative Capital — concrete, glass, scale. The brief was to shoot the buildings as portraits rather than infrastructure.',
-      'The frames treat geometry as subject. The series ran editorially and was retained by the developer — architecture photography doing both jobs at once.',
+      'An architectural editorial of Egypt’s New Administrative Capital, concrete, glass, scale. The brief was to shoot the buildings as portraits rather than infrastructure.',
+      'The frames treat geometry as subject. The series ran editorially and was retained by the developer, architecture photography doing both jobs at once.',
     ],
     objectives: [
       'Photograph new architecture as subject, not backdrop',
@@ -448,21 +448,21 @@ const EDITORIAL: Record<string, ProjectEditorial> = {
     direction:
       'Portraiture logic applied to buildings: one subject per frame, patient light, and compositions that let mass and line carry the image. The edit runs from the desert approach to the mosque interiors, each frame earning its place.',
     approach:
-      'Site study first, camera second — positions chosen for how the light would fall, then shot at the hours that proved it. The final edit runs as a single continuous visual argument.',
+      'Site study first, camera second, positions chosen for how the light would fall, then shot at the hours that proved it. The final edit runs as a single continuous visual argument.',
     related: ['binghatti-cairo-launch-activation', 'ei-cons-construction-on-site-documentary', 'isis-festival-press-coverage'],
   },
   'hands-of-clay-documentary-essay': {
     overview: [
       'A photo essay from inside a working Egyptian pottery atelier. A master potter carves a pierced vessel by window light; hand-thrown pieces dry in rows of matte pink; sculpted figures weather quietly in the yard.',
-      'This is photojournalism in the classic sense — available light, no direction, no styling. The essay observes the distance between a lump of clay and a finished object, and the hands that close it.',
+      'This is photojournalism in the classic sense, available light, no direction, no styling. The essay observes the distance between a lump of clay and a finished object, and the hands that close it.',
     ],
     objectives: [
       'Document a living craft without staging it',
-      'Let material — clay, dust, glaze — set the palette',
+      'Let material, clay, dust, glaze, set the palette',
       'Honor the maker as the center of the story',
     ],
     direction:
-      'Warm, unforced, and patient. The workshop’s own light does the work; the sequence moves from place, to process, to the potter himself, ending where the craft begins — at the hands.',
+      'Warm, unforced, and patient. The workshop’s own light does the work; the sequence moves from place, to process, to the potter himself, ending where the craft begins, at the hands.',
     approach:
       'A day spent observing rather than directing. No lights were brought in and nothing was moved; the edit keeps the six frames that tell the story completely.',
     related: ['new-administrative-capital-architectural-editorial', 'isis-festival-press-coverage', 'ei-cons-construction-on-site-documentary'],
@@ -470,7 +470,7 @@ const EDITORIAL: Record<string, ProjectEditorial> = {
   'ei-cons-construction-on-site-documentary': {
     overview: [
       'A corporate documentary for EI.Cons Construction, shot across an active development site in hard desert light. Engineers at their desks, crews between pours, structures mid-rise.',
-      'The commission treats a construction company the way editorial treats its subjects: people first, machinery second. The scale of the work is carried by the frames — not claimed by them.',
+      'The commission treats a construction company the way editorial treats its subjects: people first, machinery second. The scale of the work is carried by the frames, not claimed by them.',
     ],
     objectives: [
       'Humanize a construction brand through its own people',
@@ -478,9 +478,9 @@ const EDITORIAL: Record<string, ProjectEditorial> = {
       'Build a photographic library for corporate and recruitment use',
     ],
     direction:
-      'Two registers, one grade: environmental portraits of the team — site office to scaffold line — and the architecture of work itself, shot straight-on in the flat honesty of desert light.',
+      'Two registers, one grade: environmental portraits of the team, site office to scaffold line, and the architecture of work itself, shot straight-on in the flat honesty of desert light.',
     approach:
-      'A full site walk with the crews, shooting as the day unfolded — no staging beyond a pause and a glance. Forty selects cover leadership, workforce, and the build in progress.',
+      'A full site walk with the crews, shooting as the day unfolded, no staging beyond a pause and a glance. Forty selects cover leadership, workforce, and the build in progress.',
     related: ['new-administrative-capital-architectural-editorial', 'binghatti-cairo-launch-activation', 'hands-of-clay-documentary-essay'],
   },
 }

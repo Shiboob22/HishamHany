@@ -114,7 +114,7 @@
      painted without waiting for JS. `backwards` only: no transform is left on
      the wrapper afterwards (it would capture sticky/fixed descendants). The
      template turns it off when the page arrives under the shutter. */
-  html[data-js] [data-page-enter] { animation: page-enter var(--dur-slow) var(--ease-premium) backwards; }
+  html[data-js] [data-page-enter] { animation: page-enter 600ms ease-out backwards; }
 }
 @keyframes page-enter { from { opacity: 0; transform: translateY(16px); } }
 

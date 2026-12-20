@@ -174,7 +174,7 @@ export default function Navigation() {
             if (pathname === '/') window.scrollTo({ top: 0, behavior: 'smooth' })
             else wipeTo(() => router.push('/'))
           }}
-          aria-label="Hisham Hany — Home"
+          aria-label="Hisham Hany, Home"
         >
           <Logo size={42} />
         </a>

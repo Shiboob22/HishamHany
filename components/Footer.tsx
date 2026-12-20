@@ -27,7 +27,7 @@ export default function Footer() {
             {SITE.title}
           </p>
           <p className="font-sans text-label-sm uppercase text-muted mt-3">
-            {SITE.location} — worldwide by commission
+            {SITE.location}, worldwide by commission
           </p>
         </div>
 

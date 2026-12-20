@@ -38,7 +38,7 @@ export default function FeaturedStrip() {
       className="relative overflow-hidden border-t border-line md:min-h-screen md:flex md:flex-col md:justify-center"
     >
       <div className="flex items-baseline gap-3 px-6 md:px-12 pt-10 md:pt-0 mb-8 eyebrow">
-        <p>Featured — scroll</p>
+        <p>Featured</p>
         <span className="hidden md:inline ml-auto tabular-nums" aria-hidden="true">
           <span ref={counterRef}>01</span> / {String(featured.length).padStart(2, '0')}
         </span>
@@ -71,7 +71,7 @@ export default function FeaturedStrip() {
                 height={0}
                 sizes="(max-width: 768px) 78vw, 38vw"
                 quality={90}
-                className="attention-grade block w-full h-auto group-hover:scale-[1.04] transition-transform duration-swift ease-premium"
+                className="attention-grade block w-full h-auto"
                 priority={i < 2}
               />
             </div>
@@ -80,7 +80,7 @@ export default function FeaturedStrip() {
               <div>
                 <p className="font-serif text-fg text-lg md:text-xl leading-tight group-hover:text-accent transition-colors duration-300" style={{ fontWeight: 300 }}>
                   {p.title}
-                  {p.subtitle && <em className="italic text-fg/70"> — {p.subtitle}</em>}
+                  {p.subtitle && <em className="italic text-fg/70"> {p.subtitle}</em>}
                 </p>
                 <p className="eyebrow mt-1.5">
                   {p.category} · {p.year}

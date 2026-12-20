@@ -60,7 +60,7 @@ export function PortfolioArchive({ active }: { active: Filter }) {
   }
 
   const indexItems = filtered.map((p) => ({
-    title: p.subtitle ? `${p.title} — ${p.subtitle}` : p.title,
+    title: p.subtitle ? `${p.title} ${p.subtitle}` : p.title,
     meta: `${p.category} · ${p.client} · ${p.year}`,
     img: p.image,
     href: `/work/${p.slug}`,
@@ -68,7 +68,7 @@ export function PortfolioArchive({ active }: { active: Filter }) {
 
   return (
     <>
-      <PageHeader eyebrow={`Portfolio — ${projects.length} projects`} title="Selected" accent="Works" />
+      <PageHeader eyebrow={`Portfolio · ${projects.length} projects`} title="Selected" accent="Works" />
 
       <section className="px-6 md:px-12 pb-16">
         {/* Category rail — shareable filter state */}
@@ -124,7 +124,7 @@ function PortfolioCard({ project, index }: { project: (typeof projects)[number];
         ref={tilt}
         href={`/work/${project.slug}`}
         data-cursor="View Case"
-        aria-label={`View case study — ${project.title} ${project.subtitle ?? ''}`.trim()}
+        aria-label={`View case study: ${project.title} ${project.subtitle ?? ''}`.trim()}
         className="group block"
         style={{ transformStyle: 'preserve-3d', willChange: 'transform' }}
       >
@@ -143,7 +143,7 @@ function PortfolioCard({ project, index }: { project: (typeof projects)[number];
             height={0}
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
             quality={90}
-            className="attention-grade block w-full h-auto group-hover:scale-[1.03] transition-transform duration-swift ease-premium"
+            className="attention-grade block w-full h-auto"
             priority={index < 3}
           />
         </div>
@@ -152,7 +152,7 @@ function PortfolioCard({ project, index }: { project: (typeof projects)[number];
           <div>
             <p className="font-serif text-fg text-xl md:text-2xl leading-tight group-hover:text-accent transition-colors duration-300" style={{ fontWeight: 300 }}>
               {project.title}
-              {project.subtitle && <em className="italic text-fg/70"> — {project.subtitle}</em>}
+              {project.subtitle && <em className="italic text-fg/70"> {project.subtitle}</em>}
             </p>
             <p className="eyebrow mt-2">
               {project.category} · {project.client} · {project.year}

@@ -41,7 +41,7 @@ test.describe('Reduced motion', () => {
 
   test('portfolio featured strip swipes natively (no pinning)', async ({ page }) => {
     await page.goto('/portfolio')
-    await expect(page.getByText('Featured — scroll')).toBeVisible()
+    await expect(page.getByText('Featured', { exact: true })).toBeVisible()
     expect(await page.locator('.pin-spacer').count()).toBe(0)
   })
 })

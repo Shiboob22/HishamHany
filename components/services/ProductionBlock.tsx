@@ -28,16 +28,16 @@ export default function ProductionBlock({ service, flip }: { service: Service; f
               <div className="relative overflow-hidden bg-fg/5">
                 <Image
                   src={cover.image}
-                  alt={`${service.title} — from the ${cover.title} case study`}
+                  alt={`${service.title}, from the ${cover.title} case study`}
                   width={0}
                   height={0}
                   sizes="(max-width: 768px) 100vw, 40vw"
                   quality={90}
-                  className="develop block w-full h-auto group-hover:scale-[1.03] transition-transform duration-swift ease-premium"
+                  className="develop block w-full h-auto"
                 />
               </div>
               <p className="eyebrow mt-4 group-hover:text-muted transition-colors duration-300">
-                From the case study — {cover.title}
+                From the case study: {cover.title}
                 {cover.subtitle ? ` · ${cover.subtitle}` : ''} →
               </p>
             </Link>
@@ -48,7 +48,7 @@ export default function ProductionBlock({ service, flip }: { service: Service; f
         <div className={`md:col-span-6 ${flip ? 'md:order-1' : 'md:col-start-7'}`}>
           <div className="production-item">
             <p className="eyebrow">
-              {service.num} — {service.eyebrow}
+              {service.num} · {service.eyebrow}
             </p>
             <h2 className="font-serif text-display-sm text-fg mt-4" style={{ fontWeight: 300 }}>
               {service.title}
@@ -74,7 +74,7 @@ export default function ProductionBlock({ service, flip }: { service: Service; f
 
           <div className="production-item mt-10 flex flex-wrap items-baseline justify-between gap-6 border-t border-line pt-6">
             <p className="font-sans text-label-sm uppercase text-muted">
-              {service.priceFrom ? `Investment starts from ${service.priceFrom}` : 'Investment — on request'}
+              {service.priceFrom ? `Investment starts from ${service.priceFrom}` : 'Investment on request'}
             </p>
             <Link
               href="/contact"

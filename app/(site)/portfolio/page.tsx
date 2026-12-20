@@ -7,7 +7,7 @@ import { SITE, portfolioJsonLd } from '@/lib/site'
 export const metadata: Metadata = {
   title: `Fashion & Automotive Photography Portfolio, Cairo | ${SITE.name}`,
   description:
-    'The complete record — fashion, automotive, commercial, and editorial photography. Campaigns and case studies by Hisham Hany, Cairo.',
+    'The complete record: fashion, automotive, commercial, and editorial photography. Campaigns and case studies by Hisham Hany, Cairo.',
   alternates: { canonical: '/portfolio' },
 }
 

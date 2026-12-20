@@ -6,9 +6,9 @@ import { getBriefCatalog } from '@/lib/plates'
 import { SITE, SOCIAL_LINKS, contactJsonLd } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: `Send a Brief — Photographer in Cairo | ${SITE.name}`,
+  title: `Send a Brief | Photographer in Cairo | ${SITE.name}`,
   description:
-    'Start a project — commissions for fashion, automotive, commercial, and editorial photography. Replies within 24 hours, Cairo time.',
+    'Start a project: commissions for fashion, automotive, commercial, and editorial photography. Replies within 24 hours, Cairo time.',
   alternates: { canonical: '/contact' },
 }
 
@@ -25,10 +25,10 @@ export default function ContactPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd()) }}
       />
       <PageHeader
-        eyebrow="Contact — Cairo, Egypt"
+        eyebrow="Contact · Cairo, Egypt"
         title="Start a"
         accent="project"
-        lead="Tell me what the images need to do — campaign, launch, story, or portrait. Replies within 24 hours, Cairo time."
+        lead="Tell me what the images need to do: campaign, launch, story, or portrait. Replies within 24 hours, Cairo time."
         frameCaption="Your frame"
         frame={
           // Empty on purpose: the brief fills it.
@@ -84,7 +84,7 @@ export default function ContactPage() {
             <div className="border-t border-line pt-6 mt-10">
               <p className="eyebrow mb-4">Practical</p>
               <ul className="space-y-3 font-sans text-body-sm text-fg/75">
-                <li>Based in Cairo — worldwide by commission</li>
+                <li>Based in Cairo, worldwide by commission</li>
                 <li>Replies within 24 hours, Cairo time</li>
                 <li>Proposals are tailored; no fixed packages</li>
               </ul>
