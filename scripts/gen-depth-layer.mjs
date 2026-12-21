@@ -83,6 +83,8 @@ async function main() {
   const out = await sharp(raw).ensureAlpha().resize(W, H, { fit: 'cover', position: 'centre' }).png().toFile(outFile)
   console.log(`layer    ${out.width}x${out.height}  -> ${path.relative(ROOT, outFile)}`)
   if (out.width !== W || out.height !== H) throw new Error('Layer size does not match source')
+  const alpha = (await sharp(outFile).stats()).channels[3]
+  if (alpha.min === 255) console.warn('warning  layer is fully opaque: the model returned no transparency')
   if (Math.abs(rawMeta.width / rawMeta.height - W / H) > 0.01) {
     console.warn(`warning  source ${(W / H).toFixed(4)} is not a Gemini ratio; edges were trimmed to fit, check alignment`)
   }
