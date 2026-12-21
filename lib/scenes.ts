@@ -42,7 +42,7 @@ export const SCENES: Record<'mercedes' | 'seat' | 'vw' | 'capital' | 'glitch' | 
     shadow: true,
     layers: [
       { src: `${L}vw-car.webp`, y: 40, at: 0.04, dur: 0.38 },
-      { src: `${L}vw-wheels.webp`, y: 80, at: 0.33, dur: 0.3 },
+      { src: `${L}vw-wheels.webp`, y: 80, at: 0.2, dur: 0.3 },
       { src: `${L}vw-plate.webp`, y: 100, at: 0.6, dur: 0.25 },
     ],
   },

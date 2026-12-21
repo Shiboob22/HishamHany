@@ -41,7 +41,8 @@ export default function LayerScene({ plate, scene, id }: { plate: Plate; scene: 
         const el = layerRefs.current[i]
         if (!el) return
         const e = ease((p - l.at) / l.dur)
-        el.style.opacity = String(e)
+        // Opaque almost at once: a slow cross-fade shows the layers below through the part.
+        el.style.opacity = String(Math.min(1, Math.max(0, ((p - l.at) / l.dur) * 6)))
         el.style.transform = `translate3d(0, ${l.y * (1 - e)}%, 0)`
       })
       if (shadowRef.current) shadowRef.current.style.opacity = String(ease((p - 0.04) / 0.38))
