@@ -1009,16 +1009,13 @@ html[data-js] [data-plate-reveal]:not([data-in]) { opacity: 0; transform: transl
 }
 .plate-pin { position: relative; height: 200svh; }
 .plate-pin__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-.plate-scene { height: 300svh; }
-.plate-scene__media { display: flex; align-items: center; justify-content: center; padding-bottom: 26svh; }
-@media (min-width: 768px) { .plate-scene__media { padding-bottom: 0; } }
-/* The 3:2 frame the layers are registered to: covers the screen on desktop,
-   shown whole and edge to edge on a phone (the label then sits clear below it). */
-.plate-scene__box { position: relative; flex: none; aspect-ratio: 3 / 2; width: 100vw; overflow: hidden; }
-@media (min-width: 768px) { .plate-scene__box { width: max(100vw, 150svh); } }
-.plate-scene__media--tall { align-items: flex-start; padding-bottom: 0; }
-.plate-scene__box--tall { aspect-ratio: 2 / 3; width: 100vw; }
-@media (min-width: 768px) { .plate-scene__box--tall { width: 100vw; } }
+.plate-scene { height: 240svh; }
+/* The frame is fitted inside the screen, never cropped: nav above, caption below. */
+.plate-scene__stage { display: flex; flex-direction: column; padding: 4rem 0 3.25rem; }
+.plate-scene__media { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.plate-scene__box { position: relative; flex: none; aspect-ratio: var(--ar); width: min(100vw, calc((100svh - 17rem) * var(--ar))); overflow: hidden; }
+@media (min-width: 768px) { .plate-scene__box { width: min(100vw, calc((100svh - 13rem) * var(--ar))); } }
+.plate-hero__box { width: min(100vw, calc((100svh - 22rem) * 1.5)); }
 .plate-stack { position: absolute; inset: 0; }
 .plate-stack__frame { position: absolute; inset: 0; }
 .plate-stack__frame:not(:first-child) { opacity: 0; }
