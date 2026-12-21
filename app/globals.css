@@ -1011,11 +1011,14 @@ html[data-js] [data-plate-reveal]:not([data-in]) { opacity: 0; transform: transl
 .plate-pin__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .plate-scene { height: 240svh; }
 /* The frame is fitted inside the screen, never cropped: nav above, caption below. */
-.plate-scene__stage { display: flex; flex-direction: column; padding: 4rem 0 3.25rem; }
+.plate-scene__stage { display: flex; flex-direction: column; padding: 3.5rem 0 3.25rem; }
 .plate-scene__media { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
-.plate-scene__box { position: relative; flex: none; aspect-ratio: var(--ar); width: min(100vw, calc((100svh - 17rem) * var(--ar))); overflow: hidden; }
-@media (min-width: 768px) { .plate-scene__box { width: min(100vw, calc((100svh - 13rem) * var(--ar))); } }
-.plate-hero__box { width: min(100vw, calc((100svh - 22rem) * 1.5)); }
+/* Photo and caption travel as one group, so no gap opens between them. */
+.plate-scene__group { width: min(100vw, calc((100svh - 17rem) * var(--ar))); }
+@media (min-width: 768px) { .plate-scene__group { width: min(100vw, calc((100svh - 13rem) * var(--ar))); } }
+.plate-scene__box { position: relative; aspect-ratio: var(--ar); width: 100%; overflow: hidden; }
+.plate-hero__group { --ar: 1.5; width: min(100vw, calc((100svh - 20rem) * var(--ar))); }
+@media (min-width: 768px) { .plate-hero__group { width: min(100vw, calc((100svh - 17rem) * var(--ar))); } }
 .plate-stack { position: absolute; inset: 0; }
 .plate-stack__frame { position: absolute; inset: 0; }
 .plate-stack__frame:not(:first-child) { opacity: 0; }

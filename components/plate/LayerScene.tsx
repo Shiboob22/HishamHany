@@ -41,46 +41,55 @@ export default function LayerScene({ plate, scene, id }: { plate: Plate; scene: 
     <section ref={sectionRef} id={id} data-plate data-credit={plate.credit} className="plate-pin plate-scene">
       <div className="plate-pin__stage plate-scene__stage">
         <div className="plate-scene__media">
-          <div className="plate-scene__box" style={{ '--ar': scene.tall ? 2 / 3 : 3 / 2 } as React.CSSProperties}>
-            <Image src={scene.floor} alt={plate.alt} fill quality={95} sizes="100vw" className="object-fill" />
-            {scene.shadow && (
-              <div
-                ref={shadowRef}
-                aria-hidden="true"
-                className="plate-layer"
-                style={{
-                  left: '20%',
-                  width: '66%',
-                  top: '74%',
-                  height: '12%',
-                  background: 'radial-gradient(closest-side, rgb(30 22 12 / 0.45), transparent)',
-                }}
+          <div className="plate-scene__group" style={{ '--ar': scene.tall ? 2 / 3 : 3 / 2 } as React.CSSProperties}>
+            <div className="plate-scene__box">
+              <Image src={scene.floor} alt={plate.alt} fill quality={95} sizes="100vw" className="object-fill" />
+              {scene.shadow && (
+                <div
+                  ref={shadowRef}
+                  aria-hidden="true"
+                  className="plate-layer"
+                  style={{
+                    left: '20%',
+                    width: '66%',
+                    top: '74%',
+                    height: '12%',
+                    background: 'radial-gradient(closest-side, rgb(30 22 12 / 0.45), transparent)',
+                  }}
+                />
+              )}
+              {scene.layers.map((l, i) => (
+                <div
+                  key={l.src}
+                  ref={(el) => {
+                    layerRefs.current[i] = el
+                  }}
+                  data-layer
+                  className="plate-layer inset-0"
+                >
+                  <Image src={l.src} alt="" fill quality={95} sizes="100vw" className="object-fill" />
+                </div>
+              ))}
+              <Link
+                href={plate.href}
+                className="absolute inset-0 z-10"
+                aria-label={`${plate.title} ${plate.subtitle ?? ''}, view series`.trim()}
               />
-            )}
-            {scene.layers.map((l, i) => (
-              <div key={l.src} ref={(el) => { layerRefs.current[i] = el }} data-layer className="plate-layer inset-0">
-                <Image src={l.src} alt="" fill quality={95} sizes="100vw" className="object-fill" />
-              </div>
-            ))}
-            <Link
-              href={plate.href}
-              className="absolute inset-0 z-10"
-              aria-label={`${plate.title} ${plate.subtitle ?? ''}, view series`.trim()}
-            />
+            </div>
+            <PlateReveal className="plate-scene__caption flex flex-wrap items-baseline gap-x-6 gap-y-2 px-6 pt-3 md:px-0">
+              <h2 className="font-serif text-display-sm text-fg" style={{ fontWeight: 400 }}>
+                {plate.title}
+              </h2>
+              <p className="font-sans text-label-sm uppercase text-muted">{plate.subtitle ?? plate.category}</p>
+              <p className="flex items-baseline gap-x-6 font-sans text-label-sm uppercase text-fg">
+                <Link href={plate.href} className="link-underline">
+                  View series
+                </Link>
+                <BriefToggle slug={plate.slug} name={plate.credit} />
+              </p>
+            </PlateReveal>
           </div>
         </div>
-        <PlateReveal className="plate-scene__caption flex flex-wrap items-baseline gap-x-6 gap-y-2 px-6 pb-6 md:px-20">
-          <h2 className="font-serif text-display-sm text-fg" style={{ fontWeight: 400 }}>
-            {plate.title}
-          </h2>
-          <p className="font-sans text-label-sm uppercase text-muted">{plate.subtitle ?? plate.category}</p>
-          <p className="flex items-baseline gap-x-6 font-sans text-label-sm uppercase text-fg">
-            <Link href={plate.href} className="link-underline">
-              View series
-            </Link>
-            <BriefToggle slug={plate.slug} name={plate.credit} />
-          </p>
-        </PlateReveal>
       </div>
     </section>
   )
