@@ -28,3 +28,6 @@ tsconfig.tsbuildinfo
 
 # Local Claude Code session config
 .claude/
+
+# Template is safe to commit (placeholders only)
+!.env.example
