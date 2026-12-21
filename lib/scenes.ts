@@ -22,11 +22,11 @@ const L = '/images/layers/'
 
 export const SCENES: Record<'mercedes' | 'seat' | 'vw' | 'capital' | 'glitch' | 'clay' | 'glide', Scene> = {
   mercedes: {
-    floor: `${L}merc-grille.webp`,
+    floor: `${L}merc2-grille.webp`,
     layers: [
-      { src: `${L}merc-disc.webp`, y: 80, at: 0.04, dur: 0.3 },
-      { src: `${L}merc-star.webp`, y: -90, at: 0.28, dur: 0.35 },
-      { src: `${L}merc-bezel.webp`, y: -70, at: 0.55, dur: 0.3 },
+      { src: `${L}merc2-frame.webp`, y: 80, at: 0.04, dur: 0.3 },
+      { src: `${L}merc2-star.webp`, y: -90, at: 0.3, dur: 0.35 },
+      { src: `${L}merc2-bezel.webp`, y: -70, at: 0.58, dur: 0.3 },
     ],
   },
   seat: {
@@ -56,12 +56,8 @@ export const SCENES: Record<'mercedes' | 'seat' | 'vw' | 'capital' | 'glitch' | 
     ],
   },
   glitch: {
-    floor: `${L}glitch-painting.webp`,
-    layers: [
-      { src: `${L}glitch-sweater.webp`, y: 70, at: 0.04, dur: 0.3 },
-      { src: `${L}glitch-head.webp`, y: -90, at: 0.3, dur: 0.3 },
-      { src: `${L}glitch-marks.webp`, y: -40, at: 0.58, dur: 0.25 },
-    ],
+    floor: `${L}glitch2-painting.webp`,
+    layers: [{ src: `${L}glitch2-man.webp`, y: 90, at: 0.08, dur: 0.6 }],
   },
   clay: {
     floor: `${L}clay-room.webp`,
