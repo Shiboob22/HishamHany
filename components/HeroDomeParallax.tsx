@@ -10,10 +10,10 @@ import { useScrollProgress } from '@/hooks/useScrollProgress'
  * hero has scrolled past; at the top of the page all four sit at 0, the exact photograph.
  */
 const LAYERS = [
-  { name: 'dome-bg', z: 0, travel: 0, quality: 90 },
-  { name: 'muqarnas-mid', z: 10, travel: 12, quality: 90 },
-  { name: 'chandelier-hero', z: 20, travel: 28, quality: 85 },
-  { name: 'frieze-fg', z: 30, travel: 42, quality: 90 },
+  { name: 'dome-bg', z: 0, travel: 0 },
+  { name: 'muqarnas-mid', z: 10, travel: 12 },
+  { name: 'chandelier-hero', z: 20, travel: 28 },
+  { name: 'frieze-fg', z: 30, travel: 42 },
 ]
 
 /** Full-bleed dome in four planes, vertical travel only. `children` (the copy) hang between chandelier and frieze. */
@@ -32,7 +32,6 @@ export default function HeroDomeParallax({ alt, children }: { alt: string; child
             alt={l.z === 0 ? alt : ''}
             fill
             priority
-            quality={l.quality}
             sizes="max(100vw, 160vh)"
             className="dome-hero__layer"
             style={{ zIndex: l.z, '--y': `calc(var(--p, 0) * ${-l.travel}px)` } as React.CSSProperties}

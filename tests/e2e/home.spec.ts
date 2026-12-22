@@ -66,7 +66,8 @@ test.describe('Home page (Plate)', () => {
     await expect(page.locator('#contact')).toBeAttached({ timeout: 30_000 })
     await page.getByRole('button', { name: /Add to my brief/ }).first().click()
     await page.reload()
-    await expect(page.locator('button[aria-pressed="true"]')).toHaveCount(1)
+    // The New Capital series hangs twice (hero and layered scene): both buttons answer.
+    await expect(page.locator('button[aria-pressed="true"]')).toHaveCount(2)
     await expect(page.locator('#contact').getByRole('list', { name: 'Series in my brief' }).or(page.locator('#contact section[aria-label="Series in my brief"] li'))).toHaveCount(1)
 
     await page.fill('#contact-your-name', 'Test')
