@@ -22,6 +22,14 @@ const LAYERS = [
   { depth: 'fg', z: 'z-30', src: '/hero/new-capital/frieze-fg.png' },
 ] as const
 
+/** The intro opens once every layer is decoded, not just the backplate: a cut-out still
+ *  decoding when the curtain parts paints as bare ink under the already-visible title. */
+let pending: number = LAYERS.length
+function layerReady(e: { currentTarget: HTMLImageElement }) {
+  const done = () => { if (--pending === 0) markHeroSettled() }
+  e.currentTarget.decode().then(done, done)
+}
+
 /** Every layer overhangs the stage so depth travel never shows an edge. */
 const BLEED = { top: -HERO_DEPTH.bleed, bottom: -HERO_DEPTH.bleed }
 
@@ -38,8 +46,12 @@ function layer(l: (typeof LAYERS)[number]) {
         // Taller-than-3:2 screens crop by height, so the photo renders ~1.5× the viewport height wide.
         sizes="(max-aspect-ratio: 3/2) 160vh, 100vw"
         quality={90}
+        // sync: the compositor may not skip these on a re-raster (Chrome's deferred image decode
+        // would paint the layer as bare ink for a frame or two mid-scroll).
+        decoding="sync"
         className="object-cover object-center"
-        {...(bg ? { onLoad: markHeroSettled, onError: markHeroSettled } : {})}
+        onLoad={layerReady}
+        onError={layerReady}
       />
     </div>
   )
@@ -56,7 +68,7 @@ export default function HeroDomeParallax({ children }: { children: ReactNode }) 
     <>
       <div className="hero-media absolute inset-0 z-20 will-change-transform">
         <div className="scene-drift absolute inset-0">
-          <div className="absolute inset-x-0" style={BLEED}>
+          <div className="hero-recede absolute inset-x-0" style={BLEED}>
             {LAYERS.slice(0, 3).map(layer)}
             {/* Static legibility scrim, localized to the copy block (upper left): over the chandelier, under the framing — the frieze is never dimmed. */}
             <div
@@ -73,7 +85,7 @@ export default function HeroDomeParallax({ children }: { children: ReactNode }) 
       {children}
       <div className="hero-media absolute inset-0 z-30 pointer-events-none will-change-transform">
         <div className="scene-drift absolute inset-0">
-          <div className="absolute inset-x-0" style={BLEED}>{LAYERS.slice(3).map(layer)}</div>
+          <div className="hero-recede absolute inset-x-0" style={BLEED}>{LAYERS.slice(3).map(layer)}</div>
         </div>
       </div>
     </>

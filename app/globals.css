@@ -903,6 +903,11 @@ html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .site-hea
    Static exhibition plates in normal flow — everything visible. */
 .hero-media { transform: scale(1.06); transform-origin: center 40%; }
 .hero-layer { will-change: transform; pointer-events: none; }
+/* The hero's recede (useChapterScroll tweens --recede on .scene-recede). Applied to the media
+   groups only, so the display copy is never scaled; both groups share the box, so they stay
+   registered. The standalone `scale` property stays clear of the transforms GSAP writes. */
+.hero-recede { scale: var(--recede, 1); transform-origin: 50% 40%; will-change: scale; }
+
 @media (prefers-reduced-motion: reduce) { .hero-layer { transform: translate3d(0, 0, 0) !important; } }
 .chapter-plate .plate-img { transform: scale(1.06); }
 
