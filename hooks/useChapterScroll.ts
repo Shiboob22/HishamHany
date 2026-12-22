@@ -125,8 +125,7 @@ function setupImmersive(items: HTMLElement[], hero: HTMLElement | null) {
     hero.querySelectorAll<HTMLElement>('[data-depth]').forEach((layer) => {
       const d = HERO_DEPTH[layer.dataset.depth as 'bg' | 'mid' | 'hero' | 'fg']
       if (!d) return
-      const scale = 'scale' in d ? d.scale : [1, 1]
-      tl.fromTo(layer, { y: d.y[0], scale: scale[0], force3D: true }, { y: d.y[1], scale: scale[1], duration: 1 }, 0)
+      tl.fromTo(layer, { y: d.y[0], force3D: true }, { y: d.y[1], duration: 1 }, 0)
     })
     heroDrive = driver(tl)
   }

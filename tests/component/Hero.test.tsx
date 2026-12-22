@@ -130,11 +130,11 @@ describe('Hero — depth stack', () => {
     // Same box for every layer (registration): each fills its group's bleed box.
     const boxes = new Set(layers.map((l) => (l.parentElement as HTMLElement).getAttribute('style')))
     expect(boxes.size).toBe(1)
-    // Copy (z-10) sits above the far group (z-0) and below the framing group (z-20).
+    // Copy (z-25) sits above the far group (z-20) and below the framing group (z-30).
     const group = (el: Element) => el.closest('.hero-media')!.className
-    expect(group(layers[2])).toContain('z-0')
-    expect(group(layers[3])).toContain('z-20')
-    expect(container.querySelector('.hero-copy')!.className).toContain('z-10')
+    expect(group(layers[2])).toContain('z-20')
+    expect(group(layers[3])).toContain('z-30')
+    expect(container.querySelector('.hero-copy')!.className).toContain('z-[25]')
   })
 
   it('names the photograph once; the cut-outs above it are decorative', () => {

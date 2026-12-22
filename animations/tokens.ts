@@ -245,17 +245,18 @@ export const CHAPTER = {
 
 /**
  * Hero depth stack — px travel (and bg scale) of each cut-out layer across the
- * hero's exit (progress 0 → 1). Nearer layers travel further. `bleed` is the px
+ * hero's exit (progress 0 → 1). Nearer layers travel further; translation only —
+ * a per-layer scale would break the mid / fg seam. `bleed` is the px
  * every layer overhangs the stage top and bottom: it must stay ≥ the largest
  * |y| here, or a layer's edge shows. All layers share one box, so they stay
  * in registration whatever the viewport.
  */
 export const HERO_DEPTH = {
   bleed: 64,
-  bg: { y: [-12, 0], scale: [1.04, 1] },
-  mid: { y: [-24, 16] },
-  hero: { y: [-44, 28] },
-  fg: { y: [-60, 36] },
+  bg: { y: [0, 0] },
+  mid: { y: [-12, 12] },
+  hero: { y: [-28, 28] },
+  fg: { y: [-42, 42] },
 } as const
 
 /**
