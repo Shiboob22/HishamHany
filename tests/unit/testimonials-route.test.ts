@@ -24,4 +24,12 @@ describe('GET /api/testimonials (public)', () => {
     // The route applies a `where(eq(visible, true))` filter; assert it was issued.
     expect(__lastCall('where')).toBeDefined()
   })
+
+  it('returns an empty list, not a 500, when the database is unavailable', async () => {
+    // A thenable that rejects when awaited, like a Neon client without DATABASE_URL.
+    __queue({ then: (_ok: unknown, fail: (e: unknown) => void) => fail(new Error('DATABASE_URL is not set')) })
+    const res = await GET()
+    expect(res.status).toBe(200)
+    expect(await res.json()).toEqual([])
+  })
 })

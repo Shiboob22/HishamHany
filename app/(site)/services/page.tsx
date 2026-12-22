@@ -9,7 +9,7 @@ import { services } from '@/lib/services'
 import { SITE, servicesJsonLd } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: `Commercial Photographer in Cairo & Dubai — Services | ${SITE.name}`,
+  title: `Commercial Photographer in Cairo & Dubai, Services | ${SITE.name}`,
   description:
     'Five productions — fashion campaigns, automotive, commercial and product, portraits, editorial and events. Creative direction to delivery for agencies in Egypt, the UAE and Saudi Arabia.',
   alternates: { canonical: '/services' },
@@ -28,10 +28,10 @@ export default function ServicesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesJsonLd(services)) }}
       />
       <PageHeader
-        eyebrow={`Services — ${services.length} productions`}
+        eyebrow={`Services · ${services.length} productions`}
         title="Productions"
         accent="not packages."
-        lead="Every engagement runs the same spine — creative direction, production, post, delivery — shaped to the brief. Photography is the deliverable; the process is the service."
+        lead="Every engagement runs the same spine (creative direction, production, post, delivery), shaped to the brief. Photography is the deliverable; the process is the service."
         frame={
           // Contact sheet: one frame per production, opening in sequence.
           <div className="grid grid-cols-5 gap-1.5 aspect-[4/3]">

@@ -19,7 +19,7 @@
   /* Theme-reactive roles (light defaults) */
   --bg-rgb:    var(--paper-rgb);
   --fg-rgb:    var(--ink-rgb);
-  --muted-rgb: 96 88 76;   /* warm taupe — dimmed ink */
+  --muted-rgb: 92 88 79;   /* #5C584F, Route A ink-muted */
   /* Errors only — a muted oxblood, 6.5:1 on paper (tests/unit/contrast.test.ts). */
   --danger-rgb: 150 40 36;
 
@@ -89,10 +89,10 @@
 /* Dark theme — invert the reactive roles; constants stay put. */
 [data-theme="dark"] {
   /* Ultramarine reads as black on ink — lift it for dark ground. */
-  --accent-rgb: 122 119 255;
+  --accent-rgb: 133 132 245;  /* #8584F5, Route A accent on Ink */
   --bg-rgb:    var(--ink-rgb);
   --fg-rgb:    var(--paper-rgb);
-  --muted-rgb: 170 164 152;   /* dimmed paper */
+  --muted-rgb: 169 164 153;   /* #A9A499, Route A ink-muted on Ink */
   --danger-rgb: 226 120 106;  /* lifted oxblood, 6.3:1 on ink */
 }
 
@@ -114,7 +114,7 @@
      painted without waiting for JS. `backwards` only: no transform is left on
      the wrapper afterwards (it would capture sticky/fixed descendants). The
      template turns it off when the page arrives under the shutter. */
-  html[data-js] [data-page-enter] { animation: page-enter var(--dur-slow) var(--ease-premium) backwards; }
+  html[data-js] [data-page-enter] { animation: page-enter 600ms ease-out backwards; }
 }
 @keyframes page-enter { from { opacity: 0; transform: translateY(16px); } }
 
@@ -800,8 +800,8 @@ html[data-vt]::view-transition-group(*) { animation-duration: var(--dur-medium);
 html:not([data-js]) .site-header:has(~ main [data-scene="hero"]) {
   --bg-rgb:     var(--ink-rgb);
   --fg-rgb:     var(--paper-rgb);
-  --muted-rgb:  170 164 152;
-  --accent-rgb: 122 119 255;
+  --muted-rgb:  169 164 153;
+  --accent-rgb: 133 132 245;  /* #8584F5, Route A accent on Ink */
   --danger-rgb: 226 120 106;
   --bg:     rgb(var(--bg-rgb));
   --fg:     rgb(var(--fg-rgb));
@@ -993,3 +993,80 @@ html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .site-hea
   /* The index arrives over the last scene the same way. */
   html[data-js] .after-chapters { margin-top: -100lvh; position: relative; z-index: 20; }
 }
+
+
+/* ─── Plate home ────────────────────────────────────────────────────────────
+   Route A motion: 600 ms ease-out fades and short vertical slides, nothing else.
+   The hidden starting states are gated on html[data-js] and reduced motion, so
+   no-JS and reduced-motion readers get the finished page. */
+.plate-frame { position: relative; overflow: hidden; background: rgb(var(--fg-rgb) / 0.06); }
+.plate-layer { position: absolute; will-change: transform; }
+[data-plate-reveal] { transition: opacity 600ms ease-out, transform 600ms ease-out; }
+html[data-js] [data-plate-reveal]:not([data-in]) { opacity: 0; transform: translateY(24px); }
+@keyframes plate-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .plate-enter { animation: plate-in 600ms ease-out backwards; }
+}
+.plate-pin { position: relative; height: 200svh; }
+.plate-pin__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.plate-scene { height: 240svh; }
+/* The frame is fitted inside the screen, never cropped: nav above, caption below. */
+.plate-scene__stage { display: flex; flex-direction: column; padding: 3.5rem 0 3.25rem; }
+.plate-scene__media { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+/* Photo and caption travel as one group, so no gap opens between them. */
+.plate-scene__group { width: min(100vw, calc((100svh - 17rem) * var(--ar))); }
+@media (min-width: 768px) { .plate-scene__group { width: min(100vw, calc((100svh - 13rem) * var(--ar))); } }
+.plate-scene__box { position: relative; aspect-ratio: var(--ar); width: 100%; overflow: hidden; }
+/* Home hero (HeroDomeParallax). The stage overhangs the frame by more than the longest layer
+   travel (42px), so no plane ever shows its edge; the frame clips. */
+.dome-hero { position: relative; isolation: isolate; overflow: hidden; height: max(100svh, 34rem); background: var(--ink); }
+.dome-hero__stage { position: absolute; inset: -44px 0; }
+.dome-hero__layer { object-fit: cover; pointer-events: none; will-change: transform; transform: translate3d(0, var(--y, 0), 0); }
+.dome-hero__scrim { position: absolute; inset: 0; z-index: 22; pointer-events: none; background: linear-gradient(to bottom, rgb(var(--ink-rgb) / 0.75), rgb(var(--ink-rgb) / 0) 8rem), radial-gradient(ellipse 42% 72% at 0 28%, rgb(var(--ink-rgb) / 0.92) 30%, rgb(var(--ink-rgb) / 0)); }
+/* The foot dissolves into the page once scrolling starts; at rest the frieze is untouched. */
+.dome-hero::after { content: ''; position: absolute; inset: auto 0 0; height: 9rem; z-index: 31; pointer-events: none; background: linear-gradient(to top, var(--bg), rgb(var(--bg-rgb) / 0)); opacity: calc(var(--p, 0) * 4); }
+.dome-hero__copy { position: absolute; z-index: 25; top: 6rem; left: 3rem; width: max(12rem, 23vw); }
+.dome-hero__copy h1 { width: min-content; }
+/* Tall screens have no free wall beside the chandelier: the dome hangs lower and its dark crown fades into ink behind the name. */
+@media (max-aspect-ratio: 5/4) {
+  .dome-hero__stage { top: 13.5rem; }
+  .dome-hero__scrim { background: linear-gradient(to bottom, var(--ink) 13.5rem, rgb(var(--ink-rgb) / 0) 22rem); }
+  .dome-hero__copy { top: 5.5rem; left: 0; width: 100%; padding: 0 2rem; }
+  .dome-hero__copy h1 { width: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .dome-hero__layer { transform: translate3d(0, 0, 0); } }
+.plate-stack { position: absolute; inset: 0; }
+.plate-stack__frame { position: absolute; inset: 0; }
+.plate-stack__frame:not(:first-child) { opacity: 0; }
+
+/* Full-bleed plates: one screen of photograph, the label over a scrim at the foot.
+   --cut (clip-path) and --pan are written by hooks/useFullPlate. */
+.plate-over { --fg-rgb: 236 231 220; --muted-rgb: 205 200 190; --bg-rgb: 22 20 15; }
+.plate-scrim { background: linear-gradient(to top, rgb(22 20 15 / 0.8), rgb(22 20 15 / 0)); }
+@media (min-width: 768px) {
+  .plate-over-wide { --fg-rgb: 236 231 220; --muted-rgb: 205 200 190; --bg-rgb: 22 20 15; background: linear-gradient(to top, rgb(22 20 15 / 0.8), rgb(22 20 15 / 0)); }
+}
+.plate-full { position: relative; }
+.plate-full--pan { height: 220svh; }
+.plate-full__stage { position: relative; height: 72svh; overflow: hidden; }
+.plate-full--pan .plate-full__stage { position: sticky; top: 0; height: 100svh; }
+@media (min-width: 768px) { .plate-full__stage { height: 100svh; } }
+.plate-full__media { position: absolute; inset: 0; }
+html[data-js] .plate-full__media { clip-path: inset(0 calc(var(--cut, 1) * 38%)); }
+.plate-pan-img { object-position: 50% var(--pan, 30%); }
+@media (prefers-reduced-motion: reduce) {
+  html[data-js] .plate-full__media { clip-path: none; }
+  [data-plate-reveal] { transition: none; }
+  html[data-js] [data-plate-reveal]:not([data-in]) { opacity: 1; transform: none; }
+  .plate-full--pan { height: auto; }
+  .plate-full--pan .plate-full__stage { position: relative; height: 100svh; }
+  .plate-pin, .plate-scene { height: auto; }
+  .plate-pin__stage { position: static; height: auto; overflow: visible; }
+  .plate-pin__stage .plate-full__media { position: relative; }
+  .plate-stack { position: relative; }
+  .plate-stack__frame { position: relative; inset: auto; aspect-ratio: 3 / 2; opacity: 1 !important; }
+  .plate-pin__stage :is(.plate-over, .plate-over-wide) { --fg-rgb: unset; --muted-rgb: unset; --bg-rgb: unset; position: static; background: none; }
+}
+
+/* The NN / 100 readout is a counter, and Route A has none. The top bar stays. */
+.z-progress.fixed { display: none; }

@@ -8,7 +8,7 @@ export const SITE_URL = (
 export const SITE = {
   url: SITE_URL,
   name: 'Hisham Hany',
-  title: 'Hisham Hany — Commercial & Automotive Photographer, Cairo',
+  title: 'Hisham Hany | Commercial & Automotive Photographer, Cairo',
   description:
     'Cairo-based commercial, automotive and fashion photographer for agencies and brands across Egypt, the UAE and Saudi Arabia.',
   jobTitle: 'Photographer',

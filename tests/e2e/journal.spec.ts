@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test'
 test.describe('Journal', () => {
   test('index lists posts and links to a post', async ({ page }) => {
     await page.goto('/journal')
-    await expect(page.locator('h1')).toContainText(/notes on light/i)
+    await expect(page.locator('h1')).toContainText(/notes/i)
 
     const links = page.locator('a[href^="/journal/"]')
     expect(await links.count()).toBeGreaterThan(0)

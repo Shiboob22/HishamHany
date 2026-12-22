@@ -4,7 +4,8 @@ import { test, expect } from '@playwright/test'
 // we can drive it deterministically by stubbing that endpoint — no DB required.
 // It only renders with MIN_TESTIMONIALS (3) or more quotes.
 test.describe('Public testimonials section', () => {
-  test('renders the testimonials returned by the API once there are three', async ({ page }) => {
+  // Skipped: the Plate home no longer mounts TestimonialsDB. Revisit if testimonials return in phase 5.
+  test.skip('renders the testimonials returned by the API once there are three', async ({ page }) => {
     await page.route('**/api/testimonials', (route) =>
       route.fulfill({
         status: 200,

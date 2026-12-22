@@ -6,8 +6,8 @@ import { startThemeTransition } from '@/lib/theme-transition'
 
 /**
  * Header cluster: the sun/moon theme toggle plus a small "tune" panel exposing
- * the motion/appearance knobs (accent, motion intensity, smooth-scroll, custom
- * cursor). Lives in the top-right of the nav. All controls are real buttons /
+ * the motion knobs (intensity, smooth-scroll).
+ * Lives in the top-right of the nav. All controls are real buttons /
  * inputs so they stay keyboard-accessible.
  */
 export default function HeaderControls() {
@@ -68,28 +68,6 @@ export default function HeaderControls() {
                 Appearance
               </p>
 
-              {/* Accent */}
-              <div className="flex items-center justify-between mb-5">
-                <label htmlFor="hh-accent" className="font-sans text-[0.62rem] text-fg/80">Accent</label>
-                <div className="flex items-center gap-2">
-                  <input
-                    id="hh-accent"
-                    type="color"
-                    value={s.accent}
-                    onChange={(e) => s.setAccent(e.target.value)}
-                    className="h-6 w-8 cursor-pointer rounded-sm border border-fg/15 bg-transparent p-0"
-                    aria-label="Accent colour"
-                  />
-                  <button
-                    type="button"
-                    onClick={s.resetAccent}
-                    className="font-sans text-[0.5rem] tracking-[0.15em] uppercase text-muted hover:text-accent transition-colors"
-                  >
-                    Reset
-                  </button>
-                </div>
-              </div>
-
               {/* Motion intensity */}
               <div className="mb-5">
                 <p className="font-sans text-[0.62rem] text-fg/80 mb-2">Motion</p>
@@ -115,12 +93,6 @@ export default function HeaderControls() {
                 label="Smooth scroll"
                 on={s.smoothScroll}
                 onChange={s.setSmoothScroll}
-              />
-              {/* Custom cursor */}
-              <Toggle
-                label="Custom cursor"
-                on={s.cursor}
-                onChange={s.setCursor}
               />
             </div>
           </>

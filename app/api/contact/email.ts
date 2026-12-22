@@ -39,6 +39,8 @@ export interface Inquiry {
   location?: string
   month?: string
   message: string
+  /** Series the visitor marked while browsing, resolved server-side. */
+  references?: { title: string; url: string }[]
 }
 
 export function buildInquiryEmail(input: Inquiry): { subject: string; html: string } {
@@ -52,6 +54,9 @@ export function buildInquiryEmail(input: Inquiry): { subject: string; html: stri
     month: escapeHtml(input.month || ''),
     message: escapeHtml(input.message).replace(/\n/g, '<br>'),
   }
+  const series = (input.references ?? [])
+    .map((r) => `<a href="${escapeHtml(r.url)}" style="color:#8584f5">${escapeHtml(r.title)}</a>`)
+    .join('<br>')
 
   // Scannable in the inbox: rank briefs without opening them.
   const tags = [safe.project || 'General', safe.usage, safe.budget, safe.location, safe.month].filter(Boolean)
@@ -72,6 +77,7 @@ export function buildInquiryEmail(input: Inquiry): { subject: string; html: stri
         ${row('Budget', safe.budget)}
         ${row('Location', safe.location)}
         ${row('Shoot month', safe.month)}
+        ${row('Series', series)}
       </table>
       <div style="margin-top:24px;padding-top:24px;border-top:1px solid rgba(223,215,197,0.1)">
         <p style="color:#aaa79f;font-size:12px;letter-spacing:0.1em;margin-bottom:10px">Message</p>

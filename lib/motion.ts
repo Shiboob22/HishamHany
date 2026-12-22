@@ -102,11 +102,6 @@ export const MOTION = {
     /** Scrub smoothing for horizontal galleries (seconds of lag). */
     scrub: 0.4,
   },
-  progressive: {
-    /** Image entrance: starting inset (%) and overscale. */
-    inset: 10,
-    scale: 1.06,
-  },
 
   /**
    * Ambient loop durations + scroll-velocity coupling — the decorative

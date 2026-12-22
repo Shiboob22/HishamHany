@@ -5,7 +5,7 @@ import { getAllPosts, formatDate } from '@/lib/journal'
 import { SITE } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: `Journal — ${SITE.name}`,
+  title: `Journal | ${SITE.name}`,
   description: 'Notes on light, composition, and the craft of commercial photography.',
   alternates: { canonical: '/journal' },
 }

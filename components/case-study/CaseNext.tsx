@@ -12,7 +12,7 @@ import { useTilt } from '@/hooks/useTilt'
 /**
  * Case-study closer: three related projects as editorial cards, then a
  * full-width invitation into the next project with its cover as the stage.
- * The next cover peeks in and settles as this section scrolls into view — a
+ * The next cover fades in as this section scrolls into view — a
  * plain scrub tied to the section's own entrance, no pin — so the handoff
  * reads as a held preview rather than a flat static banner.
  */
@@ -36,10 +36,9 @@ export default function CaseNext({
     const ctx = gsap.context(() => {
       gsap.fromTo(
         el,
-        { opacity: 0.06, scale: 1.08 },
+        { opacity: 0.06 },
         {
           opacity: 0.25,
-          scale: 1,
           ease: 'none',
           scrollTrigger: {
             trigger: el,
@@ -94,7 +93,7 @@ export default function CaseNext({
             fill
             sizes="100vw"
             quality={90}
-            className="object-cover object-center opacity-25 group-hover:opacity-40 group-hover:scale-[1.03] transition-all duration-swift ease-premium"
+            className="object-cover object-center opacity-25 group-hover:opacity-40 transition-opacity duration-swift ease-premium"
           />
           <div className="absolute inset-0 bg-bg/60 group-hover:bg-bg/45 transition-colors duration-swift" />
         </div>
@@ -135,7 +134,7 @@ function RelatedCard({ project }: { project: Project }) {
             width={0}
             height={0}
             sizes="(max-width: 768px) 100vw, 33vw"
-            className="block w-full h-auto group-hover:scale-[1.04] transition-transform duration-swift ease-premium"
+            className="block w-full h-auto"
           />
         </div>
         <p className="eyebrow mt-5">

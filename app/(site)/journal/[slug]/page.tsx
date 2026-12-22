@@ -13,7 +13,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const post = getPost(params.slug)
   if (!post) return {}
   return {
-    title: `${post.title} — ${SITE.name}`,
+    title: `${post.title} | ${SITE.name}`,
     description: post.excerpt,
     alternates: { canonical: `/journal/${post.slug}` },
     openGraph: {

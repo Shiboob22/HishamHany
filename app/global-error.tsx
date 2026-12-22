@@ -23,13 +23,13 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
         }}
       >
         <main>
-          <p style={{ fontFamily: 'ui-monospace, Menlo, monospace', fontSize: 11, letterSpacing: '0.3em', textTransform: 'uppercase', color: 'rgb(96 88 76)' }}>
+          <p style={{ fontFamily: 'ui-monospace, Menlo, monospace', fontSize: 11, letterSpacing: '0.3em', textTransform: 'uppercase', color: 'rgb(92 88 79)' }}>
             Out of focus
           </p>
           <h1 style={{ fontSize: 'clamp(2.5rem, 7vw, 5.5rem)', fontWeight: 400, lineHeight: 0.95, margin: '1.5rem 0' }}>
             This page didn’t load.
           </h1>
-          <p style={{ fontFamily: 'ui-monospace, Menlo, monospace', fontSize: 15, lineHeight: 1.75, color: 'rgb(96 88 76)', maxWidth: '38rem' }}>
+          <p style={{ fontFamily: 'ui-monospace, Menlo, monospace', fontSize: 15, lineHeight: 1.75, color: 'rgb(92 88 79)', maxWidth: '38rem' }}>
             Something failed on my side, not yours. Try again, or email{' '}
             <a href={`mailto:${SITE.email}`} style={{ color: 'rgb(36 33 201)' }}>
               {SITE.email}

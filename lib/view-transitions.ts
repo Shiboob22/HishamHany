@@ -1,7 +1,6 @@
 'use client'
 
 import { prefersReducedMotion } from '@/lib/motion'
-import { wipeTo } from '@/animations/transitions'
 
 export type NavClass = 'morph' | 'shutter'
 
@@ -123,7 +122,7 @@ export function navigateWithTransition(from: string, href: string, push: () => v
     }
   }
 
-  wipeTo(push)
+  push() // Route A: no curtain; the incoming page fades in (app/template.tsx)
   return 'shutter'
 }
 

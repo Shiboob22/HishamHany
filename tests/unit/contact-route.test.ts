@@ -82,6 +82,30 @@ describe('POST /api/contact', () => {
     expect(sendMock).not.toHaveBeenCalled()
   })
 
+  describe('references (series marked while browsing)', () => {
+    const valid = { name: 'A', email: 'a@b.com', message: 'hi' }
+    const slug = 'seat-ibiza-dealer-campaign'
+
+    it('lists known series, with links, in the email', async () => {
+      const res = await POST(post({ ...valid, references: [slug, slug] }))
+      expect(res.status).toBe(200)
+      const html = sendMock.mock.calls[0][0].html as string
+      expect(html).toContain(`/work/${slug}`)
+      expect(html.split(`/work/${slug}`)).toHaveLength(2)
+    })
+
+    it.each([
+      ['an unknown slug', ['nope']],
+      ['a non-array', 'seat-ibiza-dealer-campaign'],
+      ['a non-string entry', [3]],
+      ['more than twelve entries', Array.from({ length: 13 }, () => 'seat-ibiza-dealer-campaign')],
+    ])('rejects %s with 400', async (_label, references) => {
+      const res = await POST(post({ ...valid, references }))
+      expect(res.status).toBe(400)
+      expect(sendMock).not.toHaveBeenCalled()
+    })
+  })
+
   it('escapes HTML in the outgoing email body', async () => {
     await POST(post({ name: '<script>x</script>', email: 'a@b.com', message: 'hi' }))
     const arg = sendMock.mock.calls[0][0]

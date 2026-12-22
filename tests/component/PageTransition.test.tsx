@@ -55,7 +55,7 @@ describe('Template (mask-wipe page transition)', () => {
     expect(wrapper.style.opacity).not.toBe('0')
   })
 
-  it('renders home visible immediately (loader owns that entrance)', () => {
+  it('fades the home in like every other page (no loader)', () => {
     usePathname.mockReturnValue('/')
     const { container } = render(
       <Template>
@@ -63,7 +63,7 @@ describe('Template (mask-wipe page transition)', () => {
       </Template>
     )
     expect(screen.getByText('home content')).toBeInTheDocument()
-    expect((container.firstChild as HTMLElement).hasAttribute('data-page-enter')).toBe(false)
+    expect((container.firstChild as HTMLElement).hasAttribute('data-page-enter')).toBe(true)
   })
 
   it('shows the final state immediately under prefers-reduced-motion', () => {

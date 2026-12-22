@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 
-// Slug of the first project (see lib/projects.ts: "Glitch Club — Outdoor").
+// Slug of the first project (see lib/projects.ts).
 const SLUG = 'glitch-goods-street-edition'
 
 test.describe('Case-study page (magazine template)', () => {
@@ -11,7 +11,11 @@ test.describe('Case-study page (magazine template)', () => {
     await page.goto(`/work/${SLUG}`)
 
     await expect(page.locator('h1')).toHaveCount(1)
-    await expect(page.locator('h1')).toContainText(/glitch club/i)
+    await expect(page.locator('h1')).toContainText(/glitch goods/i)
+
+    // Route A: no type over the photograph, and the series can be marked for the brief.
+    await expect(page.locator('figure h1, figure h2')).toHaveCount(0)
+    await expect(page.getByRole('button', { name: /Add to my brief/ })).toBeVisible()
 
     // Fact sheet exposes the core production facts.
     await expect(page.getByText('Client', { exact: true })).toBeVisible()

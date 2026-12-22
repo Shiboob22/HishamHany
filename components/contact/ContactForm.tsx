@@ -1,10 +1,13 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import Image from 'next/image'
 import { gsap } from 'gsap'
 import { useMagnetic } from '@/hooks/useMagnetic'
 import { DUR, gsapEase, prefersReducedMotion } from '@/lib/motion'
 import { SITE } from '@/lib/site'
+import { clearBrief, toggleBrief, useBrief } from '@/lib/brief'
+import type { BriefEntry } from '@/lib/brief-shared'
 import { BUDGET_BANDS, LOCATIONS, USAGE, isValidEmail } from '@/app/api/contact/email'
 
 /** Next 12 months as "YYYY-MM" values with short labels, e.g. "Mar 2027". */
@@ -40,7 +43,14 @@ function problemFor(field: Required, value: string): string {
  * dedicated /contact page owns it. Data flow unchanged: POST /api/contact
  * (rate-limited, Resend-backed), inline error surface, quiet success state.
  */
-export default function ContactForm() {
+export default function ContactForm({ catalog = [] }: { catalog?: BriefEntry[] }) {
+  // The series marked "+ Brief" while browsing, minus any slug that no longer exists.
+  const stored = useBrief()
+  const chosen = useMemo(() => {
+    const by = new Map(catalog.map((e) => [e.slug, e]))
+    return stored.flatMap((s) => by.get(s) ?? [])
+  }, [stored, catalog])
+  const messageEdited = useRef(false)
   const submitRef = useMagnetic<HTMLButtonElement>(0.4)
   const [form, setForm] = useState({
     name: '', email: '', project: '', budget: '', usage: '', location: '', month: '', message: '', website: '',
@@ -49,6 +59,13 @@ export default function ContactForm() {
   const [months, setMonths] = useState<{ value: string; label: string }[]>([])
   useEffect(() => setMonths(nextMonths()), [])
   const [sent, setSent] = useState(false)
+
+  // The brief writes its own first line; once the visitor types, it stays out of the way.
+  useEffect(() => {
+    if (messageEdited.current) return
+    const draft = chosen.length ? `I'm looking at: ${chosen.map((c) => c.name).join('; ')}.\n\n` : ''
+    setForm((f) => (f.message === draft ? f : { ...f, message: draft }))
+  }, [chosen])
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
   // Set when the inquiry could not be delivered: the form keeps what was
@@ -111,7 +128,7 @@ export default function ContactForm() {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify(chosen.length ? { ...form, references: chosen.map((c) => c.slug) } : form),
       })
 
       if (!res.ok) {
@@ -123,6 +140,7 @@ export default function ContactForm() {
         return
       }
 
+      clearBrief()
       setSent(true)
     } catch {
       setError(NOT_DELIVERED)
@@ -151,6 +169,27 @@ export default function ContactForm() {
 
   return (
     <div>
+      {chosen.length > 0 && (
+        <section aria-label="Series in my brief" className="mb-12">
+          <p className="eyebrow mb-4">In the brief ({chosen.length})</p>
+          <ul className="border-t border-line">
+            {chosen.map((c) => (
+              <li key={c.slug} className="flex items-center gap-4 border-b border-line py-3">
+                <Image src={c.src} alt="" width={48} height={60} className="h-[60px] w-12 shrink-0 object-cover" />
+                <span className="min-w-0 flex-1 font-sans text-label-sm uppercase text-fg">{c.credit}</span>
+                <button
+                  type="button"
+                  onClick={() => toggleBrief(c.slug)}
+                  aria-label={`Remove ${c.name} from my brief`}
+                  className="link-underline shrink-0 font-sans text-label-sm uppercase text-muted hover:text-fg"
+                >
+                  Remove
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <form onSubmit={handleSubmit} noValidate className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <InputField
           id={FIELD_ID.name}
@@ -214,7 +253,7 @@ export default function ContactForm() {
           <textarea
             id={FIELD_ID.message}
             value={form.message}
-            onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+            onChange={(e) => { messageEdited.current = true; setForm((f) => ({ ...f, message: e.target.value })) }}
             onBlur={() => touch('message')}
             rows={5}
             aria-invalid={problems.message ? true : undefined}

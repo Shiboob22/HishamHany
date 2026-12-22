@@ -36,7 +36,7 @@ const splineMono = localFont({
 
 /**
  * Pre-hydration theme + knobs bootstrap. Runs synchronously before paint so the
- * correct theme/accent/intensity are applied with no flash. Reads a manual
+ * correct theme/intensity are applied with no flash. Reads a manual
  * choice from localStorage('hh-theme') first, else the OS preference. Mirrored
  * by SettingsProvider once React hydrates.
  */
@@ -46,30 +46,20 @@ const themeBootstrap = `(function(){try{
   var t=ls.getItem('hh-theme');
   if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
   d.dataset.theme=t;
-  var a=ls.getItem('hh-accent'); if(a){d.style.setProperty('--accent-rgb',a);}
   var i=ls.getItem('hh-intensity')||'balanced'; d.dataset.intensity=i;
   d.style.setProperty('--motion-intensity', i==='subtle'?'0.6':i==='bold'?'1.5':'1');
 }catch(e){}})();`
 
 /**
- * Home intro state + failsafes (see .intro-overlay in globals.css). The intro
- * only runs on a fresh navigation to "/" with no hash and motion allowed —
- * never on reload, back/forward or a deep link, where the reader expects to be
- * put straight back where they were. "full" the first time in this tab's
- * session, "short" (the opening alone, assets cached) after that.
+ * Failsafes. The home intro is gone (Plate home), so only the old timers remain:
+ * if React never hydrates, data-js is dropped and every data-js-gated starting
+ * state is released; a stale data-intro is forced to "done".
  *
- * Two timers guarantee nobody is ever left behind an ink curtain: if JS never
- * claims the intro by LOAD.failsafe the page is forced to its finished state,
- * and a claimed intro that stalls gets LOAD.watchdog more before the same.
  * The first timer also drops data-js when React never hydrated (e.g. a chunk
  * failed to load), releasing every data-js-gated starting state site-wide.
  */
 const introBootstrap = `(function(){try{
   var d=document.documentElement;
-  var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
-  var type=nav?nav.type:'navigate';
-  var ok=location.pathname==='/'&&!location.hash&&type==='navigate'&&matchMedia('(prefers-reduced-motion: no-preference)').matches;
-  if(ok){var seen=null;try{seen=sessionStorage.getItem('hh-intro');}catch(e){}d.dataset.intro=seen?'short':'full';}
   setTimeout(function(){
     if(!window.__hhHydrated){delete d.dataset.js;}
     var s=d.dataset.intro; if(s==='full'||s==='short'){d.dataset.intro='done';}

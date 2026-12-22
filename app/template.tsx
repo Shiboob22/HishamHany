@@ -15,11 +15,10 @@ let lastPathname: string | null = null
  * covering (RouteWipe played the exit sweep), the surface continues upward
  * off this page while the content settles in beneath it — one continuous
  * shutter gesture. Fresh loads and back/forward arrive uncovered and get a
- * plain CSS fade instead. Home is excluded: the loader owns that entrance.
+ * plain CSS fade instead (600 ms, Route A; there is no curtain any more).
  */
 export default function Template({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
-  const isHome = pathname === '/'
   const pageRef = useRef<HTMLDivElement>(null)
 
   useLayoutEffect(() => {
@@ -44,11 +43,6 @@ export default function Template({ children }: { children: React.ReactNode }) {
       return
     }
 
-    if (isHome) {
-      focusMain()
-      return
-    }
-
     // Uncovered arrival (first load, back/forward): the CSS fade is already
     // running (globals.css, [data-page-enter]). Triggers created during it
     // measured the page 16px low; re-measure once it settles.
@@ -59,12 +53,12 @@ export default function Template({ children }: { children: React.ReactNode }) {
     const fade = page.getAnimations?.()[0]
     if (fade) fade.finished.then(settled, () => {})
     else settled()
-  }, [isHome, pathname])
+  }, [pathname])
 
   return (
     // Faded in by CSS (html[data-js] [data-page-enter], globals.css) from the
     // first paint, only once the bootstrap script has proven JS runs.
-    <div ref={pageRef} data-page-enter={isHome ? undefined : ''}>
+    <div ref={pageRef} data-page-enter="">
       {children}
     </div>
   )

@@ -309,7 +309,7 @@ export default function CaseSpread({ images, title }: { images: GalleryImage[]; 
   )
 }
 
-/** Full-bleed frames uncrop and settle as the scroll carries them in. */
+/** Full-bleed frames fade in with a short slide as the scroll carries them in. */
 function ProgressiveFullBleed({ children }: { children: React.ReactNode }) {
   const ref = useProgressiveImage<HTMLDivElement>()
   return (

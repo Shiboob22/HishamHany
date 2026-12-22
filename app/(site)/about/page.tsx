@@ -7,9 +7,9 @@ import Process from '@/components/about/Process'
 import { SITE, aboutJsonLd } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: `About — ${SITE.name}`,
+  title: `About | ${SITE.name}`,
   description:
-    'Cairo-based photographer working across fashion, automotive, and commercial campaigns — philosophy, working principles, and the practice behind the frames.',
+    'Cairo-based photographer working across fashion, automotive, and commercial campaigns: philosophy, working principles, and the practice behind the frames.',
   alternates: { canonical: '/about' },
 }
 
@@ -26,7 +26,7 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd()) }}
       />
       <PageHeader
-        eyebrow={`About — ${SITE.location}`}
+        eyebrow={`About · ${SITE.location}`}
         title="Behind"
         accent="the frame"
         lead="Photography is the art of translating brand identity into a single, indelible frame. This is the practice, the philosophy, and the way we'd work together."
@@ -47,7 +47,7 @@ export default function AboutPage() {
         }
       />
 
-      {/* Philosophy and stats — the portrait opens the page in the header frame */}
+      {/* Philosophy: the portrait opens the page in the header frame */}
       <About />
 
       {/* Working principles */}

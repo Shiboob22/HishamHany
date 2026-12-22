@@ -73,19 +73,19 @@ export default function Navigation() {
   // rAF-throttled, writes a CSS var (no React re-render per scroll frame).
   //
   // On home the header also takes the stage's dark roles (.stage-vars) while
-  // it sits over the always-ink stage — the hero, the chapters, the index and
-  // the Statement — so a light-theme visitor never gets ink type on ink.
+  // it sits over the dark dome hero, so a light-theme visitor never gets ink
+  // type on ink.
   useEffect(() => {
     const header = headerRef.current
     if (!header) return
-    const stageEnd = isHome ? document.getElementById('about-section') : null
+    const hero = isHome ? document.getElementById('plate-01') : null
     let raf = 0
     const update = () => {
       raf = 0
       const p = Math.min(1, Math.max(0, (window.scrollY - 80) / 120))
       header.style.setProperty('--nav-p', p.toFixed(3))
       header.toggleAttribute('data-scrolled', p > 0)
-      header.classList.toggle('stage-vars', !!stageEnd && stageEnd.getBoundingClientRect().top > header.offsetHeight)
+      header.classList.toggle('stage-vars', !!hero && hero.getBoundingClientRect().bottom > header.offsetHeight)
     }
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update)
@@ -174,7 +174,7 @@ export default function Navigation() {
             if (pathname === '/') window.scrollTo({ top: 0, behavior: 'smooth' })
             else wipeTo(() => router.push('/'))
           }}
-          aria-label="Hisham Hany — Home"
+          aria-label="Hisham Hany, Home"
         >
           <Logo size={42} />
         </a>

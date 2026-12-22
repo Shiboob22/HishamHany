@@ -12,9 +12,9 @@ type RGB = readonly [number, number, number]
 const PAPER: RGB = [236, 231, 220] // --paper-rgb
 const INK: RGB = [22, 20, 15] // --ink-rgb
 const ACCENT_LIGHT: RGB = [36, 33, 201] // --accent-rgb (light)
-const ACCENT_DARK: RGB = [122, 119, 255] // --accent-rgb ([data-theme="dark"])
-const MUTED_LIGHT: RGB = [96, 88, 76] // --muted-rgb (light)
-const MUTED_DARK: RGB = [170, 164, 152] // --muted-rgb (dark)
+const ACCENT_DARK: RGB = [133, 132, 245] // --accent-rgb ([data-theme="dark"]), Route A #8584F5
+const MUTED_LIGHT: RGB = [92, 88, 79] // --muted-rgb (light), Route A #5C584F
+const MUTED_DARK: RGB = [169, 164, 153] // --muted-rgb (dark), Route A #A9A499
 const DANGER_LIGHT: RGB = [150, 40, 36] // --danger-rgb (light) — muted oxblood
 const DANGER_DARK: RGB = [226, 120, 106] // --danger-rgb ([data-theme="dark"])
 
@@ -91,5 +91,19 @@ describe('atelier palette — contrast audit', () => {
     const dark = css.match(/\[data-theme="dark"\]\s*\{([\s\S]*?)\n\}/)?.[1] ?? ''
     expect(root).toMatch(/--danger-rgb:\s*150 40 36/)
     expect(dark).toMatch(/--danger-rgb:\s*226 120 106/)
+  })
+
+  // The brand book (Route A) fixes these three channels; the constants above
+  // only mean something while the stylesheet still declares the same values.
+  it('globals.css declares the Route A accent and muted channels, in both themes and the stage scope', () => {
+    const css = readFileSync(join(__dirname, '../../app/globals.css'), 'utf8')
+    const root = css.match(/:root\s*\{([\s\S]*?)\n\}/)?.[1] ?? ''
+    const dark = css.match(/\[data-theme="dark"\]\s*\{([\s\S]*?)\n\}/)?.[1] ?? ''
+    const stage = css.match(/\n\.stage-scope,\s*\n\.stage-vars,[^{]*\{([\s\S]*?)\n\}/)?.[1] ?? ''
+    expect(root).toMatch(/--muted-rgb:\s*92 88 79/)
+    for (const scope of [dark, stage]) {
+      expect(scope).toMatch(/--accent-rgb:\s*133 132 245/)
+      expect(scope).toMatch(/--muted-rgb:\s*169 164 153/)
+    }
   })
 })

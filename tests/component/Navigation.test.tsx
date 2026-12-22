@@ -37,7 +37,7 @@ const openButton = () => screen.getByRole('button', { name: /open menu/i })
 describe('Navigation', () => {
   it('renders the home logo link and the menu toggle', () => {
     render(<Navigation />)
-    expect(screen.getByLabelText('Hisham Hany — Home')).toBeInTheDocument()
+    expect(screen.getByLabelText('Hisham Hany, Home')).toBeInTheDocument()
     expect(openButton()).toBeInTheDocument()
   })
 
