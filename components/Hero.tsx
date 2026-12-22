@@ -164,8 +164,8 @@ export default function Hero({ stageRef }: { stageRef?: RefObject<HTMLElement> }
                   <span className="hero-cue-dot absolute inset-x-0 top-0 h-2 bg-paper" />
                 </span>
               </a>
-              <a href="#index" className="tap-target link-underline font-sans text-body-sm text-paper/70 hover:text-paper transition-colors duration-swift ease-touch">
-                Index
+              <a href="#portfolio" className="tap-target link-underline font-sans text-body-sm text-paper/70 hover:text-paper transition-colors duration-swift ease-touch">
+                Portfolio
               </a>
             </nav>
           </div>

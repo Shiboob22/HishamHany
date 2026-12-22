@@ -1,5 +1,4 @@
 import { test, expect } from '@playwright/test'
-import { projects } from '../../lib/projects'
 
 test.describe('Home page', () => {
   test('loads, reveals content, and shows every major section', async ({ page }) => {
@@ -12,11 +11,11 @@ test.describe('Home page', () => {
     const contact = page.locator('#contact')
     await expect(contact).toBeVisible({ timeout: 30_000 })
 
-    // Major sections present: hero, the chapter journey, the index, and the
+    // Major sections present: hero, the chapter journey, the portfolio button, and the
     // lower page.
     await expect(page.locator('#hero-section')).toBeAttached()
     await expect(page.locator('#work')).toBeAttached()
-    await expect(page.locator('#index')).toBeAttached()
+    await expect(page.locator('#portfolio')).toBeAttached()
     await expect(page.locator('#about')).toBeAttached()
     await expect(page.locator('#services')).toBeAttached()
 
@@ -42,11 +41,13 @@ test.describe('Home page', () => {
     await expect(first).toHaveJSProperty('complete', true)
   })
 
-  test('the index links every project', async ({ page }) => {
+  test('the portfolio button opens the archive', async ({ page }) => {
     await page.goto('/')
     await expect(page.locator('#contact')).toBeVisible({ timeout: 30_000 })
-    const hrefs = await page.locator('#index a[href^="/work/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
-    expect(new Set(hrefs).size).toBe(projects.length)
+    const button = page.getByRole('link', { name: 'View the portfolio' })
+    await expect(button.locator('img')).toHaveCount(5)
+    await button.click()
+    await expect(page).toHaveURL(/\/portfolio$/)
   })
 
   test('favicon is served (no 404)', async ({ page }) => {

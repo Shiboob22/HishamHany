@@ -57,7 +57,7 @@ interface ChapterEntry {
  * separate from `featured` (which still drives the portfolio's featured strip):
  * disciplines alternate, compositions alternate, and only sources sharp enough
  * for full-bleed (≥2400px wide) are hung that way. Edit this list to re-hang
- * the show; every project not listed still appears in the index below it.
+ * the show; every project not listed is still in /portfolio.
  */
 const EXHIBITION: ChapterEntry[] = [
   {
@@ -141,5 +141,25 @@ export function getChapters(): ChapterData[] {
   })
 }
 
-/** Slugs on the exhibition wall, in order — for tests and the index. */
+/** Slugs on the exhibition wall, in order — for tests. */
 export const EXHIBITION_SLUGS = EXHIBITION.map((e) => e.slug)
+
+/** Covers on the home portfolio button, in row order. None of them hangs in the
+    exhibition above it, so the button shows work the visitor hasn't seen yet. */
+export const PORTFOLIO_PLATE_SLUGS = [
+  'glitch-goods-kanta-product-story',
+  'glitch-goods-street-edition',
+  'volkswagen-jetta-showroom-campaign',
+  'glide-electric-scooter-launch',
+  'baby-gang-childrenswear-campaign',
+]
+
+export function getPortfolioPlates() {
+  return withDimensions(
+    PORTFOLIO_PLATE_SLUGS.map((slug) => {
+      const project = getProject(slug)
+      if (!project) throw new Error(`lib/chapters: unknown project slug "${slug}"`)
+      return project.image
+    }),
+  )
+}

@@ -73,9 +73,9 @@ test.describe('Intro — the viewfinder', () => {
     expect(await introState(page)).toBeNull()
 
     // A deep link lands on its target.
-    await page.goto('/#index')
+    await page.goto('/#portfolio')
     expect(await introState(page)).toBeNull()
-    await expect(page.locator('#index')).toBeInViewport()
+    await expect(page.locator('#portfolio')).toBeInViewport()
   })
 })
 

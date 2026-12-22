@@ -73,7 +73,7 @@ export default function Navigation() {
   // rAF-throttled, writes a CSS var (no React re-render per scroll frame).
   //
   // On home the header also takes the stage's dark roles (.stage-vars) while
-  // it sits over the always-ink stage — the hero, the chapters, the index and
+  // it sits over the always-ink stage — the hero, the chapters, the portfolio button and
   // the Statement — so a light-theme visitor never gets ink type on ink.
   useEffect(() => {
     const header = headerRef.current
