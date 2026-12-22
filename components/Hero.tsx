@@ -140,7 +140,8 @@ export default function Hero({ stageRef }: { stageRef?: RefObject<HTMLElement> }
 
           </HeroDomeParallax>
 
-          <div className="scene-dim absolute inset-0 z-40 bg-ink opacity-0 pointer-events-none" aria-hidden="true" />
+          {/* Overhangs the receding box: the media (overscaled) extends past it, and must dim too. */}
+          <div className="scene-dim absolute -inset-[8%] z-40 bg-ink opacity-0 pointer-events-none" aria-hidden="true" />
         </div>
       </section>
     </div>

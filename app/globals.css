@@ -141,9 +141,10 @@ body {
    an additive layer on fine pointers, not a replacement for the pointer. */
 
 /* ─── Scrollbar ──────────────────────────────────────────── */
-::-webkit-scrollbar { width: 2px; }
+/* 2px thumb held 3px off the viewport edge (transparent borders), so it never reads as clipped. */
+::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: rgb(var(--muted-rgb)); border-radius: 1px; }
+::-webkit-scrollbar-thumb { background: rgb(var(--muted-rgb)); background-clip: padding-box; border: solid transparent; border-width: 0 3px 0 1px; border-radius: 2px; }
 
 /* ─── Selection ─────────────────────────────────────────── */
 ::selection {
@@ -268,7 +269,7 @@ h1, h2, h3 {
   padding-top:    calc(1.5rem - 0.55rem * var(--nav-p));
   padding-bottom: calc(1.5rem - 0.55rem * var(--nav-p));
   background-color: rgb(var(--bg-rgb) / calc(0.85 * var(--nav-p)));
-  border-bottom: 1px solid rgb(var(--fg-rgb) / calc(0.08 * var(--nav-p)));
+  border-bottom: 1px solid rgb(var(--fg-rgb) / calc(0.14 * var(--nav-p)));
 }
 .nav-shrink[data-scrolled] {
   backdrop-filter: blur(8px);
@@ -922,8 +923,8 @@ html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .site-hea
 /* A whole scene is one link: the title's anchor stretches over the stage. */
 .stretched-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
 .chapter-stage:has(.stretched-link:focus-visible) {
-  outline: 2px solid var(--accent);
-  outline-offset: -6px;
+  outline: 1px solid rgb(var(--paper-rgb) / 0.6);
+  outline-offset: -12px;
 }
 .chapter-stage .stretched-link:focus-visible { outline: none; }
 

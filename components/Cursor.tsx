@@ -47,8 +47,18 @@ export default function Cursor() {
       raf = Math.abs(mouseX - ringX) + Math.abs(mouseY - ringY) > 0.2 ? requestAnimationFrame(follow) : 0
     }
 
+    // Scrolling under a still pointer must not raise a floating label (it reads
+    // as a loading spinner): hide the ring until the pointer itself moves.
+    let scrolling = false
+    const onScroll = () => { if (!scrolling) { scrolling = true; apply('idle') } }
+
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return
+      if (scrolling) {
+        scrolling = false
+        const el = document.elementFromPoint(e.clientX, e.clientY)
+        if (el) onOver({ target: el } as unknown as MouseEvent)
+      }
       mouseX = e.clientX
       mouseY = e.clientY
       if (!primed) { primed = true; ringX = mouseX; ringY = mouseY }
@@ -72,6 +82,7 @@ export default function Cursor() {
     // opts out entirely ([data-cursor-plain]).
     const INTERACTIVE = 'a, button, [data-cursor]'
     const onOver = (e: MouseEvent) => {
+      if (scrolling) return
       const target = e.target as HTMLElement
       if (target.closest('[data-cursor-plain]')) return apply('idle')
       const labelled = target.closest('[data-cursor]') as HTMLElement | null
@@ -91,12 +102,14 @@ export default function Cursor() {
     document.addEventListener('pointermove', onMove, { passive: true })
     document.addEventListener('mouseover', onOver)
     document.addEventListener('mouseout', onOut)
+    window.addEventListener('scroll', onScroll, { passive: true })
 
     return () => {
       cancelAnimationFrame(raf)
       document.removeEventListener('pointermove', onMove)
       document.removeEventListener('mouseover', onOver)
       document.removeEventListener('mouseout', onOut)
+      window.removeEventListener('scroll', onScroll)
     }
   }, [cursorOn])
 

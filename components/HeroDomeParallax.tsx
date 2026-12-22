@@ -58,13 +58,13 @@ export default function HeroDomeParallax({ children }: { children: ReactNode }) 
         <div className="scene-drift absolute inset-0">
           <div className="absolute inset-x-0" style={BLEED}>
             {LAYERS.slice(0, 3).map(layer)}
-            {/* Static legibility scrim behind the copy only: over the chandelier, under the framing. */}
+            {/* Static legibility scrim, localized to the copy block (upper left): over the chandelier, under the framing — the frieze is never dimmed. */}
             <div
               aria-hidden="true"
               className="absolute inset-0 z-20"
               style={{
                 background:
-                  'linear-gradient(160deg, rgb(var(--ink-rgb) / 0.82) 0%, rgb(var(--ink-rgb) / 0.55) 30%, rgb(var(--ink-rgb) / 0) 62%)',
+                  'radial-gradient(ellipse 85% 55% at 0% 32%, rgb(var(--ink-rgb) / 0.8) 0%, rgb(var(--ink-rgb) / 0.5) 45%, rgb(var(--ink-rgb) / 0) 80%)',
               }}
             />
           </div>

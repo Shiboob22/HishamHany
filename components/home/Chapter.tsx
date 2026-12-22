@@ -13,7 +13,7 @@ import { CHAPTER } from '@/lib/motion'
  * nearest positioned/transformed ancestor — `.scene-recede`, which spans the
  * stage — so nothing between the two may be positioned.
  */
-export default function Chapter({ chapter }: { chapter: ChapterData }) {
+export default function Chapter({ chapter, eager = false }: { chapter: ChapterData; eager?: boolean }) {
   const { slug, composition } = chapter
   const titleId = `chapter-${slug}-title`
   const ratio = chapter.image.w / chapter.image.h
@@ -29,7 +29,7 @@ export default function Chapter({ chapter }: { chapter: ChapterData }) {
       <article aria-labelledby={titleId} data-scene="chapter" className="chapter-stage stage-scope relative md:min-h-[100svh]">
         <div className="scene-recede relative h-full w-full md:min-h-[100svh]">
           {bleed ? (
-            <BleedScene chapter={chapter} titleId={titleId} />
+            <BleedScene chapter={chapter} titleId={titleId} eager={eager} />
           ) : (
             <div
               className={`flex h-full flex-col justify-center gap-stack px-gutter py-section-sm md:min-h-[100svh] md:items-center md:gap-[6vw] ${
@@ -53,7 +53,7 @@ export default function Chapter({ chapter }: { chapter: ChapterData }) {
                   '--plate-max': `${Math.round((chapter.image.w / 2) * 1.25)}px`,
                 } as CSSProperties}
               >
-                <PlateImage chapter={chapter} />
+                <PlateImage chapter={chapter} eager={eager} />
                 {composition === 'hung' && <Viewfinder className="chapter-brackets" />}
               </figure>
               <ChapterCopy chapter={chapter} titleId={titleId} />
@@ -66,7 +66,7 @@ export default function Chapter({ chapter }: { chapter: ChapterData }) {
   )
 }
 
-function BleedScene({ chapter, titleId }: { chapter: ChapterData; titleId: string }) {
+function BleedScene({ chapter, titleId, eager }: { chapter: ChapterData; titleId: string; eager: boolean }) {
   const top = chapter.copyZone === 'top-left'
   return (
     <>
@@ -80,7 +80,7 @@ function BleedScene({ chapter, titleId }: { chapter: ChapterData; titleId: strin
         style={{ '--bleed-ratio': `${chapter.image.w} / ${chapter.image.h}` } as CSSProperties}
       >
         <div className="aspect-[var(--bleed-ratio)] md:hidden" aria-hidden="true" />
-        <PlateImage chapter={chapter} />
+        <PlateImage chapter={chapter} eager={eager} />
       </figure>
       {/* Static scrim under the copy's zone — chosen per photograph. */}
       <div
@@ -99,15 +99,17 @@ function BleedScene({ chapter, titleId }: { chapter: ChapterData; titleId: strin
   )
 }
 
-function PlateImage({ chapter }: { chapter: ChapterData }) {
+function PlateImage({ chapter, eager }: { chapter: ChapterData; eager: boolean }) {
   return (
-    <div className="plate-clip absolute inset-0 overflow-hidden">
+    // A quiet surface holds the frame until the photograph decodes — never an empty box.
+    <div className="plate-clip absolute inset-0 overflow-hidden bg-paper/[0.04]">
       <Image
         src={chapter.image.src}
         alt={chapter.image.alt}
         fill
         sizes={chapter.sizes}
         quality={90}
+        loading={eager ? 'eager' : 'lazy'}
         className="plate-img object-cover object-center"
       />
     </div>

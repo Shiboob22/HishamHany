@@ -121,6 +121,9 @@ function setupImmersive(items: HTMLElement[], hero: HTMLElement | null) {
     if (drift.length) tl.to(drift, { yPercent: -CHAPTER.drift, duration: 1 }, 0)
     if (recede) tl.to(recede, { scale: CHAPTER.recedeScale, transformOrigin: 'center 40%', duration: 1 }, 0)
     if (dim) tl.to(dim, { opacity: CHAPTER.recedeDim, duration: 1 }, 0)
+    // Chapter 1's leading edge shows as soon as it starts to rise: feathered within the first stretch.
+    const lead = document.querySelector('.chapters-lead')
+    if (lead) tl.to(lead, { opacity: 1, duration: 0.1 }, 0)
     // Depth stack: each cut-out layer travels by its own distance.
     hero.querySelectorAll<HTMLElement>('[data-depth]').forEach((layer) => {
       const d = HERO_DEPTH[layer.dataset.depth as 'bg' | 'mid' | 'hero' | 'fg']
