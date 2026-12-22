@@ -87,6 +87,12 @@ export const REVEAL = {
 export const PARALLAX = {
   background: -60,
   foreground: -30,
+  /**
+   * In-frame drift for grid photographs, yPercent each way of the media layer.
+   * The layer overhangs its frame by FRAME_BLEED % top and bottom, so keep
+   * frame × 1.1 ≤ FRAME_BLEED or an edge shows.
+   */
+  frame: 4,
 } as const
 
 /**

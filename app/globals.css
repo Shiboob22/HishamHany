@@ -906,9 +906,11 @@ html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .site-hea
 /* Attention on a scene (hover or keyboard): the brackets close in on the
    plate and the "View project" rule draws out — the surface answers, the
    photograph stays planted. */
+/* The rule is drawn at full 4rem and scaled down at rest — transform only. */
+.chapter-cta-rule { transform: scaleX(0.625); transform-origin: left center; }
 .chapter-cta-rule,
-.chapter-brackets > span { transition: transform var(--dur-medium) var(--ease-touch), width var(--dur-medium) var(--ease-touch); }
-.chapter-stage:is(:hover, :has(:focus-visible)) .chapter-cta-rule { width: 4rem; }
+.chapter-brackets > span { transition: transform var(--dur-medium) var(--ease-touch); }
+.chapter-stage:is(:hover, :has(:focus-visible)) .chapter-cta-rule { transform: scaleX(1); }
 .chapter-stage:is(:hover, :has(:focus-visible)) .chapter-brackets > span:nth-child(1) { transform: translate3d(5px, 5px, 0); }
 .chapter-stage:is(:hover, :has(:focus-visible)) .chapter-brackets > span:nth-child(2) { transform: translate3d(-5px, 5px, 0); }
 .chapter-stage:is(:hover, :has(:focus-visible)) .chapter-brackets > span:nth-child(3) { transform: translate3d(5px, -5px, 0); }
@@ -993,3 +995,44 @@ html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .site-hea
   /* The index arrives over the last scene the same way. */
   html[data-js] .after-chapters { margin-top: -100lvh; position: relative; z-index: 20; }
 }
+
+/* ─── Section rules ──────────────────────────────────────────────
+   The hairline between major sections draws left → right as it enters the
+   viewport, scrubbed by the scroll itself (CSS scroll-driven animation, no
+   JS). Browsers without animation-timeline, and reduced motion, get the
+   plain static rule. */
+.section-rule { position: relative; }
+.section-rule::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: rgb(var(--fg-rgb) / 0.1);
+  transform-origin: left center;
+  pointer-events: none;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section-rule::before {
+      animation: rule-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+  }
+}
+@keyframes rule-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ─── Lightbox ───────────────────────────────────────────────────
+   Opacity over a blurred backdrop, the frame settling from a touch of scale;
+   the exit is the same beat, faster. Reduced motion: it simply appears. */
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox { animation: lightbox-fade var(--dur-medium) var(--ease-premium) both; }
+  .lightbox-frame { animation: lightbox-settle var(--dur-slow) var(--ease-premium) both; }
+  .lightbox[data-state='closing'] { animation: lightbox-fade-out var(--dur-medium) var(--ease-touch) both; }
+  .lightbox[data-state='closing'] .lightbox-frame { animation: lightbox-settle-out var(--dur-medium) var(--ease-touch) both; }
+}
+@keyframes lightbox-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lightbox-settle { from { transform: scale(0.96); } to { transform: scale(1); } }
+/* Distinct names: flipping only animation-direction would not restart it. */
+@keyframes lightbox-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes lightbox-settle-out { from { transform: scale(1); } to { transform: scale(0.98); } }

@@ -153,7 +153,7 @@ function ChapterCopy({ chapter, titleId, large = false }: { chapter: ChapterData
       </dl>
       <span aria-hidden="true" className="chapter-fade chapter-cta mt-8 inline-flex items-center gap-4 font-sans text-body-sm text-paper">
         View project
-        <span className="chapter-cta-rule block h-px w-10 bg-paper/40" />
+        <span className="chapter-cta-rule block h-px w-16 bg-paper/40" />
       </span>
     </div>
   )

@@ -30,10 +30,10 @@ export const PRESETS = {
     distance: 12,
     dur: DUR.reveal,
   },
-  /** Vertical clip-path mask; the image settles from 1.06 overscale to 1. */
+  /** Vertical clip-path mask; the image settles from 1.08 overscale to 1 — a darkroom print surfacing. */
   curtain: {
     dur: DUR.cinematic,
-    overscale: 1.06,
+    overscale: 1.08,
     clipFrom: 'inset(100% 0% 0% 0%)',
     clipTo: 'inset(0% 0% 0% 0%)',
   },
