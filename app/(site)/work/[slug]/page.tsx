@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { projects, getProject, getAdjacent, getRelated } from '@/lib/projects'
 import { getGallery, getColorGroups, withDimensions } from '@/lib/galleries'
+import { scenes, sceneImages } from '@/lib/scenes'
 import { SITE, SITE_URL, breadcrumbJsonLd } from '@/lib/site'
 import CaseCover from '@/components/case-study/CaseCover'
 import CaseMeta from '@/components/case-study/CaseMeta'
@@ -58,9 +59,13 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
   // Server-side gallery enrichment: intrinsic dimensions for CLS-free spreads.
   const gallery = getGallery(project.image)
   const sequence = project.editorial?.sequence?.length ? project.editorial.sequence : gallery
-  // The cover already shows the hero image — don't repeat it at the top of the spread.
-  const spreadImages = withDimensions(sequence.filter((src) => src !== project.image))
   const colorGroups = project.colorized ? getColorGroups(project.image) : []
+  // The cover already shows the hero image — don't repeat it at the top of the spread.
+  const spread = sequence.filter((src) => src !== project.image)
+  // The scene opens the gallery, so its photos lead the sequence.
+  const scene = scenes[project.slug]
+  const opening = sceneImages(scene, [...spread, ...colorGroups.flatMap((g) => g.images)])
+  const spreadImages = withDimensions(Array.from(new Set([...opening, ...spread])))
   const adjacent = getAdjacent(project.slug)
   const related = getRelated(project.slug)
   const afterGalleryFeatures = featuresFor(project.editorial?.features, 'after-gallery')
@@ -87,7 +92,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(project)) }}
       />
 
-      <CaseCover project={project} />
+      <CaseCover project={project} size={withDimensions([project.image])[0]} from={scene?.coverFrom} x={scene?.coverX} />
       <CaseMeta project={project} />
       <CaseOverview project={project} />
 
@@ -97,7 +102,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
           <ColorStudyGrid colorSets={colorGroups} title={project.title} />
         </section>
       )}
-      <CaseSpread images={spreadImages} title={project.title} />
+      <CaseSpread images={spreadImages} title={project.title} scene={scene} />
 
       <CaseApproach project={project} />
 

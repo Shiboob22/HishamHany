@@ -8,6 +8,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import type { GalleryImage } from '@/lib/galleries'
 import { MOTION, gsapEase, prefersReducedMotion } from '@/lib/motion'
 import { useProgressiveImage } from '@/hooks/useProgressiveImage'
+import type { Scene } from '@/lib/scenes'
+import CaseScene from '@/components/case-study/CaseScene'
 import Lightbox from '@/components/case-study/Lightbox'
 import ContactSheet from '@/components/case-study/ContactSheet'
 import { transitionState } from '@/lib/view-transitions'
@@ -71,7 +73,12 @@ function toBlocks(images: GalleryImage[]): Block[] {
   return blocks
 }
 
-export default function CaseSpread({ images, title }: { images: GalleryImage[]; title: string }) {
+export default function CaseSpread({ images, title, scene }: {
+  images: GalleryImage[]
+  title: string
+  /** Scroll scene that takes the first `scene.frames.length` images. */
+  scene?: Scene
+}) {
   const rootRef = useRef<HTMLElement>(null)
   const spreadRef = useRef<HTMLDivElement>(null)
   const sheetRef = useRef<HTMLDivElement>(null)
@@ -158,8 +165,9 @@ export default function CaseSpread({ images, title }: { images: GalleryImage[]; 
   }, [images])
 
   if (images.length === 0) return null
-  const blocks = toBlocks(images)
-  let counter = 0
+  const opening = scene?.frames.length ?? 0
+  const blocks = toBlocks(images.slice(opening))
+  let counter = opening
 
   const frame = (img: GalleryImage, sizes: string) => {
     counter += 1
@@ -230,6 +238,7 @@ export default function CaseSpread({ images, title }: { images: GalleryImage[]; 
       {/* Hidden, not unmounted, under the sheet: its entrance reveals have
           already played and must not replay on the way back. */}
       <div ref={spreadRef} hidden={sheet} className="space-y-6 md:space-y-16">
+        {scene && <CaseScene scene={scene} images={images.slice(0, opening)} total={images.length} title={title} onOpen={setOpen} />}
         {blocks.map((block, i) => {
           if (block.kind === 'full') {
             return (

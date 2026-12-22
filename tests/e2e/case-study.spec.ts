@@ -11,7 +11,7 @@ test.describe('Case-study page (magazine template)', () => {
     await page.goto(`/work/${SLUG}`)
 
     await expect(page.locator('h1')).toHaveCount(1)
-    await expect(page.locator('h1')).toContainText(/glitch club/i)
+    await expect(page.locator('h1')).toContainText(/glitch goods/i)
 
     // Fact sheet exposes the core production facts.
     await expect(page.getByText('Client', { exact: true })).toBeVisible()
