@@ -993,3 +993,60 @@ html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .site-hea
   /* The index arrives over the last scene the same way. */
   html[data-js] .after-chapters { margin-top: -100lvh; position: relative; z-index: 20; }
 }
+
+/* ─── The lens (components/home/LensStage.tsx) ──────────────────────────────
+   Base: line, lens still, About, in normal flow. The mark shares About's row,
+   so whatever watches #about-section sees About. */
+.lens { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+.lens-stage { display: contents; }
+.lens-quote { grid-row: 1; }
+.lens-optics { grid-row: 2; background: var(--ink); padding-bottom: 12vw; }
+.lens-still { display: none; }
+.lens-portrait { display: block; width: min(80vw, 34rem); height: auto; margin-inline: auto; }
+.lens-about, .lens-mark { grid-row: 3; grid-column: 1; }
+/* Paper in both themes: an iris opening onto a dark page would show nothing. */
+.lens-about {
+  --bg-rgb:     var(--paper-rgb);
+  --fg-rgb:     var(--ink-rgb);
+  --muted-rgb:  96 88 76;
+  --accent-rgb: 36 33 201;
+  --bg:     rgb(var(--bg-rgb));
+  --fg:     rgb(var(--fg-rgb));
+  --accent: rgb(var(--accent-rgb));
+  background: var(--bg);
+  color: var(--fg);
+}
+.lens-mark { pointer-events: none; z-index: -1; }
+
+/* One held stage. The query must match MQ.lens, the span LENS.span and the
+   mark LENS.openAt of the pass (asserted by tests/unit/lens.test.ts). About is
+   closed until useLensScroll opens it. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 500px) {
+  html[data-js] .lens { display: block; height: 320lvh; }
+  html[data-js] .lens-stage { display: block; position: sticky; top: 0; height: 100lvh; overflow: hidden; background: var(--ink); }
+  html[data-js] .lens-mark { position: absolute; inset: 198lvh 0 0; }
+  html[data-js] .lens-stage > * { position: absolute; inset: 0; padding-bottom: calc(100lvh - 100svh); }
+  html[data-js] .lens-quote { display: grid; align-items: center; z-index: 3; background: none; pointer-events: none; }
+  html[data-js] .lens-optics { z-index: 0; padding: 0; background: none; }
+  html[data-js] .lens-portrait { display: none; }
+  html[data-js] .lens-still { display: block; position: absolute; inset: 0 auto auto 0; width: min(100svh, 108vw); height: auto; max-width: none; opacity: 0; will-change: transform; }
+  html[data-js] .lens-canvas { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+  html[data-js] .lens-about {
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    padding-top: 3.5rem; /* clears the header */
+    clip-path: circle(0);
+  }
+  /* Portrait and copy share one screen: the photo gives way to the text. */
+  html[data-js] .lens-target { width: min(100%, calc(70svh * 0.9318)); margin-inline: auto; }
+  html[data-js] .lens[data-lens="gl"] .lens-optics { z-index: 2; }
+  html[data-js] .lens[data-lens="gl"] .lens-still { display: none; }
+  html[data-js] .lens[data-lens="gl"] .lens-canvas { visibility: inherit; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 500px) and (max-width: 767px) {
+  html[data-js] .lens-target { width: min(100%, calc(34svh * 0.9318)); }
+  html[data-js] .lens-about > div { gap: 1.5rem; }
+  html[data-js] .lens-about h2 + p { margin-top: 1rem; }
+  html[data-js] .lens-about h2 ~ a { margin-top: 1.25rem; }
+}

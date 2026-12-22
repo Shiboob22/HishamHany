@@ -29,10 +29,4 @@ describe('FeatureSlot when the 3D feature fails', () => {
     const { container } = render(<FeatureSlot featureKey="mercedes-logo-3d" />)
     expect(container).toBeEmptyDOMElement()
   })
-
-  it('drops the whole showcase section, header included', () => {
-    vi.spyOn(console, 'error').mockImplementation(() => {})
-    const { container } = render(<FeatureSlot featureKey="volkswagen-showcase" />)
-    expect(container).toBeEmptyDOMElement()
-  })
 })

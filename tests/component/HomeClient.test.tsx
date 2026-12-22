@@ -14,6 +14,7 @@ vi.mock('@/components/Statement', () => ({ default: () => <div data-testid="stat
 vi.mock('@/components/home/AboutTeaser', () => ({ default: () => <section id="about" /> }))
 vi.mock('@/components/home/ServicesTeaser', () => ({ default: () => <section id="services" /> }))
 vi.mock('@/components/home/ContactCta', () => ({ default: () => <section id="contact" /> }))
+vi.mock('@/hooks/useLensScroll', () => ({ useLensScroll: vi.fn() }))
 vi.mock('@/hooks/useChapterScroll', () => ({ useChapterScroll: vi.fn(), CHAPTER_EVENT: 'hh:chapter' }))
 
 import HomeClient from '@/components/home/HomeClient'

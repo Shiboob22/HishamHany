@@ -1,13 +1,10 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import nextDynamic from 'next/dynamic'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { MOTION, gsapEase, registerMotion } from '@/lib/motion'
 import { useCountUp } from '@/hooks/useCountUp'
-
-const SectionEyebrowLens = nextDynamic(() => import('./SectionEyebrowLens'), { ssr: false })
 
 registerMotion()
 
@@ -72,7 +69,6 @@ export default function About() {
         {/* Text column */}
         <div className="lg:col-span-7 lg:col-start-6 flex flex-col justify-center" ref={textRef}>
           <p className="font-sans text-[0.58rem] tracking-[0.08em] uppercase text-silver mb-8 flex items-center">
-            <SectionEyebrowLens />
             The Photographer — Philosophy
           </p>
 

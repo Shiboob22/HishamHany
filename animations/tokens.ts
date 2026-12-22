@@ -248,6 +248,38 @@ export const CHAPTER = {
 export const MQ = {
   immersive: '(prefers-reduced-motion: no-preference)',
   pointer: '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
+  lens: '(prefers-reduced-motion: no-preference) and (min-height: 500px)',
+} as const
+
+/**
+ * The lens: the page's one WebGL moment. A sticky stage where a camera lens
+ * turns to face the reader, its iris opens on the live About section, and the
+ * camera travels through the barrel. MQ.lens leaves short viewports (phones on
+ * their side, heavy zoom) the plain sections, where the stage could not fit.
+ *
+ *   span      → stage wrapper height, lvh (mirrored in globals.css .lens).
+ *   quoteOut, reveal, turn, iris, glareOut, dolly → [start, end] of each beat, 0–1 of the pass.
+ *   openAt    → progress at which the About section owns the screen: the header
+ *               leaves its dark roles here (mirrored in globals.css .lens-mark).
+ *   tilt      → radians the lens starts turned away, scaled by the Motion knob.
+ *   dpr       → pixel-ratio caps, desktop and phone.
+ *   scrub     → smoothing on wheel and trackpad, as CHAPTER.scrub.
+ */
+export const LENS = {
+  span: 320,
+  quoteOut: [0.12, 0.2],
+  reveal: [0.12, 0.3],
+  turn: [0.12, 0.5],
+  iris: [0.5, 0.78],
+  glareOut: [0.46, 0.56],
+  dolly: [0.7, 0.95],
+  openAt: 0.9,
+  tilt: 0.95,
+  blades: 9,
+  fov: 32,
+  dpr: 1.5,
+  dprPhone: 1.25,
+  scrub: 0.5,
 } as const
 
 /**

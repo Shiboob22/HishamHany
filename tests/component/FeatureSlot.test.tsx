@@ -21,9 +21,9 @@ import type { FeatureKey } from '@/lib/projects'
 
 describe('featuresFor', () => {
   it('filters keys by placement', () => {
-    const keys: FeatureKey[] = ['mercedes-logo-3d', 'volkswagen-showcase']
-    expect(featuresFor(keys, 'meta')).toEqual(['mercedes-logo-3d'])
-    expect(featuresFor(keys, 'after-gallery')).toEqual(['volkswagen-showcase'])
+    const keys: FeatureKey[] = ['mercedes-logo-3d', 'volkswagen-logo-3d']
+    expect(featuresFor(keys, 'meta')).toEqual(keys)
+    expect(featuresFor(keys, 'after-gallery')).toEqual([])
   })
 
   it('handles undefined and unknown keys without throwing', () => {
@@ -38,11 +38,6 @@ describe('FeatureSlot', () => {
   it('renders a labelled meta slot for logo features', () => {
     const { container } = render(<FeatureSlot featureKey="mercedes-logo-3d" />)
     expect(container.querySelector('[aria-label="Mercedes-Benz"]')).not.toBeNull()
-  })
-
-  it('renders a full-width section for after-gallery features', () => {
-    const { container } = render(<FeatureSlot featureKey="volkswagen-showcase" />)
-    expect(container.querySelector('section')).not.toBeNull()
   })
 
   it('holds the 3D component back until the slot nears the viewport', () => {
