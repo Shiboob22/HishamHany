@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
   BASE_UNIT,
+  HERO_DEPTH,
   DUR,
   EASE,
   EASE_CSS,
@@ -182,5 +183,20 @@ describe('Tailwind duration utilities mirror the motion scale', () => {
     const { theme } = resolveConfig(require('../../tailwind.config.js'))
     expect(theme.transitionDuration.micro).toBe(`${Math.round(DUR.micro * 1000)}ms`)
     expect(theme.transitionDuration.swift).toBe(`${Math.round(DUR.swift * 1000)}ms`)
+  })
+})
+
+describe('hero depth stack', () => {
+  it('overhangs the stage by at least each layer’s largest travel, so no edge shows', () => {
+    const { bleed, ...layers } = HERO_DEPTH
+    for (const l of Object.values(layers)) for (const y of l.y) expect(Math.abs(y)).toBeLessThanOrEqual(bleed)
+  })
+
+  it('travels further the nearer the layer', () => {
+    const span = (y: readonly number[]) => y[1] - y[0]
+    const { bg, mid, hero, fg } = HERO_DEPTH
+    expect(span(bg.y)).toBeLessThan(span(mid.y))
+    expect(span(mid.y)).toBeLessThan(span(hero.y))
+    expect(span(hero.y)).toBeLessThan(span(fg.y))
   })
 })

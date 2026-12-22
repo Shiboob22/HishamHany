@@ -244,6 +244,21 @@ export const CHAPTER = {
 } as const
 
 /**
+ * Hero depth stack — px travel (and bg scale) of each cut-out layer across the
+ * hero's exit (progress 0 → 1). Nearer layers travel further. `bleed` is the px
+ * every layer overhangs the stage top and bottom: it must stay ≥ the largest
+ * |y| here, or a layer's edge shows. All layers share one box, so they stay
+ * in registration whatever the viewport.
+ */
+export const HERO_DEPTH = {
+  bleed: 64,
+  bg: { y: [-12, 0], scale: [1.04, 1] },
+  mid: { y: [-24, 16] },
+  hero: { y: [-44, 28] },
+  fg: { y: [-60, 36] },
+} as const
+
+/**
  * Media queries shared by CSS and JS. `immersive` is the single definition of
  * "this device gets the scroll-driven scenes": any device with motion allowed,
  * phones included. `pointer` adds a fine, hovering pointer for effects that

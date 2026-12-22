@@ -3,7 +3,7 @@
 import { useEffect } from 'react'
 import type { RefObject } from 'react'
 import { gsap } from 'gsap'
-import { CHAPTER, DUR, MQ, STAGGER, gsapEase, registerMotion } from '@/lib/motion'
+import { CHAPTER, DUR, HERO_DEPTH, MQ, STAGGER, gsapEase, registerMotion } from '@/lib/motion'
 import { getLenis } from '@/lib/lenis'
 
 /** Fired on window whenever the scene holding the reader's eye line changes. */
@@ -116,11 +116,18 @@ function setupImmersive(items: HTMLElement[], hero: HTMLElement | null) {
     const recede = hero.querySelector('.scene-recede')
     const dim = hero.querySelector('.scene-dim')
     const copy = hero.querySelector('.hero-copy')
-    const drift = hero.querySelector('.scene-drift')
+    const drift = hero.querySelectorAll('.scene-drift')
     if (copy) tl.to(copy, { y: -60, opacity: 0, duration: 0.5 }, 0)
-    if (drift) tl.to(drift, { yPercent: -CHAPTER.drift, duration: 1 }, 0)
+    if (drift.length) tl.to(drift, { yPercent: -CHAPTER.drift, duration: 1 }, 0)
     if (recede) tl.to(recede, { scale: CHAPTER.recedeScale, transformOrigin: 'center 40%', duration: 1 }, 0)
     if (dim) tl.to(dim, { opacity: CHAPTER.recedeDim, duration: 1 }, 0)
+    // Depth stack: each cut-out layer travels by its own distance.
+    hero.querySelectorAll<HTMLElement>('[data-depth]').forEach((layer) => {
+      const d = HERO_DEPTH[layer.dataset.depth as 'bg' | 'mid' | 'hero' | 'fg']
+      if (!d) return
+      const scale = 'scale' in d ? d.scale : [1, 1]
+      tl.fromTo(layer, { y: d.y[0], scale: scale[0], force3D: true }, { y: d.y[1], scale: scale[1], duration: 1 }, 0)
+    })
     heroDrive = driver(tl)
   }
 

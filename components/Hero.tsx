@@ -10,6 +10,7 @@ import {
   APERTURE,
   CHAPTER,
   DUR,
+  HERO_DEPTH,
   LOAD,
   MQ,
   POINTER,
@@ -21,8 +22,42 @@ import {
 
 /** The opening photograph — symmetric, so the intro's centred window lands on it. */
 export const HERO_IMAGE = {
-  src: '/images/New%20capital/NewCapital_architecture-%20Hero.JPG',
+  src: '/hero/bg.jpg',
   alt: 'Looking up into an ornate dome: a star-shaped chandelier hangs beneath carved gilded patterns',
+}
+
+/**
+ * The photograph unstacked into four registered cut-outs, far to near. The
+ * headline sits between the chandelier and the framing (see the copy's z).
+ */
+const LAYERS = [
+  { depth: 'bg', src: HERO_IMAGE.src },
+  { depth: 'mid', src: '/hero/mid.png' },
+  { depth: 'hero', src: '/hero/hero.png' },
+  { depth: 'fg', src: '/hero/fg.png' },
+] as const
+
+/** Every layer overhangs the stage so depth travel never shows an edge. */
+const BLEED = { top: -HERO_DEPTH.bleed, bottom: -HERO_DEPTH.bleed }
+
+function layer(l: (typeof LAYERS)[number]) {
+  const bg = l.depth === 'bg'
+  return (
+    <div key={l.depth} data-depth={l.depth} className="hero-layer absolute inset-0">
+      <Image
+        src={l.src}
+        alt={bg ? HERO_IMAGE.alt : ''}
+        aria-hidden={bg ? undefined : true}
+        fill
+        priority
+        // Taller-than-3:2 screens crop by height, so the photo renders ~1.5× the viewport height wide.
+        sizes="(max-aspect-ratio: 3/2) 160vh, 100vw"
+        quality={90}
+        className="object-cover object-center"
+        {...(bg ? { onLoad: markHeroSettled, onError: markHeroSettled } : {})}
+      />
+    </div>
+  )
 }
 
 /**
@@ -39,8 +74,6 @@ export const HERO_IMAGE = {
 export default function Hero({ stageRef }: { stageRef?: RefObject<HTMLElement> }) {
   const ownStageRef = useRef<HTMLElement>(null)
   const stage = stageRef ?? ownStageRef
-  const mediaRef = useRef<HTMLDivElement>(null)
-  const driftRef = useRef<HTMLDivElement>(null)
   const copyRef = useRef<HTMLDivElement>(null)
   const revealRef = useRef<gsap.core.Timeline | null>(null)
   const phase = useIntroPhase()
@@ -48,9 +81,9 @@ export default function Hero({ stageRef }: { stageRef?: RefObject<HTMLElement> }
   // ── Intro reveal: starts as the bars part, finishes if the reader skips.
   useEffect(() => {
     if (phase === 'opening' && !revealRef.current) {
-      const media = mediaRef.current
+      const media = stage.current?.querySelectorAll('.hero-media')
       const copy = copyRef.current
-      if (!media || !copy) return
+      if (!media?.length || !copy) return
       registerMotion()
       const ease = gsapEase()
       const tl = gsap.timeline()
@@ -76,21 +109,21 @@ export default function Hero({ stageRef }: { stageRef?: RefObject<HTMLElement> }
     // (Natural release also lands on "entered" — only a skip, which sets
     // data-intro=done first, may jump the timeline.)
     if (phase === 'entered' && document.documentElement.dataset.intro === 'done') revealRef.current?.progress(1)
-  }, [phase])
+  }, [phase, stage])
 
   useEffect(() => () => { revealRef.current?.kill() }, [])
 
   // ── Understated pointer drift — fine pointers with motion allowed only, the
   //    photo layer only, never past the overscan the photo rests at.
   useEffect(() => {
-    const layer = driftRef.current
     const el = stage.current
-    if (!layer || !el) return
+    const drift = el?.querySelectorAll('.scene-drift')
+    if (!el || !drift?.length) return
     const mm = gsap.matchMedia()
     mm.add(MQ.pointer, () => {
       const q = { duration: POINTER.dur, ease: gsapEase() }
-      const toX = gsap.quickTo(layer, 'x', q)
-      const toY = gsap.quickTo(layer, 'y', q)
+      const toX = gsap.quickTo(drift, 'x', q)
+      const toY = gsap.quickTo(drift, 'y', q)
       const onMove = (e: PointerEvent) => {
         const k = POINTER.hero * getIntensity()
         toX(-(e.clientX / window.innerWidth - 0.5) * 2 * k)
@@ -113,31 +146,29 @@ export default function Hero({ stageRef }: { stageRef?: RefObject<HTMLElement> }
       >
         {/* The layer that recedes as chapter 1 rises over the hero. */}
         <div data-stacked-seam="hero" className="scene-recede absolute inset-0">
-          <div ref={mediaRef} className="hero-media absolute inset-0 will-change-transform">
-            <div ref={driftRef} className="scene-drift absolute inset-0">
-              <Image
-                src={HERO_IMAGE.src}
-                alt={HERO_IMAGE.alt}
-                fill
-                priority
-                sizes="100vw"
-                quality={90}
-                className="object-cover object-center"
-                onLoad={markHeroSettled}
-                onError={markHeroSettled}
-              />
+          {/* Back group (far layers + scrim) and front group (framing) share every
+              transform, so they stay registered; the copy sits between them. */}
+          <div className="hero-media absolute inset-0 z-0 will-change-transform">
+            <div className="scene-drift absolute inset-0">
+              <div className="absolute inset-x-0" style={BLEED}>
+                {LAYERS.slice(0, 3).map(layer)}
+                {/* Static legibility scrim: over the chandelier, under the framing — never animated. */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      'linear-gradient(160deg, rgb(var(--ink-rgb) / 0.82) 0%, rgb(var(--ink-rgb) / 0.55) 30%, rgb(var(--ink-rgb) / 0) 62%)',
+                  }}
+                />
+              </div>
             </div>
           </div>
-
-          {/* Static legibility scrim behind the copy — never animated. */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background:
-                'linear-gradient(160deg, rgb(var(--ink-rgb) / 0.82) 0%, rgb(var(--ink-rgb) / 0.55) 30%, rgb(var(--ink-rgb) / 0) 62%)',
-            }}
-          />
+          <div className="hero-media absolute inset-0 z-20 pointer-events-none will-change-transform">
+            <div className="scene-drift absolute inset-0">
+              <div className="absolute inset-x-0" style={BLEED}>{LAYERS.slice(3).map(layer)}</div>
+            </div>
+          </div>
 
           <div
             ref={copyRef}
@@ -170,7 +201,7 @@ export default function Hero({ stageRef }: { stageRef?: RefObject<HTMLElement> }
             </nav>
           </div>
 
-          <div className="scene-dim absolute inset-0 bg-ink opacity-0 pointer-events-none" aria-hidden="true" />
+          <div className="scene-dim absolute inset-0 z-30 bg-ink opacity-0 pointer-events-none" aria-hidden="true" />
         </div>
       </section>
     </div>

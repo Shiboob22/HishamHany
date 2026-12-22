@@ -121,3 +121,26 @@ describe('Hero — identity scene', () => {
     expect(timelineCount).toBe(0)
   })
 })
+
+describe('Hero — depth stack', () => {
+  it('stacks the four cut-outs far to near, in one shared box, with the headline between chandelier and framing', () => {
+    const { container } = render(<Hero />)
+    const layers = Array.from(container.querySelectorAll<HTMLElement>('[data-depth]'))
+    expect(layers.map((l) => l.dataset.depth)).toEqual(['bg', 'mid', 'hero', 'fg'])
+    // Same box for every layer (registration): each fills its group's bleed box.
+    const boxes = new Set(layers.map((l) => (l.parentElement as HTMLElement).getAttribute('style')))
+    expect(boxes.size).toBe(1)
+    // Copy (z-10) sits above the far group (z-0) and below the framing group (z-20).
+    const group = (el: Element) => el.closest('.hero-media')!.className
+    expect(group(layers[2])).toContain('z-0')
+    expect(group(layers[3])).toContain('z-20')
+    expect(container.querySelector('.hero-copy')!.className).toContain('z-10')
+  })
+
+  it('names the photograph once; the cut-outs above it are decorative', () => {
+    const { container } = render(<Hero />)
+    const imgs = container.querySelectorAll('[data-depth] img')
+    expect(imgs).toHaveLength(4)
+    expect(Array.from(imgs).filter((i) => i.getAttribute('alt'))).toHaveLength(1)
+  })
+})

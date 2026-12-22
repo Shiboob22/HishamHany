@@ -10,10 +10,10 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { CustomEase } from 'gsap/CustomEase'
-import { DUR, EASE, EASE_CSS, STAGGER, REVEAL_DISTANCE, PARALLAX, LENIS, MOBILE, REVEAL, STACK, STACK_SHALLOW, LOAD, AMBIENT, APERTURE, CHAPTER, MQ, POINTER, CURSOR_FOLLOW } from '@/animations/tokens'
+import { DUR, EASE, EASE_CSS, STAGGER, REVEAL_DISTANCE, PARALLAX, LENIS, MOBILE, REVEAL, STACK, STACK_SHALLOW, LOAD, AMBIENT, APERTURE, CHAPTER, MQ, POINTER, CURSOR_FOLLOW, HERO_DEPTH } from '@/animations/tokens'
 
 // Tokens v2 pass through for consumers that want the scale/family directly.
-export { DUR, EASE, EASE_CSS, STAGGER, REVEAL_DISTANCE, PARALLAX, LENIS, MOBILE, REVEAL, STACK, STACK_SHALLOW, LOAD, AMBIENT, APERTURE, CHAPTER, MQ, POINTER, CURSOR_FOLLOW }
+export { DUR, EASE, EASE_CSS, STAGGER, REVEAL_DISTANCE, PARALLAX, LENIS, MOBILE, REVEAL, STACK, STACK_SHALLOW, LOAD, AMBIENT, APERTURE, CHAPTER, MQ, POINTER, CURSOR_FOLLOW, HERO_DEPTH }
 
 export const MOTION = {
   /** Signature ease — the tokens-v2 `settle` curve. Calm, never bouncy. */

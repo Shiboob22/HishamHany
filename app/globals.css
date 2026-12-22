@@ -901,6 +901,7 @@ html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .site-hea
 /* ─── Hero + chapters: base (mobile, reduced motion, no JS) ─────────────────
    Static exhibition plates in normal flow — everything visible. */
 .hero-media { transform: scale(1.06); transform-origin: center 40%; }
+.hero-layer { will-change: transform; pointer-events: none; }
 .chapter-plate .plate-img { transform: scale(1.06); }
 
 /* Attention on a scene (hover or keyboard): the brackets close in on the
