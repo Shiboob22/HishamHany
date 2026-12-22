@@ -24,8 +24,8 @@ interface RevealOptions {
  *  - breathe   → container, or `stagger` children
  *  - threshold → a `[data-reveal-line]` rule inside the container expands
  *                first; `stagger` children (or the container) fade in beneath
- *  - curtain   → the container is clipped open; an `img` inside settles from
- *                1.06 overscale to rest
+ *  - curtain   → the container is clipped open; its `[data-reveal-media]` (or
+ *                first `img`) settles from the preset overscale to rest
  *  - lines     → `.reveal-inner` masked spans rise line by line
  *  - stack     → `stagger` children alternate 30/40px entrance offsets
  *
@@ -113,7 +113,9 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>(
 
         case 'curtain': {
           const p = PRESETS.curtain
-          const img = el.querySelector('img')
+          // [data-reveal-media] lets a frame name its own media layer, so the
+          // settle never lands on an img whose hover zoom is CSS-owned.
+          const img = el.querySelector('[data-reveal-media]') ?? el.querySelector('img')
           const tl = gsap.timeline({ delay: start, scrollTrigger: scrollDefaults(el) })
           tl.fromTo(el, { clipPath: p.clipFrom }, { clipPath: p.clipTo, duration: p.dur * vp.dur, ease }, 0)
           if (img) {

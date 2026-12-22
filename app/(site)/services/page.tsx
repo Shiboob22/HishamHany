@@ -58,7 +58,7 @@ export default function ServicesPage() {
       <WorkflowSection />
 
       {/* Closing invitation */}
-      <section className="px-6 md:px-12 py-section-sm border-t border-line text-center">
+      <section className="px-6 md:px-12 py-section-sm section-rule text-center">
         <p className="eyebrow mb-6">Begin</p>
         <p className="font-serif text-display-sm text-fg" style={{ fontWeight: 300 }}>
           Tell me what the images

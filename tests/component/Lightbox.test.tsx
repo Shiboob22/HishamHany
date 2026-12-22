@@ -120,3 +120,14 @@ describe('Lightbox content', () => {
     expect(screen.getByText('Monochrome · 1 / 3')).toBeInTheDocument()
   })
 })
+
+describe('Lightbox exit beat', () => {
+  it('lingers as an inert "closing" layer, then unmounts', async () => {
+    const { dialog } = openViewer()
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(dialog.dataset.state).toBe('closing')
+    expect(dialog.getAttribute('aria-hidden')).toBe('true')
+    expect(document.documentElement.style.overflow).toBe('')
+    await waitFor(() => expect(dialog.isConnected).toBe(false))
+  })
+})

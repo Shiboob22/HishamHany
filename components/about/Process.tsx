@@ -34,7 +34,7 @@ export default function Process() {
   const revealRef = useScrollReveal<HTMLDivElement>({ stagger: '.principle' })
 
   return (
-    <section className="px-6 md:px-12 py-section-sm border-t border-line">
+    <section className="px-6 md:px-12 py-section-sm section-rule">
       <div className="mb-16 max-w-5xl">
         <p className="eyebrow mb-5">How I Work</p>
         <h2 className="font-serif text-display-sm text-fg" style={{ fontWeight: 300 }}>
