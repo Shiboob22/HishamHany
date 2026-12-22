@@ -785,7 +785,7 @@ html[data-vt]::view-transition-group(*) { animation-duration: var(--dur-medium);
 
 
 /* ═══ Immersive home — "the dark gallery" ════════════════════════════════
-   Hero, chapters, index, clients and Statement form one always-ink stage.
+   Hero, chapters, portfolio, clients and Statement form one always-ink stage.
    Values mirror animations/tokens.ts (APERTURE, CHAPTER, MQ) — keep in sync. */
 
 /* Stage scope — the dark roles, redeclared on a subtree so theme-reactive
@@ -923,22 +923,10 @@ html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .site-hea
 }
 .chapter-stage .stretched-link:focus-visible { outline: none; }
 
-/* Index rows: the title takes the accent and a hairline draws under the row —
-   the same answer to a pointer and to the keyboard. */
-.index-row { position: relative; }
-.index-row::after {
-  content: '';
-  position: absolute;
-  left: 0; right: 0; bottom: -1px;
-  height: 1px;
-  background: var(--fg);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform var(--dur-medium) var(--ease-touch);
-}
-.index-row .index-title { transition: color var(--dur-medium) var(--ease-touch); }
-.index-row:is(:hover, :focus-visible)::after { transform: scaleX(1); }
-.index-row:is(:hover, :focus-visible) .index-title { color: var(--accent); }
+/* The portfolio link is one target: hovering a thumbnail fills its button.
+   Ink text, because paper on the stage's lighter violet misses AA contrast. */
+.portfolio-link:is(:hover, :focus-visible) .btn-fill { color: var(--ink); }
+.portfolio-link:is(:hover, :focus-visible) .btn-fill::before { transform: translateY(0); }
 
 /* Viewfinder brackets — one geometry everywhere (award brief A3). */
 .viewfinder { position: absolute; inset: 0; pointer-events: none; }
@@ -990,7 +978,7 @@ html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .site-hea
   html[data-js] .chapter:nth-child(7) { z-index: 7; }
   html[data-js] .chapter:nth-child(8) { z-index: 8; }
 
-  /* The index arrives over the last scene the same way. */
+  /* The portfolio button arrives over the last scene the same way. */
   html[data-js] .after-chapters { margin-top: -100lvh; position: relative; z-index: 20; }
 }
 

@@ -30,15 +30,9 @@ describe('Footer', () => {
     expect(screen.getByText(/all rights reserved/i)).toBeInTheDocument()
   })
 
-  it('the oversized signature wordmark is decorative, not read by assistive tech', () => {
+  it('shows the logo once', () => {
     const { container } = render(<Footer />)
-    // Two lockups render: the small identity mark (meaningful) and the large
-    // background signature (decorative) — the decorative one must sit inside
-    // an aria-hidden wrapper so it isn't announced twice.
-    const svgs = container.querySelectorAll('svg[aria-label="Hisham Hany"]')
-    expect(svgs.length).toBe(2)
-    const hiddenOnes = Array.from(svgs).filter((svg) => svg.closest('[aria-hidden="true"]'))
-    expect(hiddenOnes.length).toBe(1)
+    expect(container.querySelectorAll('svg[aria-label="Hisham Hany"]').length).toBe(1)
   })
 
   it('shows the final state immediately under prefers-reduced-motion', () => {

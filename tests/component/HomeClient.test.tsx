@@ -45,16 +45,16 @@ describe('HomeClient — composition', () => {
     expect(container.querySelector('.intro-overlay')).toBeInTheDocument()
   })
 
-  it('renders the exhibition, the index and every lower section without client-only gaps', () => {
+  it('renders the exhibition, the portfolio button and every lower section without client-only gaps', () => {
     const { container } = render(
       <HomeClient chapters={[chapter]}>
-        <section id="index" data-testid="index" />
+        <section id="portfolio" data-testid="portfolio" />
       </HomeClient>,
     )
     expect(container.querySelectorAll('main')).toHaveLength(1)
     expect(screen.getByRole('link', { name: /seat/i })).toHaveAttribute('href', '/work/seat-ibiza-dealer-campaign')
-    // The index arrives over the last chapter as part of the ink stage.
-    expect(container.querySelector('.after-chapters.stage-scope [data-testid="index"]')).toBeInTheDocument()
+    // The portfolio button arrives over the last chapter as part of the ink stage.
+    expect(container.querySelector('.after-chapters.stage-scope [data-testid="portfolio"]')).toBeInTheDocument()
     for (const id of ['work', 'about', 'services', 'contact', 'statement-section']) {
       expect(container.querySelector(`#${id}`)).toBeInTheDocument()
     }

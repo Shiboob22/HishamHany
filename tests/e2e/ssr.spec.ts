@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { EXHIBITION_SLUGS } from '../../lib/chapters'
 import { projects } from '../../lib/projects'
 
 /**
@@ -26,11 +27,12 @@ test.describe('server-rendered HTML', () => {
     expect(html).toMatch(/<link[^>]+rel="preload"[^>]+as="image"/)
   })
 
-  test('home ships the whole exhibition and index — every project link, no hidden wrapper', async ({ request }) => {
+  test('home ships the whole exhibition and the portfolio button, no hidden wrapper', async ({ request }) => {
     const html = renderedHtml(await (await request.get('/')).text())
-    for (const p of projects) {
-      expect(html, `missing link to /work/${p.slug}`).toContain(`href="/work/${p.slug}"`)
+    for (const slug of EXHIBITION_SLUGS) {
+      expect(html, `missing link to /work/${slug}`).toContain(`href="/work/${slug}"`)
     }
+    expect(html).toContain('View the portfolio')
     // The old intro shipped <main> inside an inline opacity:0 wrapper.
     expect(html).not.toMatch(/style="opacity:\s*0[;"]/)
     expect(html).not.toMatch(/opacity:\s*0[^>]*>\s*(?:<[^>]+>\s*)*<main/)

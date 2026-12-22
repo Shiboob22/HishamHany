@@ -17,7 +17,7 @@ vi.mock('@/lib/galleries', () => ({
   }),
 }))
 
-import { getChapters, deriveComposition, EXHIBITION_SLUGS } from '@/lib/chapters'
+import { getChapters, getPortfolioPlates, deriveComposition, EXHIBITION_SLUGS, PORTFOLIO_PLATE_SLUGS } from '@/lib/chapters'
 import { getProject } from '@/lib/projects'
 import { CHAPTER } from '@/animations/tokens'
 
@@ -79,5 +79,12 @@ describe('deriveComposition', () => {
     expect(deriveComposition(1920, 1920)).toBe('hung')
     expect(deriveComposition(1080, 720)).toBe('hung')
     expect(deriveComposition(3840, 2560)).toBe('bleed')
+  })
+})
+
+describe('the portfolio button’s thumbnails', () => {
+  it('are five real covers, none already hanging in the exhibition above', () => {
+    expect(getPortfolioPlates()).toHaveLength(5)
+    expect(PORTFOLIO_PLATE_SLUGS.filter((s) => EXHIBITION_SLUGS.includes(s))).toEqual([])
   })
 })

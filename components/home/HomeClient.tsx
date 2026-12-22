@@ -17,7 +17,7 @@ import ContactCta from '@/components/home/ContactCta'
 
 // Side-effect chrome and the one client-fetched section skip SSR. Everything
 // a reader (or a crawler, or a visitor without JS) needs is server-rendered:
-// hero, chapters, index, statement, about, services, commission, footer.
+// hero, chapters, portfolio, statement, about, services, commission, footer.
 const SmoothScroll   = dynamic(() => import('@/components/SmoothScroll'),   { ssr: false })
 const Cursor         = dynamic(() => import('@/components/Cursor'),          { ssr: false })
 const ScrollProgress = dynamic(() => import('@/components/ScrollProgress'),  { ssr: false })
@@ -26,7 +26,7 @@ const TestimonialsDB = dynamic(() => import('@/components/TestimonialsDB'),  { s
 // Section labels for the progress readout; while a chapter holds the stage the
 // readout shows its number instead (ScrollProgress listens for CHAPTER_EVENT).
 const SECTIONS: ProgressChapter[] = [
-  { id: 'index', label: 'Index' },
+  { id: 'portfolio', label: 'Portfolio' },
   { id: 'statement-section', label: 'Statement' },
   { id: 'about-section', label: 'About' },
   { id: 'services-section', label: 'Services' },
@@ -36,7 +36,7 @@ const SECTIONS: ProgressChapter[] = [
 
 /**
  * The home exhibition: the intro opens onto the hero, six full-screen chapters
- * follow, then the index (server-rendered, passed in as children), the client
+ * follow, then the way into the portfolio (passed in as children), the client
  * strip and the lens, one continuous ink stage. The lens opens on About, and the
  * page returns to the visitor's theme for Services, Voices and the commission.
  */

@@ -1,8 +1,7 @@
 import { test, expect } from '@playwright/test'
-import { projects } from '../../lib/projects'
 
 // Without JavaScript the home page is the finished composition: hero, every
-// scene, the index and the commission — no curtain, nothing pre-hidden.
+// scene, the portfolio button and the commission — no curtain, nothing pre-hidden.
 test.use({ javaScriptEnabled: false })
 
 test.describe('Home without JavaScript', () => {
@@ -25,8 +24,7 @@ test.describe('Home without JavaScript', () => {
       expect(clip).toBe('none')
     }
 
-    const hrefs = await page.locator('a[href^="/work/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
-    expect(new Set(hrefs).size).toBe(projects.length)
+    await expect(page.getByRole('link', { name: 'View the portfolio' })).toBeVisible()
 
     await expect(page.locator('#contact')).toBeVisible()
     await expect(page.locator('.site-header')).toHaveCSS('opacity', '1')
