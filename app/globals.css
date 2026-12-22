@@ -999,6 +999,64 @@ html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .site-hea
   html[data-js] .after-chapters { margin-top: -100lvh; position: relative; z-index: 20; }
 }
 
+/* ─── Case-study cover and scroll scene (CaseCover, CaseScene) ──────────────
+   Base: the photo fills the cover from its start point; the scene is a grid of whole
+   photos. With motion, sticky stages sized in lvh like the chapters above. */
+.cover-hold { --spare: max(0px, 100vw / var(--ratio) - 100lvh); /* photo below the screen */ }
+.cover-photo { height: max(100%, 100vw / var(--ratio)); transform: translateY(calc(var(--spare) * var(--from) * -1)); }
+html:not([data-js]) .cover-media { clip-path: none !important; transform: none !important; } /* no JS to open the slot */
+.scene-frames { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 0.75rem; align-items: start; }
+.scene-frame > img + img, .scene-shade { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-js] .cover-stage { position: sticky; top: 0; min-height: 100lvh; padding-bottom: calc(100lvh - 100svh); }
+  html[data-js] .cover-hold::after { content: ''; display: block; height: min(var(--spare) * (1 - var(--from)), 100lvh); }
+
+  html[data-js] .scene { height: calc(100lvh + var(--hold)); }
+  html[data-js] .scene-stage { position: sticky; top: 0; height: 100lvh; overflow: clip; }
+  html[data-js] .scene-frames { height: 100%; gap: 0; align-items: stretch; }
+  html[data-js] .scene-frame { position: relative; min-width: 0; min-height: 0; }
+  html[data-js] .scene-frame > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* beam: side by side on a wide screen, rows on a tall one. */
+  html[data-js] .scene-beam .scene-frames { grid-template: none; grid-auto-rows: minmax(0, 1fr); }
+  html[data-js] .scene-beam .scene-frame { overflow: hidden; }
+  html[data-js] .scene-shade {
+    display: block; position: absolute; inset: 0 -100%; opacity: 0;
+    background: linear-gradient(100deg, rgb(var(--ink-rgb) / 0.94) 43%, rgb(var(--ink-rgb) / 0) 49%, rgb(var(--paper-rgb) / 0.14) 50%, rgb(var(--ink-rgb) / 0) 51%, rgb(var(--ink-rgb) / 0.94) 57%);
+  }
+
+  /* strips: one photo per tall screen, the others wait beside it. */
+  html[data-js] .scene-strips .scene-frames { grid-template: none; grid-auto-flow: column; grid-auto-columns: 100%; grid-template-rows: 100%; }
+  html[data-js] .scene-strips .scene-frame > img {
+    --cut: calc(100% / 7); /* SCENE.slices */
+    clip-path: inset(calc(var(--slice) * var(--cut) - 0.5px) 0 calc((6 - var(--slice)) * var(--cut) - 0.5px));
+  }
+
+  /* burst, push: every photo fills the stage, stacked. */
+  html[data-js] :is(.scene-burst, .scene-push) .scene-frame { position: absolute; inset: 0; overflow: hidden; }
+  html[data-js] .scene-burst .scene-frames { perspective: 1400px; }
+  html[data-js] .scene-burst .scene-frame { transform-origin: 50% 0; backface-visibility: hidden; }
+
+  /* film: a perforated roll, from just inside the right edge to its own end,
+     pulled in at an angle that levels out by half way. */
+  html[data-js] .scene-film .scene-stage { display: flex; align-items: center; }
+  html[data-js] .scene-film .scene-frames {
+    --perf: 2.25rem;
+    display: flex; gap: 0.75rem; width: max-content; height: min(70svh, 46rem); padding: var(--perf) 0.75rem;
+    transform-origin: 0 50%;
+    transform: translateX(calc(55vw * (1 - var(--run, 0)) + (100vw - 100%) * var(--run, 0))) rotate(calc(5deg * min(0, 2 * var(--run, 0) - 1)));
+    background:
+      repeating-linear-gradient(90deg, rgb(var(--paper-rgb) / 0.75) 0 0.875rem, transparent 0 2rem) 0 0.75rem / 100% 0.75rem no-repeat,
+      repeating-linear-gradient(90deg, rgb(var(--paper-rgb) / 0.75) 0 0.875rem, transparent 0 2rem) 0 calc(100% - 0.75rem) / 100% 0.75rem no-repeat;
+  }
+  html[data-js] .scene-film .scene-frame { flex: none; height: 100%; aspect-ratio: var(--ratio); }
+}
+@media (prefers-reduced-motion: no-preference) and (min-aspect-ratio: 1/1) {
+  html[data-js] .scene-beam .scene-frames { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-auto-rows: auto; grid-template-rows: 100%; }
+  html[data-js] .scene-strips .scene-frames { grid-auto-columns: minmax(0, 1fr); }
+}
+
 /* ─── The lens (components/home/LensStage.tsx) ──────────────────────────────
    Base: line, lens still, About, in normal flow. The mark shares About's row,
    so whatever watches #about-section sees About. */

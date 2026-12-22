@@ -238,6 +238,17 @@ export const CHAPTER = {
 } as const
 
 /**
+ * The scroll scene at the top of each project's gallery (CaseScene, lib/scenes).
+ *
+ *   hold   → lvh the scene stays on screen, by kind.
+ *   slices → strips each photo is cut into.
+ */
+export const SCENE = {
+  hold: { beam: 130, strips: 150, burst: 220, film: 230, push: 220 },
+  slices: 7,
+} as const
+
+/**
  * Media queries shared by CSS and JS. `immersive` is the single definition of
  * "this device gets the scroll-driven scenes": any device with motion allowed,
  * phones included. `pointer` adds a fine, hovering pointer for effects that
