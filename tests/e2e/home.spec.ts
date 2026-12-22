@@ -26,6 +26,29 @@ test.describe('Home page (Plate)', () => {
     await expect(page.locator('#plate-detail [data-layer]')).toHaveCount(3)
   })
 
+  for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+    test(`hero planes stay registered and never show an edge (${reducedMotion})`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion })
+      await page.goto('/')
+      const read = () =>
+        page.locator('.dome-hero').evaluate((hero) => {
+          const imgs = [...hero.querySelectorAll('img')]
+          const frame = hero.getBoundingClientRect()
+          return {
+            y: imgs.map((i) => new DOMMatrix(getComputedStyle(i).transform).f),
+            boxes: new Set(imgs.map((i) => [i.offsetLeft, i.offsetTop, i.offsetWidth, i.offsetHeight].join())).size,
+            covered: imgs.every((i) => i.getBoundingClientRect().bottom >= frame.bottom),
+          }
+        })
+      expect(await read()).toEqual({ y: [0, 0, 0, 0], boxes: 1, covered: true })
+      await page.evaluate(() => window.scrollTo({ top: innerHeight * 0.9, behavior: 'instant' }))
+      if (reducedMotion === 'no-preference') await expect.poll(async () => (await read()).y[3]).toBeLessThan(-30)
+      const end = await read()
+      expect([end.boxes, end.covered]).toEqual([1, true])
+      if (reducedMotion === 'reduce') expect(end.y).toEqual([0, 0, 0, 0])
+    })
+  }
+
   test('the index links every project', async ({ page }) => {
     await page.goto('/')
     await expect(page.locator('#contact')).toBeVisible({ timeout: 30_000 })

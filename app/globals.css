@@ -1017,8 +1017,22 @@ html[data-js] [data-plate-reveal]:not([data-in]) { opacity: 0; transform: transl
 .plate-scene__group { width: min(100vw, calc((100svh - 17rem) * var(--ar))); }
 @media (min-width: 768px) { .plate-scene__group { width: min(100vw, calc((100svh - 13rem) * var(--ar))); } }
 .plate-scene__box { position: relative; aspect-ratio: var(--ar); width: 100%; overflow: hidden; }
-.plate-hero__group { --ar: 1.5; width: min(100vw, calc((100svh - 20rem) * var(--ar))); }
-@media (min-width: 768px) { .plate-hero__group { width: min(100vw, calc((100svh - 17rem) * var(--ar))); } }
+/* Home hero (HeroDomeParallax). The stage overhangs the frame by more than the longest layer
+   travel (42px), so no plane ever shows its edge; the frame clips. */
+.dome-hero { position: relative; isolation: isolate; overflow: hidden; height: max(100svh, 34rem); background: var(--ink); }
+.dome-hero__stage { position: absolute; inset: -44px 0; }
+.dome-hero__layer { object-fit: cover; pointer-events: none; will-change: transform; transform: translate3d(0, var(--y, 0), 0); }
+.dome-hero__scrim { position: absolute; inset: 0; z-index: 22; pointer-events: none; background: linear-gradient(to bottom, rgb(var(--ink-rgb) / 0.75), rgb(var(--ink-rgb) / 0) 8rem), radial-gradient(ellipse 42% 72% at 0 28%, rgb(var(--ink-rgb) / 0.92) 30%, rgb(var(--ink-rgb) / 0)); }
+.dome-hero__copy { position: absolute; z-index: 25; top: 6rem; left: 3rem; width: max(12rem, 23vw); }
+.dome-hero__copy h1 { width: min-content; }
+/* Tall screens have no free wall beside the chandelier: the dome hangs lower and its dark crown fades into ink behind the name. */
+@media (max-aspect-ratio: 5/4) {
+  .dome-hero__stage { top: 13.5rem; }
+  .dome-hero__scrim { background: linear-gradient(to bottom, var(--ink) 13.5rem, rgb(var(--ink-rgb) / 0) 22rem); }
+  .dome-hero__copy { top: 5.5rem; left: 0; width: 100%; padding: 0 2rem; }
+  .dome-hero__copy h1 { width: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .dome-hero__layer { transform: translate3d(0, 0, 0); } }
 .plate-stack { position: absolute; inset: 0; }
 .plate-stack__frame { position: absolute; inset: 0; }
 .plate-stack__frame:not(:first-child) { opacity: 0; }
