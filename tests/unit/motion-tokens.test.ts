@@ -104,11 +104,12 @@ describe('motion tokens v2', () => {
     expect(CHAPTER.phoneHeight).toBeLessThan(50)
   })
 
-  it('shares one immersive media query between JS and CSS', () => {
+  it('shares the immersive and sheet media queries between JS and CSS', () => {
     // globals.css repeats the literal for the sticky chapter geometry; if the
     // two drift apart, JS would drive scenes the CSS never made sticky.
     const css = readFileSync(join(process.cwd(), 'app/globals.css'), 'utf8')
     expect(css).toContain(`@media ${MQ.immersive}`)
+    expect(css).toContain(`@media ${MQ.sheet}`)
   })
 
   it('lays the sticky scenes out in lvh only', () => {

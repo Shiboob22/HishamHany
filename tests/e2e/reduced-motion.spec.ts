@@ -21,6 +21,15 @@ test.describe('Reduced motion', () => {
     expect(y).toBeGreaterThan(0)
   })
 
+  test('services contact sheet shows every photo whole, named and linked', async ({ page }) => {
+    await page.goto('/services')
+    const links = page.locator('.productions-link')
+    await expect(links).toHaveCount(5)
+    await expect(links.first()).toHaveAccessibleName('01 Fashion Campaigns')
+    for (const item of await page.locator('.productions-item').all()) await expect(item).toHaveCSS('clip-path', 'none')
+    expect(await page.locator('.productions').evaluate((el) => el.offsetHeight < innerHeight * 3)).toBe(true)
+  })
+
   test('services workflow never pins — all seven steps readable in flow', async ({ page }) => {
     await page.goto('/services')
     const steps = page.locator('.workflow-step')

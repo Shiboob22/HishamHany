@@ -655,21 +655,39 @@ html[data-vt]::view-transition-group(*) { animation-duration: var(--dur-medium);
   );
 }
 
-/* ─── "Develop" — grayscale → colour on reveal, saturation bump on hover ──────
-   Photos enter desaturated and "develop" into colour when revealed (.developed),
-   echoing a print coming up in the tray. Pair with `group` for the hover bump. */
-.develop {
-  filter: grayscale(1) contrast(1.02);
-  transition: filter var(--dur-slow) var(--ease-premium);
-  will-change: filter;
+/* ─── Services contact sheet (components/services/ServicesSheet) ───
+   Base: uncropped photos, stacked on phones, one justified row from 768px. */
+.productions { padding-bottom: 4rem; }
+.productions-row { display: flex; flex-direction: column; gap: 2rem; }
+.productions-caption { padding-top: 0.875rem; }
+@media (min-width: 768px) {
+  .productions-row { flex-direction: row; gap: 0.75rem; }
+  .productions-item { flex: var(--r) 1 0%; min-width: 0; }
 }
-.develop.developed { filter: grayscale(0) contrast(1); }
-.group:hover .develop.developed,
-.develop.developed:hover { filter: grayscale(0) saturate(1.15) contrast(1.02); }
+/* Scroll-driven row (MQ.sheet). Each photo keeps its full size; only the
+   window (--v wide, at --x) moves over it, so nothing reflows while scrolling. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (min-height: 560px) and (scripting: enabled) {
+  .productions { height: calc(100lvh + 225lvh); margin-top: -5rem; padding-bottom: 0; }
+  .productions-stage { position: sticky; top: 0; display: flex; height: 100lvh; padding-block: 6rem 4rem; } /* clears the nav and the scroll readout */
+  /* Capped so an open 3:2 photo leaves the other four a 4rem strip each. */
+  .productions-box { --cap: 3rem; position: relative; flex: 1; max-height: calc((100vw - 6rem - 19rem) / 1.5 + var(--cap)); container-type: size; }
+  .productions-row { position: absolute; inset: 0; }
+  .productions-item {
+    --w: calc((100cqh - var(--cap)) * var(--r));
+    --side: max(0px, calc((var(--w) - var(--v, calc((100cqw - 3rem) / 5))) / 2));
+    position: absolute;
+    width: var(--w);
+    transform: translateX(calc(var(--x, calc(var(--i) * (100cqw + 0.75rem) / 5)) - var(--side)));
+    clip-path: inset(0 var(--side));
+  }
+  .productions-link:focus-visible { outline-offset: -3px; }
+  .productions-img { transform: scale(calc(1.08 - 0.08 * var(--open, 1))); }
+  .productions-caption { flex-direction: column; row-gap: 0.25rem; height: var(--cap); padding-left: var(--side); white-space: nowrap; }
+  .productions-name { letter-spacing: 0.08em; opacity: var(--open, 1); }
+}
 
 /* Desaturate-at-rest, colour-on-attention (ATTENTION token) — the archive
-   grid's own idle state, distinct from .develop's one-time scroll reveal:
-   this one reverses on mouseleave/blur, so it can sit on an always-visible
+   grid's own idle state: it reverses on mouseleave/blur, so it can sit on an always-visible
    grid rather than a scroll-gated feed. Grid/feed thumbnails only. */
 .attention-grade {
   filter: grayscale(var(--attention-grayscale, 0.85)) contrast(var(--attention-contrast, 1.02));
@@ -709,7 +727,6 @@ html[data-vt]::view-transition-group(*) { animation-duration: var(--dur-medium);
 
 @media (prefers-reduced-motion: reduce) {
   .scroll-progress-fill { transition: none; }
-  .develop { filter: none !important; }
   .attention-grade { filter: none !important; transition: none; }
 }
 

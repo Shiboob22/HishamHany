@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
 import PageHeader from '@/components/PageHeader'
 import { getProject } from '@/lib/projects'
+import { withDimensions } from '@/lib/galleries'
 import ProductionBlock from '@/components/services/ProductionBlock'
+import ServicesSheet from '@/components/services/ServicesSheet'
 import WorkflowSection from '@/components/services/WorkflowSection'
 import { services } from '@/lib/services'
 import { SITE, servicesJsonLd } from '@/lib/site'
@@ -21,6 +22,11 @@ export const metadata: Metadata = {
  * followed by the client-experience workflow and the invitation to talk.
  */
 export default function ServicesPage() {
+  const frames = services.flatMap(({ slug, num, title, coverProject }) => {
+    const cover = getProject(coverProject)
+    return cover ? [{ slug, num, title, image: withDimensions([cover.image])[0] }] : []
+  })
+
   return (
     <main id="main" tabIndex={-1} className="min-h-screen bg-bg text-fg">
       <script
@@ -32,24 +38,8 @@ export default function ServicesPage() {
         title="Productions"
         accent="not packages."
         lead="Every engagement runs the same spine — creative direction, production, post, delivery — shaped to the brief. Photography is the deliverable; the process is the service."
-        frame={
-          // Contact sheet: one frame per production, opening in sequence.
-          <div className="grid grid-cols-5 gap-1.5 aspect-[4/3]">
-            {services.map((s, i) => {
-              const cover = getProject(s.coverProject)
-              return (
-                <div key={s.slug} data-frame-open className="relative overflow-hidden bg-fg/5">
-                  <div className="absolute inset-0">
-                    {cover && (
-                      <Image src={cover.image} alt="" fill priority={i === 0} className="object-cover" sizes="(max-width: 768px) 20vw, 7vw" />
-                    )}
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        }
       />
+      <ServicesSheet frames={frames} />
 
       {services.map((service, i) => (
         <ProductionBlock key={service.slug} service={service} flip={i % 2 === 1} />
