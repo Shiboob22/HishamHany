@@ -37,14 +37,15 @@ test.describe('Home page (Plate)', () => {
           return {
             y: imgs.map((i) => new DOMMatrix(getComputedStyle(i).transform).f),
             boxes: new Set(imgs.map((i) => [i.offsetLeft, i.offsetTop, i.offsetWidth, i.offsetHeight].join())).size,
+            feather: Number(getComputedStyle(hero, '::after').opacity),
             covered: imgs.every((i) => i.getBoundingClientRect().bottom >= frame.bottom),
           }
         })
-      expect(await read()).toEqual({ y: [0, 0, 0, 0], boxes: 1, covered: true })
+      expect(await read()).toEqual({ y: [0, 0, 0, 0], boxes: 1, feather: 0, covered: true })
       await page.evaluate(() => window.scrollTo({ top: innerHeight * 0.9, behavior: 'instant' }))
       if (reducedMotion === 'no-preference') await expect.poll(async () => (await read()).y[3]).toBeLessThan(-30)
       const end = await read()
-      expect([end.boxes, end.covered]).toEqual([1, true])
+      expect([end.boxes, end.covered, end.feather]).toEqual([1, true, reducedMotion === 'reduce' ? 0 : 1])
       if (reducedMotion === 'reduce') expect(end.y).toEqual([0, 0, 0, 0])
     })
   }
