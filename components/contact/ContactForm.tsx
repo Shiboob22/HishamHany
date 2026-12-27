@@ -339,6 +339,7 @@ function InputField({
         className="block eyebrow mb-3 transition-colors duration-300 group-focus-within:text-accent"
       >
         {label}
+        {!required && <span className="normal-case"> (optional)</span>}
       </label>
       <div className="relative">
         {options ? (
