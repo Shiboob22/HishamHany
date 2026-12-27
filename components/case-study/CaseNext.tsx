@@ -98,7 +98,7 @@ export default function CaseNext({
           />
           <div className="absolute inset-0 bg-bg/60 group-hover:bg-bg/45 transition-colors duration-swift" />
         </div>
-        <div className="relative px-6 md:px-12 py-stack-lg md:py-32 text-center">
+        <div className="relative px-6 md:px-12 py-stack-lg md:py-24 text-center">
           <p className="eyebrow mb-6">Next Project</p>
           <p
             className="font-serif uppercase text-fg leading-[0.9] tracking-tight text-[clamp(2.5rem,8vw,7rem)] group-hover:text-accent transition-colors duration-swift"

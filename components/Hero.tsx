@@ -63,6 +63,8 @@ export default function Hero({ stageRef }: { stageRef?: RefObject<HTMLElement> }
           { opacity: 1, y: 0, duration: DUR.reveal, ease, stagger: STAGGER.lines },
           LOAD.open * LOAD.copyAt + DUR.swift,
         )
+      // The whole reveal lands with the bars: nothing is held past LOAD.cap.
+      tl.totalDuration(LOAD.open)
       revealRef.current = tl
     }
     // A skipped intro lands on "entered" with the reveal mid-flight: finish it.

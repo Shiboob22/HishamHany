@@ -19,7 +19,7 @@ test.describe('Scroll reveals', () => {
     test(`leave no text hidden after a full scroll: ${route}`, async ({ page, isMobile }) => {
       await page.goto(route)
       await expect(page.locator('main')).toBeVisible({ timeout: 30_000 })
-      // The home intro locks scrolling until it is done (about 4s on mobile WebKit).
+      // The home intro locks scrolling until it is done.
       await page.waitForFunction(() => [undefined, 'done'].includes(document.documentElement.dataset.intro), null, { timeout: 30_000 })
       await page.waitForTimeout(1500) // header opening
 

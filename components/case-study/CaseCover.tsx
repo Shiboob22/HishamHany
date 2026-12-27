@@ -189,7 +189,7 @@ export default function CaseCover({ project, size, from = 0, x = 50, span }: {
           )}
           {project.client && (
             <div className="overflow-hidden mt-6">
-              <p className="cover-line font-sans text-label-xs uppercase text-paper/60">
+              <p className="cover-line font-sans text-label-xs uppercase text-paper/70">
                 Client — {project.client}
               </p>
             </div>

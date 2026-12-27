@@ -68,7 +68,7 @@ export default function About() {
       <div className="lg:grid lg:grid-cols-12">
         {/* Text column */}
         <div className="lg:col-span-7 lg:col-start-6 flex flex-col justify-center" ref={textRef}>
-          <p className="font-sans text-[0.58rem] tracking-[0.08em] uppercase text-silver mb-8 flex items-center">
+          <p className="font-sans text-label-xs uppercase text-silver mb-8 flex items-center">
             The Photographer — Philosophy
           </p>
 
@@ -82,7 +82,7 @@ export default function About() {
 
           <div className="flex flex-col gap-6 mt-4">
             {philosophy.map((text, i) => (
-              <p key={i} className="about-para font-sans text-[0.78rem] leading-[1.85] text-silver opacity-0">
+              <p key={i} className="about-para font-sans text-body-sm text-silver opacity-0">
                 {text}
               </p>
             ))}
@@ -92,7 +92,7 @@ export default function About() {
             <p className="about-signature font-serif text-[2.2rem] text-bone">
               Hisham Hany
             </p>
-            <p className="font-sans text-[0.55rem] tracking-[0.06em] uppercase text-silver mt-1">
+            <p className="font-sans text-label-xs uppercase text-silver mt-1">
               Commercial &amp; Fashion Photographer · Cairo, Egypt
             </p>
           </div>
@@ -100,11 +100,11 @@ export default function About() {
       </div>
 
       {/* Stats row */}
-      <div ref={statsRef} className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-24 pt-16 border-t border-line">
+      <div ref={statsRef} className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-14 pt-10 md:mt-20 md:pt-14 border-t border-line">
         {stats.map(({ num, label }) => (
           <div key={label} className="stat-num opacity-0">
             <StatValue value={num} />
-            <p className="font-sans text-[0.58rem] tracking-[0.05em] uppercase text-silver mt-3">
+            <p className="font-sans text-label-xs uppercase text-silver mt-3">
               {label}
             </p>
           </div>

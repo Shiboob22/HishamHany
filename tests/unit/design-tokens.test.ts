@@ -73,11 +73,24 @@ describe('hairline tokens', () => {
   })
 })
 
+describe('type size floor', () => {
+  const rem = (size: string) => parseFloat(theme.fontSize[size][0])
+
+  it('sets labels at 12px or more and body text at 16px or more', () => {
+    for (const s of ['label-xs', 'label-sm', 'label']) expect(rem(s)).toBeGreaterThanOrEqual(0.75)
+    for (const s of ['body-sm', 'body', 'body-lg']) expect(rem(s)).toBeGreaterThanOrEqual(1)
+  })
+
+  it('leaves no hand-set size below 12px on the site', () => {
+    expect(findAll(/text-\[(?:0?\.[0-6]\d*|0?\.7[0-4]\d*)r?em\]|text-\[(?:\d|1[01])px\]/g)).toEqual([])
+  })
+})
+
 describe('text emphasis floor', () => {
-  // Minimum opacity per colour family that keeps supporting text at the WCAG
-  // AA-large 3:1 floor in the weaker theme (see tests/unit/contrast.test.ts
+  // Minimum opacity per colour family that keeps text at WCAG AA (4.5:1)
+  // in the weaker theme (see tests/unit/contrast.test.ts
   // for the channel values these were computed from).
-  const FLOOR: Record<string, number> = { muted: 70, silver: 70, fg: 50, bone: 50, paper: 40 }
+  const FLOOR: Record<string, number> = { muted: 100, silver: 100, fg: 65, bone: 65, paper: 60 }
 
   it('never dims text below its legibility floor', () => {
     const pattern = new RegExp(`${B}(?:[a-z-]+:)*text-(muted|silver|fg|bone|paper)\\/(\\d+)${E}`, 'g')

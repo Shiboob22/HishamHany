@@ -19,17 +19,24 @@ const immersive = (page: Page) =>
   page.evaluate(() => matchMedia('(prefers-reduced-motion: no-preference)').matches)
 
 test.describe('Intro — the viewfinder', () => {
-  test('counts real progress to 100, then opens onto the hero and releases the page', async ({ page }) => {
+  test('opens onto the hero and frees the page within 800ms', async ({ page }) => {
+    // Timestamp every state the inline bootstrap and the Loader set.
+    await page.addInitScript(() => {
+      const w = window as Window & { __states?: [string | null, number][] }
+      w.__states = []
+      new MutationObserver(() => w.__states!.push([document.documentElement.dataset.intro ?? null, performance.now()]))
+        .observe(document, { attributes: true, subtree: true, attributeFilter: ['data-intro'] })
+    })
     await page.goto('/')
-    // Claimed by JS and visible while it runs.
-    await expect.poll(() => introState(page), { timeout: 10_000 }).toBe('run')
-    await expect(page.locator('.intro-overlay')).toBeVisible()
-    await expect.poll(() => page.locator('.intro-count').textContent(), { timeout: 15_000 }).toBe('100')
-
     await waitForIntroDone(page)
     await expect(page.locator('.intro-overlay')).toBeHidden()
     await expect(page.getByRole('heading', { level: 1 })).toBeInViewport()
     await expect(page.locator('.site-header')).toHaveCSS('opacity', '1')
+    const states = await page.evaluate(() => (window as Window & { __states?: [string | null, number][] }).__states!)
+    const started = states.find(([s]) => s === 'full')![1]
+    const done = states.find(([s]) => s === 'done')![1]
+    // 800ms cap plus timer slack for a busy CI main thread.
+    expect(done - started).toBeLessThan(1000)
   })
 
   test('largest contentful paint is hero content, early — the intro never delays it', async ({ page, browserName }) => {
@@ -54,19 +61,18 @@ test.describe('Intro — the viewfinder', () => {
 
   test('any key fast-forwards it — nobody waits on a flourish', async ({ page }) => {
     await page.goto('/')
-    await expect.poll(() => introState(page), { timeout: 10_000 }).toBe('run')
     await page.keyboard.press('Shift')
-    await expect.poll(() => introState(page), { timeout: 2_000 }).toBe('done')
+    await expect.poll(() => introState(page), { timeout: 800 }).toBe('done')
   })
 
-  test('plays the opening alone on a repeat visit, and never on reload or a deep link', async ({ page }) => {
+  test('plays once per session, and never on reload or a deep link', async ({ page }) => {
     await page.goto('/')
     await waitForIntroDone(page)
 
-    // Same tab, fresh navigation: assets are cached, so only the opening plays.
+    // Same tab, fresh navigation: already seen.
     await page.goto('/about')
     await page.goto('/')
-    await expect.poll(() => introState(page)).not.toBe('full')
+    expect(await introState(page)).toBeNull()
 
     // A reload restores the reader's place — no intro over it.
     await page.reload()
@@ -116,7 +122,8 @@ test.describe('Chapter journey', () => {
     expect(covered.scale).toBeLessThan(0.97)
   })
 
-  test('opening the menu over a held scene leaves the scene where it is', async ({ page }) => {
+  test('opening the menu over a held scene leaves the scene where it is', async ({ page, isMobile }) => {
+    if (!isMobile) await page.setViewportSize({ width: 900, height: 800 }) // the button's range
     await page.goto('/')
     await waitForIntroDone(page)
     test.skip(!(await immersive(page)), 'sticky scenes need motion allowed')

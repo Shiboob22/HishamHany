@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen, fireEvent, within } from '@testing-library/react'
 
 // Mock the router + the animation engine; we assert DOM/state, not tweens.
 const push = vi.fn()
@@ -43,9 +43,20 @@ describe('Navigation', () => {
 
   it('exposes all primary navigation links', () => {
     render(<Navigation />)
+    const menu = within(document.getElementById('site-menu')!)
     for (const label of ['Home', 'Portfolio', 'Services', 'About', 'Contact']) {
-      expect(screen.getByText(label)).toBeInTheDocument()
+      expect(menu.getByText(label)).toBeInTheDocument()
     }
+  })
+
+  it('shows the four sections inline from lg, and the menu button only below it', () => {
+    pathname.mockReturnValue('/services')
+    render(<Navigation />)
+    const inline = screen.getByRole('navigation', { name: 'Primary' })
+    expect(inline).toHaveClass('hidden', 'lg:flex')
+    expect(within(inline).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/portfolio', '/services', '/about', '/contact'])
+    expect(within(inline).getByRole('link', { name: 'Services' })).toHaveAttribute('aria-current', 'page')
+    expect(openButton()).toHaveClass('lg:hidden')
   })
 
   // Journal lives in the footer until it is posting regularly again; a quiet

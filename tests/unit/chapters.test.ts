@@ -60,12 +60,11 @@ describe('the exhibition', () => {
     chapters.filter((c) => c.slug !== nc.slug).forEach((c) => expect(c.morph).toBe(true))
   })
 
-  it('credits a commission rather than a scope string posing as a client', () => {
+  it('shows a client only when there is a real one', () => {
     const seat = chapters.find((c) => c.slug === 'seat-ibiza-dealer-campaign')!
-    expect(seat.creditLabel).toBe('Commission')
-    expect(seat.credit).not.toBe('Automotive Campaign')
+    expect(seat.client).toBeUndefined()
     const mercedes = chapters.find((c) => c.slug === 'mercedes-benz-gle-450-detail-study')!
-    expect(mercedes).toMatchObject({ creditLabel: 'Client', credit: 'El Koptan' })
+    expect(mercedes).toMatchObject({ client: 'El Koptan' })
   })
 
   it('gives full-bleed scenes the longest hold', () => {

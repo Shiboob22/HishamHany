@@ -48,9 +48,11 @@ test.describe('Reduced motion', () => {
     expect(['none', 'inset(0% 0%)', 'inset(0px 0px)']).toContain(clip)
   })
 
-  test('portfolio featured strip swipes natively (no pinning)', async ({ page }) => {
+  test('portfolio is one plain grid (no pinning, each project once)', async ({ page }) => {
     await page.goto('/portfolio')
-    await expect(page.getByText('Featured — scroll')).toBeVisible()
+    const hrefs = await page.locator('main a[href^="/work/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
+    expect(hrefs.length).toBeGreaterThan(0)
+    expect(new Set(hrefs).size).toBe(hrefs.length)
     expect(await page.locator('.pin-spacer').count()).toBe(0)
   })
 })

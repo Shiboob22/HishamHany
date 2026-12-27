@@ -10,9 +10,7 @@ import { useScrollReveal } from '@/hooks/useScrollReveal'
 import { useReveal } from '@/hooks/useReveal'
 import { useFrameParallax, FRAME_BLEED } from '@/hooks/useFrameParallax'
 import { useTilt } from '@/hooks/useTilt'
-import HoverIndexList from '@/components/HoverIndexList'
 import PageHeader from '@/components/PageHeader'
-import FeaturedStrip from '@/components/portfolio/FeaturedStrip'
 import { morphTransitionName } from '@/lib/view-transitions'
 
 registerMotion()
@@ -36,9 +34,8 @@ export default function PortfolioClient() {
 }
 
 /**
- * The portfolio archive: masked headline, shareable category rail, an
- * editorial cover grid, and the hover-preview index of everything. Home
- * curates; this page is the complete record.
+ * The portfolio archive: masked headline, shareable category rail and one
+ * editorial cover grid. Home curates; this page is the complete record.
  */
 export function PortfolioArchive({ active }: { active: Filter }) {
   const router = useRouter()
@@ -60,18 +57,11 @@ export function PortfolioArchive({ active }: { active: Filter }) {
     router.replace(c === 'All' ? '/portfolio' : `/portfolio?category=${c}`, { scroll: false })
   }
 
-  const indexItems = filtered.map((p) => ({
-    title: p.subtitle ? `${p.title} — ${p.subtitle}` : p.title,
-    meta: [p.category, p.client, p.year].filter(Boolean).join(' · '),
-    img: p.image,
-    href: `/work/${p.slug}`,
-  }))
-
   return (
     <>
       <PageHeader eyebrow={`Portfolio — ${projects.length} projects`} title="Selected" accent="Works" />
 
-      <section className="px-6 md:px-12 pb-16">
+      <section className="px-6 md:px-12">
         {/* Category rail — shareable filter state */}
         <nav aria-label="Filter by category" className="flex flex-wrap gap-x-8 gap-y-3 border-t border-line pt-6">
           {categories.map((c) => (
@@ -85,7 +75,7 @@ export function PortfolioArchive({ active }: { active: Filter }) {
               }`}
             >
               {c}
-              <sup className="ml-1.5 font-sans text-[0.55em] text-muted group-hover:text-muted">
+              <sup className="ml-1.5 font-sans text-label-xs text-muted">
                 {counts.get(c)}
               </sup>
             </button>
@@ -93,22 +83,13 @@ export function PortfolioArchive({ active }: { active: Filter }) {
         </nav>
       </section>
 
-      {/* Featured horizontal beat — only on the unfiltered archive */}
-      {active === 'All' && <FeaturedStrip />}
-
       {/* Editorial cover grid */}
-      <section aria-label={`${active} projects`} className="px-6 md:px-12 pb-section-sm pt-16">
-        <div className="grid gap-x-8 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
+      <section aria-label={`${active} projects`} className="px-6 md:px-12 pb-section-sm pt-10 md:pt-14">
+        <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((p, i) => (
             <PortfolioCard key={p.slug} project={p} index={i} />
           ))}
         </div>
-      </section>
-
-      {/* Hover-preview index of the same set */}
-      <section className="px-6 md:px-12 pb-section-sm section-rule pt-16">
-        <p className="eyebrow mb-10">Index</p>
-        <HoverIndexList items={indexItems} />
       </section>
     </>
   )

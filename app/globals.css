@@ -351,12 +351,12 @@ h1, h2, h3 {
 
 /* ─── Section spacing ────────────────────────────────────── */
 .section-pad {
-  padding: 10vw 6vw;
+  padding: 7vw 6vw;
 }
 
 @media (max-width: 768px) {
   .section-pad {
-    padding: 20vw 6vw;
+    padding: 14vw 6vw;
   }
 }
 
@@ -396,8 +396,8 @@ h1, h2, h3 {
   background: var(--fg);
   color: var(--bg);
   font-family: var(--font-mono), monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.15em;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   transform: translateY(-200%);
   transition: transform var(--dur-fast) var(--ease-premium);
@@ -576,8 +576,8 @@ html[data-vt]::view-transition-group(*) { animation-duration: var(--dur-medium);
 .prose-journal {
   font-family: var(--font-mono), 'IBM Plex Mono', monospace;
   color: rgb(var(--fg-rgb) / 0.72);
-  font-size: 0.95rem;
-  line-height: 1.85;
+  font-size: 1rem;
+  line-height: 1.8;
 }
 .prose-journal > * + * { margin-top: 1.4em; }
 .prose-journal h2 {
@@ -831,14 +831,14 @@ html[data-js] .site-header { opacity: 0; }
 
 /* ─── Intro (aperture) ──────────────────────────────────────────────────────
    html[data-intro] is set by the inline bootstrap (app/layout.tsx) only on a
-   full load of "/" with motion allowed: "full" | "short" before JS claims it,
+   full load of "/" with motion allowed: "full" before JS claims it,
    "run" while the Loader plays, "done" after. Every JS-owned starting state is
-   gated on the three live values, so without JS — or once the bootstrap's
-   failsafe flips to "done" — the page is simply the finished composition. No
+   gated on the two live values, so without JS — or once the bootstrap's
+   timers flip to "done" — the page is simply the finished composition. No
    CSS keyframes here on purpose: an animation would override GSAP's inline
    styles in the cascade. */
 .intro-overlay { display: none; }
-html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .intro-overlay { display: block; }
+html:is([data-intro="full"], [data-intro="run"]) .intro-overlay { display: block; }
 
 .intro-overlay {
   --ap-w: 26vw;
@@ -866,11 +866,8 @@ html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .intro-ov
   width: var(--ap-w);
   height: var(--ap-h);
 }
-/* The develop veil: ink over the window that lifts once the photo is ready.
-   Short intros (assets already cached) start with the photo showing. */
+/* The develop veil: ink over the window that lifts once the photo is ready. */
 .intro-veil { position: absolute; inset: 0; background: var(--ink); }
-html[data-intro="short"] .intro-veil { opacity: 0; }
-html[data-intro="short"] .intro-caption { display: none; }
 .intro-caption {
   position: absolute;
   left: 0;
@@ -894,9 +891,9 @@ html[data-intro="full"] .intro-count { opacity: 0; }
    paints in the first frame (behind the ink bars) so it is the page's LCP —
    Chrome skips a viewport-filling photo as a background — and Hero.tsx tucks
    it below its masks only as the bars start to part. */
-html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .hero-media { transform: scale(1.12); }
-html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .hero-fade { opacity: 0; }
-html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .site-header { opacity: 0; pointer-events: none; }
+html:is([data-intro="full"], [data-intro="run"]) .hero-media { transform: scale(1.12); }
+html:is([data-intro="full"], [data-intro="run"]) .hero-fade { opacity: 0; }
+html:is([data-intro="full"], [data-intro="run"]) .site-header { opacity: 0; pointer-events: none; }
 
 /* The scroll cue: a dot falls down a hairline, on the drift curve. */
 .hero-cue-dot { animation: hero-cue 2.2s var(--ease-drift) infinite; }
@@ -1113,7 +1110,7 @@ html:not([data-js]) .cover-media { clip-path: none !important; transform: none !
 .lens { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
 .lens-stage { display: contents; }
 .lens-quote { grid-row: 1; }
-.lens-optics { grid-row: 2; background: var(--ink); padding-bottom: 12vw; }
+.lens-optics { grid-row: 2; background: var(--ink); padding-bottom: 8vw; }
 .lens-still { display: none; }
 .lens-portrait { display: block; width: min(80vw, 34rem); height: auto; margin-inline: auto; }
 .lens-about, .lens-mark { grid-row: 3; grid-column: 1; }

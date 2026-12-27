@@ -35,10 +35,6 @@ function contrastRatio(a: RGB, b: RGB): number {
 }
 
 const AA_TEXT = 4.5
-// Muted/supporting text (captions, nav labels) is intentionally dimmer than
-// body copy — 3:1 is the WCAG AA-large floor, not full body-text AA, which
-// matches how it's actually used (small caps, but never the primary reading line).
-const AA_SUPPORTING = 3.0
 
 describe('atelier palette — contrast audit', () => {
   it('light theme: body text (ink) on paper meets AA', () => {
@@ -57,12 +53,12 @@ describe('atelier palette — contrast audit', () => {
     expect(contrastRatio(ACCENT_DARK, INK)).toBeGreaterThanOrEqual(AA_TEXT)
   })
 
-  it('light theme: muted supporting text on paper clears the AA-large floor', () => {
-    expect(contrastRatio(MUTED_LIGHT, PAPER)).toBeGreaterThanOrEqual(AA_SUPPORTING)
+  it('light theme: muted supporting text on paper meets AA', () => {
+    expect(contrastRatio(MUTED_LIGHT, PAPER)).toBeGreaterThanOrEqual(AA_TEXT)
   })
 
-  it('dark theme: muted supporting text on ink clears the AA-large floor', () => {
-    expect(contrastRatio(MUTED_DARK, INK)).toBeGreaterThanOrEqual(AA_SUPPORTING)
+  it('dark theme: muted supporting text on ink meets AA', () => {
+    expect(contrastRatio(MUTED_DARK, INK)).toBeGreaterThanOrEqual(AA_TEXT)
   })
 
   // Errors get their own role: the accent already means link, hover and CTA,

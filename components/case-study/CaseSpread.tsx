@@ -237,7 +237,7 @@ export default function CaseSpread({ images, title, scene }: {
     <section ref={rootRef} aria-label={`${title} — image sequence`}>
       {/* Hidden, not unmounted, under the sheet: its entrance reveals have
           already played and must not replay on the way back. */}
-      <div ref={spreadRef} hidden={sheet} className="space-y-6 md:space-y-16">
+      <div ref={spreadRef} hidden={sheet} className="space-y-4 md:space-y-10">
         {scene && <CaseScene scene={scene} images={images.slice(0, opening)} total={images.length} title={title} onOpen={setOpen} />}
         {blocks.map((block, i) => {
           if (block.kind === 'full') {
@@ -249,9 +249,9 @@ export default function CaseSpread({ images, title, scene }: {
           }
           if (block.kind === 'pair') {
             return (
-              <div key={i} className="px-6 md:px-12 grid md:grid-cols-2 gap-6 md:gap-16 items-start">
+              <div key={i} className="px-6 md:px-12 grid md:grid-cols-2 gap-4 md:gap-10 items-start">
                 {frame(block.images[0], '(max-width: 768px) 100vw, 50vw')}
-                <div className="md:mt-24">{frame(block.images[1], '(max-width: 768px) 100vw, 50vw')}</div>
+                <div className="md:mt-16">{frame(block.images[1], '(max-width: 768px) 100vw, 50vw')}</div>
               </div>
             )
           }
@@ -302,12 +302,12 @@ export default function CaseSpread({ images, title, scene }: {
 
       {sheet && <ContactSheet ref={sheetRef} images={images} title={title} onOpen={setOpen} />}
 
-      <div className="pointer-events-none sticky bottom-6 z-10 mt-12 flex justify-center">
+      <div className="pointer-events-none sticky bottom-6 z-10 mt-8 flex justify-center">
         <button
           type="button"
           onClick={toggle}
           aria-pressed={sheet}
-          className="tap-target pointer-events-auto rounded-full border border-line-strong bg-bg/80 px-5 py-3 font-sans text-[0.65rem] uppercase tracking-[0.25em] text-fg backdrop-blur aria-pressed:border-paper/40 aria-pressed:bg-paper aria-pressed:text-ink transition-colors duration-300"
+          className="tap-target pointer-events-auto rounded-full border border-line-strong bg-bg/80 px-5 py-3 font-sans text-label-xs uppercase text-fg backdrop-blur aria-pressed:border-paper/40 aria-pressed:bg-paper aria-pressed:text-ink transition-colors duration-300"
         >
           Contact sheet
         </button>

@@ -55,26 +55,25 @@ const themeBootstrap = `(function(){try{
  * Home intro state + failsafes (see .intro-overlay in globals.css). The intro
  * only runs on a fresh navigation to "/" with no hash and motion allowed —
  * never on reload, back/forward or a deep link, where the reader expects to be
- * put straight back where they were. "full" the first time in this tab's
- * session, "short" (the opening alone, assets cached) after that.
+ * put straight back where they were, and only once in this tab's session.
  *
- * Two timers guarantee nobody is ever left behind an ink curtain: if JS never
- * claims the intro by LOAD.failsafe the page is forced to its finished state,
- * and a claimed intro that stalls gets LOAD.watchdog more before the same.
- * The first timer also drops data-js when React never hydrated (e.g. a chunk
- * failed to load), releasing every data-js-gated starting state site-wide.
+ * Two timers guarantee nobody waits behind an ink curtain: if JS hasn't claimed
+ * the intro by LOAD.maxWait there is no time left to play it, so the page shows;
+ * a claimed one ends at LOAD.cap whatever happens. LOAD.failsafe drops data-js
+ * when React never hydrated (e.g. a chunk failed to load), releasing every
+ * data-js-gated starting state site-wide.
  */
 const introBootstrap = `(function(){try{
   var d=document.documentElement;
   var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
   var type=nav?nav.type:'navigate';
   var ok=location.pathname==='/'&&!location.hash&&type==='navigate'&&matchMedia('(prefers-reduced-motion: no-preference)').matches;
-  if(ok){var seen=null;try{seen=sessionStorage.getItem('hh-intro');}catch(e){}d.dataset.intro=seen?'short':'full';}
-  setTimeout(function(){
-    if(!window.__hhHydrated){delete d.dataset.js;}
-    var s=d.dataset.intro; if(s==='full'||s==='short'){d.dataset.intro='done';}
-  },${Math.round(LOAD.failsafe * 1000)});
-  setTimeout(function(){if(d.dataset.intro==='run'){d.dataset.intro='done';}},${Math.round((LOAD.failsafe + LOAD.watchdog) * 1000)});
+  if(ok){var seen=null;try{seen=sessionStorage.getItem('hh-intro');sessionStorage.setItem('hh-intro','1');}catch(e){}if(!seen){
+    d.dataset.intro='full';window.__hhIntroAt=performance.now();
+    setTimeout(function(){if(d.dataset.intro==='full'){d.dataset.intro='done';}},${LOAD.maxWait * 1000});
+    setTimeout(function(){if(d.dataset.intro==='run'){d.dataset.intro='done';}},${LOAD.cap * 1000});
+  }}
+  setTimeout(function(){if(!window.__hhHydrated){delete d.dataset.js;}},${LOAD.failsafe * 1000});
 }catch(e){}})();`
 
 export const metadata: Metadata = {

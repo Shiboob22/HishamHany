@@ -23,9 +23,8 @@ export interface ChapterData {
   title: string
   subtitle?: string
   category: Category
-  /** "Client" for a named client; "Commission" (its scope) when there is none. */
-  creditLabel: 'Client' | 'Commission'
-  credit: string
+  /** A named client only; the row is left out when there is none. */
+  client?: string
   year: string
   image: { src: string; w: number; h: number; alt: string }
   composition: Composition
@@ -52,7 +51,7 @@ interface ChapterEntry {
 
 /**
  * The exhibition, in viewing order. Curated for full-screen viewing and kept
- * separate from `featured` (which still drives the portfolio's featured strip):
+ * separate from `featured` (an editorial flag on the project):
  * disciplines alternate, compositions alternate, and only sources sharp enough
  * for full-bleed (≥2400px wide) are hung that way. Edit this list to re-hang
  * the show; every project not listed is still in /portfolio.
@@ -122,8 +121,7 @@ export function getChapters(): ChapterData[] {
       title: project.title,
       subtitle: project.subtitle,
       category: project.category,
-      creditLabel: project.client ? 'Client' : 'Commission',
-      credit: project.client ?? project.scope ?? '',
+      client: project.client,
       year: project.year,
       image: { src, w, h, alt: entry.alt },
       composition,

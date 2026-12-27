@@ -5,6 +5,11 @@ import { test, expect } from '@playwright/test'
  * because it has no pinned hero gating the header.
  */
 test.describe('Menu', () => {
+  // The button gives way to inline links at 1024px.
+  test.beforeEach(async ({ page, isMobile }) => {
+    if (!isMobile) await page.setViewportSize({ width: 900, height: 800 })
+  })
+
   test('opens as a dialog, takes focus, and closes on Escape back to the toggle', async ({ page }) => {
     await page.goto('/about')
     const toggle = page.getByRole('button', { name: 'Open menu' })
@@ -32,6 +37,17 @@ test.describe('Menu', () => {
     await page.getByRole('button', { name: 'Open menu' }).click({ timeout: 30_000 })
     await page.getByRole('dialog', { name: 'Menu' }).getByRole('link', { name: /03\s*Services/i }).click()
     await expect(page).toHaveURL(/\/services$/, { timeout: 5_000 })
+  })
+
+  test('from 1024px the sections sit in the header, without the button', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'wide screens only')
+    await page.setViewportSize({ width: 1024, height: 800 })
+    await page.goto('/about')
+    const nav = page.getByRole('navigation', { name: 'Primary' })
+    await expect(nav.getByRole('link')).toHaveText(['Portfolio', 'Services', 'About', 'Contact'])
+    await expect(page.getByRole('button', { name: 'Open menu' })).toBeHidden()
+    await nav.getByRole('link', { name: 'Services' }).click()
+    await expect(page).toHaveURL(/\/services$/)
   })
 
   test('the toggle takes taps well outside its 13px-tall glyph', async ({ page, isMobile }) => {

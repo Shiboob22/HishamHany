@@ -18,6 +18,7 @@ vi.mock('gsap', () => {
       },
       progress: (v: number) => { progress(v); return tl },
       kill: vi.fn(),
+      totalDuration: () => tl,
     }
     return tl
   }

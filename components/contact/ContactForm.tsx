@@ -134,7 +134,7 @@ export default function ContactForm() {
 
   if (sent) {
     return (
-      <div ref={sentRef} role="status" className="relative text-center py-16 text-fg/50">
+      <div ref={sentRef} role="status" className="relative text-center py-16 text-fg/65">
         <span aria-hidden="true" className="frame-marks" />
         <span aria-hidden="true" className="sent-blink absolute inset-0 bg-ink pointer-events-none" style={{ transform: 'scaleY(0)' }} />
         <div className="sent-copy">

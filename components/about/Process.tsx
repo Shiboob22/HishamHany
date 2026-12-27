@@ -35,7 +35,7 @@ export default function Process() {
 
   return (
     <section className="px-6 md:px-12 py-section-sm section-rule">
-      <div className="mb-16 max-w-5xl">
+      <div className="mb-10 md:mb-14 max-w-5xl">
         <p className="eyebrow mb-5">How I Work</p>
         <h2 className="font-serif text-display-sm text-fg" style={{ fontWeight: 300 }}>
           A creative partner,
@@ -56,7 +56,7 @@ export default function Process() {
         ))}
       </div>
 
-      <div className="mt-16 border-t border-line pt-8 flex flex-wrap items-baseline justify-between gap-6">
+      <div className="mt-10 md:mt-14 border-t border-line pt-8 flex flex-wrap items-baseline justify-between gap-6">
         <p className="font-sans text-body-sm text-muted max-w-measure">
           The full production workflow — Discovery through Support — lives on the services page.
         </p>

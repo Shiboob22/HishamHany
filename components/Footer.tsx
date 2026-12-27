@@ -21,7 +21,7 @@ export default function Footer() {
     <footer ref={revealRef} className="border-t border-line px-gutter py-stack-lg overflow-hidden">
       <div className="grid gap-stack md:grid-cols-12 items-start">
         {/* Identity */}
-        <div className="md:col-span-5">
+        <div className="md:col-span-4 lg:col-span-5">
           <Logo size={36} className="text-fg/80" />
           <p className="font-sans text-label-sm uppercase text-muted mt-5 max-w-measure-narrow leading-relaxed">
             {SITE.title}
@@ -49,11 +49,11 @@ export default function Footer() {
         </nav>
 
         {/* Channels */}
-        <div className="md:col-span-4">
+        <div className="md:col-span-5 lg:col-span-4">
           <p className="eyebrow mb-4">Direct</p>
           <a
             href={`mailto:${SITE.email}`}
-            className="link-underline font-sans text-body-sm text-fg/85 hover:text-fg transition-colors duration-300 break-all"
+            className="link-underline font-sans text-body-sm text-fg/85 hover:text-fg transition-colors duration-300 break-words"
           >
             {SITE.email}
           </a>

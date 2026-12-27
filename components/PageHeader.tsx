@@ -84,7 +84,7 @@ export default function PageHeader({ eyebrow, title, accent, lead, frame, frameC
 
   if (!frame) {
     return (
-      <div ref={rootRef} className="px-6 md:px-12 pt-36 pb-16">
+      <div ref={rootRef} className="px-6 md:px-12 pt-28 pb-10 md:pt-36 md:pb-14">
         {titleBlock}
         <div className="grid gap-x-8 gap-y-8 lg:grid-cols-12">
           <div className="lg:col-span-7">{accentBlock}</div>
@@ -97,14 +97,14 @@ export default function PageHeader({ eyebrow, title, accent, lead, frame, frameC
   // The display title keeps the full measure (long words like PRODUCTIONS
   // clip in a narrower column); the frame sits beside the accent and lead.
   return (
-    <div ref={rootRef} className="px-6 md:px-12 pt-36 pb-16 grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-12 md:items-start">
+    <div ref={rootRef} className="px-6 md:px-12 pt-28 pb-10 md:pt-36 md:pb-14 grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-12 md:items-start">
       <div className="md:col-span-12">{titleBlock}</div>
       <div className="md:col-span-7 -mt-12">
         {accentBlock}
         {leadBlock && <div className="mt-8">{leadBlock}</div>}
       </div>
       <figure className="md:col-span-4 md:col-start-9 m-0">
-        <div className="relative text-fg/50">
+        <div className="relative text-fg/65">
           {frame}
           <span aria-hidden="true" className="frame-marks" />
         </div>
