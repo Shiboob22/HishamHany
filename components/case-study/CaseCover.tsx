@@ -1,20 +1,23 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import Image from 'next/image'
 import { gsap } from 'gsap'
 import type { Project } from '@/lib/projects'
-import { MOTION, gsapEase, prefersReducedMotion } from '@/lib/motion'
+import { fillSizes } from '@/lib/utils'
+import { MOTION, MQ, registerMotion, gsapEase, prefersReducedMotion } from '@/lib/motion'
 import { useSlotReveal } from '@/hooks/useSlotReveal'
 import { isMorphArrival, morphTransitionName, signalMorphTargetReady } from '@/lib/view-transitions'
 
 /**
  * Full-bleed magazine cover with the shared scroll unveil: the project's hero
  * photograph starts as a centered vertical slot and opens to full-bleed on
- * arrival (no pin: the reader never scrolls through it to reach the work),
- * while the ink title block holds, then lifts as the reader scrolls. The
- * category eyebrow and display title still rise through their reveal masks on
- * load. The LCP image of the page — priority.
+ * arrival, while the ink title block holds, then lifts as the reader scrolls.
+ * The photo always fills the screen. One taller than the screen starts at its
+ * top (or `from`), and the cover holds (.cover-hold in globals.css, one screen at most)
+ * while the scroll tilts down to its foot. The category eyebrow and display
+ * title still rise through their reveal masks on load. The LCP image of the
+ * page — priority.
  *
  * This is also the morph *target*: on a morph arrival useSlotReveal snaps the
  * cover open before signalMorphTargetReady(), so the grid thumbnail grows
@@ -24,9 +27,17 @@ import { isMorphArrival, morphTransitionName, signalMorphTargetReady } from '@/l
  * in flight, and signalMorphTargetReady() tells the dispatcher this frame is
  * painted and safe to capture.
  */
-export default function CaseCover({ project }: { project: Project }) {
+export default function CaseCover({ project, size, from = 0, x = 50 }: {
+  project: Project
+  size: { w: number; h: number }
+  /** Where a tall photo starts, as a share of its tilt. */
+  from?: number
+  /** Side a phone's crop keeps, 0 left to 100 right. */
+  x?: number
+}) {
   const rootRef = useRef<HTMLElement>(null)
   const coverRef = useRef<HTMLDivElement>(null) // clip-path slot→full + scale
+  const photoRef = useRef<HTMLDivElement>(null) // whole photo, may be taller than the frame
   const titleRef = useRef<HTMLDivElement>(null) // title block — holds then lifts
 
   // Arriving by the thumbnail morph, the grown thumbnail already is the open
@@ -47,6 +58,31 @@ export default function CaseCover({ project }: { project: Project }) {
       el.style.removeProperty('view-transition-name')
     }
   }, [project.slug])
+
+  // Tilt down the photo while the cover holds. A 3:2 photo barely overflows, so
+  // it barely moves; on a phone nothing overflows and nothing holds.
+  useEffect(() => {
+    const photo = photoRef.current
+    if (!photo) return
+    registerMotion()
+    const mm = gsap.matchMedia()
+    mm.add({ immersive: MQ.immersive, pointer: MQ.pointer }, (ctx) => {
+      if (!ctx.conditions!.immersive) return
+      const foot = () => photo.parentElement!.offsetHeight - photo.offsetHeight
+      gsap.fromTo(photo, { y: () => foot() * from }, {
+        y: foot,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: rootRef.current,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: ctx.conditions!.pointer ? MOTION.reveal.scrub : true,
+          invalidateOnRefresh: true,
+        },
+      })
+    })
+    return () => mm.revert()
+  }, [from])
 
   // On-load masked title reveal. The image's settle-scale is gone — the scroll
   // reveal owns the scale now — leaving this beat as the pure title cascade.
@@ -71,10 +107,14 @@ export default function CaseCover({ project }: { project: Project }) {
   }, [])
 
   return (
-    <section ref={rootRef} className="relative w-full">
+    <section
+      ref={rootRef}
+      className="cover-hold relative w-full"
+      style={{ '--ratio': size.w / size.h, '--from': from } as CSSProperties}
+    >
       {/* Ink backdrop so the slot opens out of a dark frame and the paper title holds contrast. */}
       <div
-        className="relative min-h-[92svh] flex items-end overflow-hidden bg-ebony"
+        className="cover-stage relative min-h-[92svh] flex items-end overflow-hidden bg-ebony"
       >
         {/* Reveal layer — clip-path opens from a centered vertical slot to
             full-bleed on arrival (useSlotReveal). Inline clip-path is the
@@ -87,15 +127,18 @@ export default function CaseCover({ project }: { project: Project }) {
             transform: `scale(${MOTION.reveal.startScale})`,
           }}
         >
-          <Image
-            src={project.image}
-            alt={`${project.title} ${project.subtitle ?? ''} — ${project.category} photography for ${project.client}`.trim()}
-            fill
-            priority
-            sizes="100vw"
-            quality={90}
-            className="object-contain object-center"
-          />
+          <div ref={photoRef} className="cover-photo absolute inset-x-0 top-0">
+            <Image
+              src={project.image}
+              alt={`${project.title} ${project.subtitle ?? ''} — ${project.category} photography for ${project.client}`.trim()}
+              fill
+              priority
+              sizes={fillSizes(size.w, size.h)}
+              quality={90}
+              className="object-cover"
+              style={{ objectPosition: `${x}% 50%` }}
+            />
+          </div>
           {/* Cinematic scrim — keeps the ink title block readable on any frame */}
           <div
             className="absolute inset-0"

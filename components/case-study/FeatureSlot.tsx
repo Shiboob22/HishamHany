@@ -23,10 +23,6 @@ const FEATURES: Record<FeatureKey, { label: string; Component: React.ComponentTy
     label: 'Volkswagen',
     Component: dynamic(() => import('@/components/VolkswagenLogo3D'), { ssr: false }),
   },
-  'volkswagen-showcase': {
-    label: 'Interactive 3D model',
-    Component: dynamic(() => import('@/components/VolkswagenCarShowcase'), { ssr: false }),
-  },
 }
 
 /**

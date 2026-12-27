@@ -10,7 +10,7 @@ export type Aspect = 'portrait' | 'landscape'
 
 /** Optional 3D/interactive feature slots a case study can declare (data-driven —
  * FeatureSlot.tsx maps these keys to dynamic imports, no slug checks). */
-export type FeatureKey = 'mercedes-logo-3d' | 'volkswagen-logo-3d' | 'volkswagen-showcase'
+export type FeatureKey = 'mercedes-logo-3d' | 'volkswagen-logo-3d'
 
 /**
  * Long-form magazine content for the case-study template. Every field is
@@ -398,7 +398,7 @@ const EDITORIAL: Record<string, ProjectEditorial> = {
       'Warm daylight, silver paint, a pale floor. The palette stays with what was in the room, so the set reads as one piece. Wide frames carry the whole silhouette; the detail frames sit close enough that the showroom disappears.',
     approach:
       'Shot on location, in the showroom and on the forecourt. The car was repositioned between setups to catch the light through the glass; details were worked close, by hand. Nineteen selects made the final edit.',
-    features: ['volkswagen-logo-3d', 'volkswagen-showcase'],
+    features: ['volkswagen-logo-3d'],
     related: ['mercedes-benz-gle-450-detail-study', 'seat-ibiza-dealer-campaign', 'glide-electric-scooter-launch'],
   },
   'glitch-goods-street-edition': {

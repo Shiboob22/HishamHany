@@ -57,7 +57,7 @@ describe('Hero — identity scene', () => {
   it('invites the scroll with real links, not a hover-only cue', () => {
     render(<Hero />)
     expect(screen.getByRole('link', { name: /scroll to the work/i })).toHaveAttribute('href', '#work')
-    expect(screen.getByRole('link', { name: /index/i })).toHaveAttribute('href', '#index')
+    expect(screen.getByRole('link', { name: 'Portfolio' })).toHaveAttribute('href', '#portfolio')
   })
 
   it('describes the photograph and keeps it off the cursor’s "View" state', () => {

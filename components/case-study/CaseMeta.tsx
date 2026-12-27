@@ -5,6 +5,7 @@
 import type { Project } from '@/lib/projects'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
 import FeatureSlot, { featuresFor } from '@/components/case-study/FeatureSlot'
+import { FEATURE_CREDITS } from '@/components/case-study/features'
 
 /**
  * Swiss-grid fact sheet under the cover: the production facts in a single
@@ -54,6 +55,21 @@ export default function CaseMeta({ project }: { project: Project }) {
           </div>
         )}
       </div>
+      {metaFeatures.map((key) => {
+        const { title, author, source } = FEATURE_CREDITS[key]
+        return (
+          <p key={key} className="mt-10 font-sans text-xs text-muted">
+            3D logo adapted from{' '}
+            <a href={source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-fg">
+              {title}
+            </a>{' '}
+            by {author},{' '}
+            <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-fg">
+              CC BY 4.0
+            </a>
+          </p>
+        )
+      })}
     </section>
   )
 }

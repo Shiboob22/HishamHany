@@ -70,23 +70,28 @@ export default function PageHeader({ eyebrow, title, accent, lead, frame, frameC
       </div>
     </>
   )
-  const rest = (
-    <>
-      {accent && (
-        <div className="overflow-hidden">
-          <p className="reveal-inner font-serif italic text-accent leading-[0.95] text-display" style={{ fontWeight: 300 }}>
-            {accent}
-          </p>
-        </div>
-      )}
-      {lead && (
-        <p className="font-sans text-body md:text-body-lg text-muted mt-10 max-w-measure">{lead}</p>
-      )}
-    </>
+  const accentBlock = accent && (
+    <div className="overflow-hidden">
+      {/* The padding keeps descenders inside the reveal mask. */}
+      <p className="reveal-inner font-serif italic text-accent leading-[0.95] text-display pb-[0.2em]" style={{ fontWeight: 300 }}>
+        {accent}
+      </p>
+    </div>
+  )
+  const leadBlock = lead && (
+    <p className="font-sans text-body md:text-body-lg text-muted max-w-measure">{lead}</p>
   )
 
   if (!frame) {
-    return <div ref={rootRef} className="px-6 md:px-12 pt-36 pb-16">{titleBlock}{rest}</div>
+    return (
+      <div ref={rootRef} className="px-6 md:px-12 pt-36 pb-16">
+        {titleBlock}
+        <div className="grid gap-x-8 gap-y-8 lg:grid-cols-12">
+          <div className="lg:col-span-7">{accentBlock}</div>
+          {leadBlock && <div className="lg:col-span-5 lg:pt-4">{leadBlock}</div>}
+        </div>
+      </div>
+    )
   }
 
   // The display title keeps the full measure (long words like PRODUCTIONS
@@ -94,7 +99,10 @@ export default function PageHeader({ eyebrow, title, accent, lead, frame, frameC
   return (
     <div ref={rootRef} className="px-6 md:px-12 pt-36 pb-16 grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-12 md:items-start">
       <div className="md:col-span-12">{titleBlock}</div>
-      <div className="md:col-span-7 -mt-12">{rest}</div>
+      <div className="md:col-span-7 -mt-12">
+        {accentBlock}
+        {leadBlock && <div className="mt-8">{leadBlock}</div>}
+      </div>
       <figure className="md:col-span-4 md:col-start-9 m-0">
         <div className="relative text-fg/50">
           {frame}

@@ -6,7 +6,7 @@ interface Props {
   children: ReactNode
   /** What to render if a descendant throws. Defaults to nothing. */
   fallback?: ReactNode
-  /** Short name used in the console report, e.g. "volkswagen-showcase". */
+  /** Short name used in the console report, e.g. "mercedes-logo-3d". */
   name?: string
 }
 

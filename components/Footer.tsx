@@ -73,16 +73,6 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Oversized signature — a quiet designed object, not a second logo lockup. */}
-      <div className="mt-stack-lg -mx-gutter px-gutter" aria-hidden="true">
-        <Logo
-          variant="full"
-          showSubmark={false}
-          size="min(140vw, 1400px)"
-          className="text-fg/[0.06] w-full"
-        />
-      </div>
-
       <div className="flex flex-wrap items-baseline justify-between gap-4 border-t border-line mt-stack pt-6">
         <p className="eyebrow">
           © {new Date().getFullYear()} {SITE.name}. All rights reserved.

@@ -1,39 +1,61 @@
 'use client'
 
+import { useEffect, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { gsap } from 'gsap'
 import type { Service } from '@/lib/services'
 import { getProject } from '@/lib/projects'
+import { useProgressiveImage } from '@/hooks/useProgressiveImage'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
+import { MOTION, MQ, registerMotion } from '@/lib/motion'
 
 /**
  * One production, presented as an engagement rather than a package: sticky
  * media column from a real case study, numbered title, ideal client,
- * deliverables, and inquiry-led investment. Media alternates sides.
+ * deliverables, and inquiry-led investment. Media alternates sides. The photo
+ * opens and develops from grey into colour as it scrolls in.
  */
 export default function ProductionBlock({ service, flip }: { service: Service; flip: boolean }) {
-  const revealRef = useScrollReveal<HTMLDivElement>({ distance: 0 }) // plain fade: the sticky photo carries the motion
+  const revealRef = useScrollReveal<HTMLDivElement>({ distance: 0 }) // plain fade: the photo carries the motion
+  const frameRef = useProgressiveImage<HTMLDivElement>()
+  const imgRef = useRef<HTMLImageElement>(null)
   const cover = getProject(service.coverProject)
+
+  useEffect(() => {
+    const img = imgRef.current
+    if (!img) return
+    registerMotion()
+    const mm = gsap.matchMedia()
+    mm.add(MQ.immersive, () => {
+      gsap.fromTo(img, { filter: 'grayscale(1)' }, {
+        filter: 'grayscale(0)',
+        ease: 'none',
+        scrollTrigger: { trigger: img, start: 'top 70%', end: 'top 25%', scrub: MOTION.horizontal.scrub },
+      })
+    })
+    return () => mm.revert()
+  }, [])
 
   return (
     <article id={service.slug} className="border-t border-line">
       <div
-        ref={revealRef}
         className={`grid md:grid-cols-12 gap-x-8 gap-y-10 px-6 md:px-12 py-stack-lg items-start`}
       >
         {/* Media column — sticky against the copy */}
         <div className={`production-item md:col-span-5 md:sticky md:top-28 ${flip ? 'md:order-2 md:col-start-8' : ''}`}>
           {cover && (
             <Link href={`/work/${cover.slug}`} data-cursor="View Case" className="group block">
-              <div className="relative overflow-hidden bg-fg/5">
+              <div ref={frameRef} className="relative overflow-hidden bg-fg/5">
                 <Image
+                  ref={imgRef}
                   src={cover.image}
                   alt={`${service.title} — from the ${cover.title} case study`}
                   width={0}
                   height={0}
                   sizes="(max-width: 768px) 100vw, 40vw"
                   quality={90}
-                  className="develop block w-full h-auto group-hover:scale-[1.03] transition-transform duration-swift ease-premium"
+                  className="block w-full h-auto group-hover:scale-[1.03] transition-transform duration-swift ease-premium"
                 />
               </div>
               <p className="eyebrow mt-4 group-hover:text-muted transition-colors duration-300">
@@ -45,7 +67,7 @@ export default function ProductionBlock({ service, flip }: { service: Service; f
         </div>
 
         {/* Copy column */}
-        <div className={`md:col-span-6 ${flip ? 'md:order-1' : 'md:col-start-7'}`}>
+        <div ref={revealRef} className={`md:col-span-6 ${flip ? 'md:order-1' : 'md:col-start-7'}`}>
           <div className="production-item">
             <p className="eyebrow">
               {service.num} — {service.eyebrow}
