@@ -92,7 +92,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(project)) }}
       />
 
-      <CaseCover project={project} size={withDimensions([project.image])[0]} from={scene?.coverFrom} x={scene?.coverX} />
+      <CaseCover project={project} size={withDimensions([project.image])[0]} from={scene?.coverFrom} x={scene?.coverX} span={scene?.coverSpan} />
       <CaseMeta project={project} />
       <CaseOverview project={project} />
 

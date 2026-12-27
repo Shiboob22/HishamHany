@@ -6,7 +6,6 @@ import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { projects, categories, type Category } from '@/lib/projects'
 import { registerMotion } from '@/lib/motion'
-import { ATTENTION } from '@/animations/tokens'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
 import { useReveal } from '@/hooks/useReveal'
 import { useFrameParallax, FRAME_BLEED } from '@/hooks/useFrameParallax'
@@ -136,10 +135,6 @@ function PortfolioCard({ project, index }: { project: (typeof projects)[number];
             before the photo loads, so scroll triggers below never shift. */}
         <div
           className={`relative overflow-hidden bg-fg/5 ${project.aspect === 'landscape' ? 'aspect-[3/2]' : 'aspect-[4/5]'}`}
-          style={{
-            '--attention-grayscale': ATTENTION.restGrayscale,
-            '--attention-contrast': ATTENTION.restContrast,
-          } as React.CSSProperties}
           ref={(el) => {
             (curtainRef as React.MutableRefObject<HTMLDivElement | null>).current = el
             el?.style.setProperty('view-transition-name', morphTransitionName(project.slug))
@@ -160,7 +155,7 @@ function PortfolioCard({ project, index }: { project: (typeof projects)[number];
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
               quality={90}
-              className="attention-grade object-cover group-hover:scale-[1.03] transition-transform duration-swift ease-premium"
+              className="object-cover group-hover:scale-[1.03] transition-transform duration-swift ease-premium"
               priority={index < 3}
             />
           </div>

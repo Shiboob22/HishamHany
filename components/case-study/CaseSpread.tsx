@@ -188,7 +188,7 @@ export default function CaseSpread({ images, title, scene }: {
             height={img.h}
             sizes={sizes}
             quality={90}
-            className="block w-full h-auto transition-opacity duration-300 [@media(hover:hover)]:opacity-80 [@media(hover:hover)]:hover:opacity-100"
+            className="block w-full h-auto"
           />
         </button>
       </figure>
@@ -226,7 +226,7 @@ export default function CaseSpread({ images, title, scene }: {
             height={img.h}
             sizes={sizes}
             quality={90}
-            className="block h-full w-full object-cover transition-opacity duration-300 [@media(hover:hover)]:opacity-80 [@media(hover:hover)]:hover:opacity-100"
+            className="block h-full w-full object-cover"
           />
         </button>
       </figure>

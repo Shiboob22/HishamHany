@@ -687,16 +687,6 @@ html[data-vt]::view-transition-group(*) { animation-duration: var(--dur-medium);
   .productions-name { letter-spacing: 0.08em; opacity: var(--open, 1); }
 }
 
-/* Desaturate-at-rest, colour-on-attention (ATTENTION token) — the archive
-   grid's own idle state: it reverses on mouseleave/blur, so it can sit on an always-visible
-   grid rather than a scroll-gated feed. Grid/feed thumbnails only. */
-.attention-grade {
-  filter: grayscale(var(--attention-grayscale, 0.85)) contrast(var(--attention-contrast, 1.02));
-  transition: filter var(--dur-medium) var(--ease-touch);
-}
-.group:hover .attention-grade,
-.group:focus-within .attention-grade { filter: grayscale(0) contrast(1); }
-
 /* ─── Scroll-progress bar + readout ──────────────────────────── */
 .scroll-progress-track {
   position: fixed;
@@ -728,7 +718,6 @@ html[data-vt]::view-transition-group(*) { animation-duration: var(--dur-medium);
 
 @media (prefers-reduced-motion: reduce) {
   .scroll-progress-fill { transition: none; }
-  .attention-grade { filter: none !important; transition: none; }
 }
 
 /* ─── 05 · Outline → Fill ─── */
@@ -1055,6 +1044,16 @@ html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .site-hea
    photos. With motion, sticky stages sized in lvh like the chapters above. */
 .cover-hold { --spare: max(0px, 100vw / var(--ratio) - 100lvh); /* photo below the screen */ }
 .cover-photo { height: max(100%, 100vw / var(--ratio)); transform: translateY(calc(var(--spare) * var(--from) * -1)); }
+/* A phone's cover that must show a wide subject whole (coverSpan): the photo
+   shrinks until that share of its width fills the screen, and its edges melt into the ink. */
+@media (max-aspect-ratio: 1/1) {
+  .cover-photo[data-span] {
+    --tall: calc(100vw / var(--ratio) / var(--span));
+    top: max(14svh, 43svh - var(--tall) / 2); /* centred between the header and the title */
+    height: var(--tall);
+    mask-image: linear-gradient(transparent, #000 12%, #000 82%, transparent);
+  }
+}
 html:not([data-js]) .cover-media { clip-path: none !important; transform: none !important; } /* no JS to open the slot */
 .scene-frames { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 0.75rem; align-items: start; }
 .scene-frame > img + img, .scene-shade { display: none; }

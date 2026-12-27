@@ -14,3 +14,11 @@ describe('scroll scenes', () => {
     if (scene.kind === 'push') expect(scene.through).toHaveLength(scene.frames.length)
   })
 })
+
+describe('phone covers', () => {
+  it('keeps both SEAT headlights (16% to 86% of the photo) in the cover', () => {
+    const [from, to] = scenes['seat-ibiza-dealer-campaign'].coverSpan!
+    expect(from).toBeLessThan(16)
+    expect(to).toBeGreaterThan(86)
+  })
+})

@@ -266,7 +266,7 @@ export const HERO_DEPTH = {
  *   slices → strips each photo is cut into.
  */
 export const SCENE = {
-  hold: { beam: 130, strips: 150, burst: 220, film: 230, push: 220 },
+  hold: { beam: 60, strips: 150, burst: 220, film: 230, push: 220 },
   slices: 7,
 } as const
 
@@ -349,18 +349,6 @@ export const AMBIENT = {
  * should be clearly felt on the few buttons that matter, invisible elsewhere.
  */
 export const MAGNETIC_MAX = 12
-
-/**
- * Desaturate-at-rest, colour-on-attention — the archive grid's covers sit at
- * a quiet grade until hovered/focused, when they resolve to full colour.
- * Grid/feed thumbnails only; case-study imagery itself is never graded (the
- * work has to read honestly once you're looking at it).
- */
-export const ATTENTION = {
-  restGrayscale: 0.85,
-  restContrast: 1.02,
-  dur: 0.6,
-} as const
 
 /**
  * Cursor-follow lag — the trailing preview box in HoverIndexList. Per-frame

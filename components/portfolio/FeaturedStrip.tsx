@@ -5,7 +5,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { projects } from '@/lib/projects'
 import { useHorizontalGallery } from '@/hooks/useHorizontalGallery'
-import { ATTENTION } from '@/animations/tokens'
 
 const featured = projects.filter((p) => p.featured)
 
@@ -59,10 +58,6 @@ export default function FeaturedStrip() {
           >
             <div
               className="relative overflow-hidden bg-fg/5"
-              style={{
-                '--attention-grayscale': ATTENTION.restGrayscale,
-                '--attention-contrast': ATTENTION.restContrast,
-              } as React.CSSProperties}
             >
               <Image
                 src={p.image}
@@ -71,7 +66,7 @@ export default function FeaturedStrip() {
                 height={0}
                 sizes="(max-width: 768px) 78vw, 38vw"
                 quality={90}
-                className="attention-grade block w-full h-auto group-hover:scale-[1.04] transition-transform duration-swift ease-premium"
+                className="block w-full h-auto group-hover:scale-[1.04] transition-transform duration-swift ease-premium"
                 priority={i < 2}
               />
             </div>
