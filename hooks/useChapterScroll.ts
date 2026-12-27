@@ -3,7 +3,7 @@
 import { useEffect } from 'react'
 import type { RefObject } from 'react'
 import { gsap } from 'gsap'
-import { CHAPTER, DUR, MQ, STAGGER, gsapEase, registerMotion } from '@/lib/motion'
+import { CHAPTER, DUR, HERO_DEPTH, MQ, STAGGER, gsapEase, registerMotion } from '@/lib/motion'
 import { getLenis } from '@/lib/lenis'
 
 /** Fired on window whenever the scene holding the reader's eye line changes. */
@@ -116,11 +116,24 @@ function setupImmersive(items: HTMLElement[], hero: HTMLElement | null) {
     const recede = hero.querySelector('.scene-recede')
     const dim = hero.querySelector('.scene-dim')
     const copy = hero.querySelector('.hero-copy')
-    const drift = hero.querySelector('.scene-drift')
-    if (copy) tl.to(copy, { y: -60, opacity: 0, duration: 0.5 }, 0)
-    if (drift) tl.to(drift, { yPercent: -CHAPTER.drift, duration: 1 }, 0)
-    if (recede) tl.to(recede, { scale: CHAPTER.recedeScale, transformOrigin: 'center 40%', duration: 1 }, 0)
+    const drift = hero.querySelectorAll('.scene-drift')
+    // Opacity only, and outside the receding scale: a transform on live text re-rasters it
+    // mid-scrub, which reads as the subline garbling on the way back up.
+    if (copy) tl.to(copy, { opacity: 0, duration: 0.5 }, 0)
+    if (drift.length) tl.to(drift, { yPercent: -CHAPTER.drift, duration: 1 }, 0)
+    // The hero recedes through the media groups only (CSS `scale: var(--recede)`), never the copy.
+    if (recede) tl.fromTo(recede, { '--recede': 1 }, { '--recede': CHAPTER.recedeScale, duration: 1 }, 0)
     if (dim) tl.to(dim, { opacity: CHAPTER.recedeDim, duration: 1 }, 0)
+    // Chapter 1's leading edge is feathered as it rises. Ramped over the first third, so a
+    // direction change at the handoff eases the band in and out rather than popping it.
+    const lead = document.querySelector('.chapters-lead')
+    if (lead) tl.to(lead, { opacity: 1, duration: 0.35 }, 0)
+    // Depth stack: each cut-out layer travels by its own distance.
+    hero.querySelectorAll<HTMLElement>('[data-depth]').forEach((layer) => {
+      const d = HERO_DEPTH[layer.dataset.depth as 'bg' | 'mid' | 'hero' | 'fg']
+      if (!d) return
+      tl.fromTo(layer, { y: d.y[0], force3D: true }, { y: d.y[1], duration: 1 }, 0)
+    })
     heroDrive = driver(tl)
   }
 

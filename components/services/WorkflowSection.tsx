@@ -31,7 +31,7 @@ export default function WorkflowSection() {
   const current = workflow[active]
 
   return (
-    <section className="border-t border-line">
+    <section className="section-rule">
       <div ref={pinRef} className="px-6 md:px-12 py-stack-lg md:min-h-screen md:flex md:flex-col md:justify-center">
         <div className="mb-14 max-w-5xl">
           <p className="eyebrow mb-5">The Client Experience</p>

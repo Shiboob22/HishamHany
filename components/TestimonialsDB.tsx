@@ -39,7 +39,7 @@ export default function TestimonialsDB({ initialData }: Props) {
   if (!loaded || testimonials.length < MIN_TESTIMONIALS) return null
 
   return (
-    <section className="section-pad border-t border-line">
+    <section className="section-pad section-rule">
       <div className="mb-16">
         <p className="eyebrow mb-5">Client Voices</p>
         <h2 className="font-serif text-display-sm text-fg" style={{ fontWeight: 300 }}>

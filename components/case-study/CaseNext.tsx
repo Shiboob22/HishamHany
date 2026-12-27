@@ -56,7 +56,7 @@ export default function CaseNext({
   return (
     <>
       {related.length > 0 && (
-        <section className="px-6 md:px-12 py-section-sm border-t border-line">
+        <section className="px-6 md:px-12 py-section-sm section-rule">
           <p className="eyebrow mb-12">Related Projects</p>
           <div ref={revealRef} className="grid md:grid-cols-3 items-start gap-8 md:gap-12">
             {related.map((p) => (
@@ -68,7 +68,7 @@ export default function CaseNext({
 
       {/* Commission — the direct route from this work to a project like it. */}
       {category && (
-        <section className="px-6 md:px-12 py-stack border-t border-line flex flex-wrap items-baseline justify-between gap-4">
+        <section className="px-6 md:px-12 py-stack section-rule flex flex-wrap items-baseline justify-between gap-4">
           <p className="eyebrow">Commission</p>
           <Link
             href={`/contact?project=${encodeURIComponent(category)}`}

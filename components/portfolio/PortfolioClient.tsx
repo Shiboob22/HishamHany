@@ -8,6 +8,8 @@ import { projects, categories, type Category } from '@/lib/projects'
 import { registerMotion } from '@/lib/motion'
 import { ATTENTION } from '@/animations/tokens'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
+import { useReveal } from '@/hooks/useReveal'
+import { useFrameParallax, FRAME_BLEED } from '@/hooks/useFrameParallax'
 import { useTilt } from '@/hooks/useTilt'
 import HoverIndexList from '@/components/HoverIndexList'
 import PageHeader from '@/components/PageHeader'
@@ -105,7 +107,7 @@ export function PortfolioArchive({ active }: { active: Filter }) {
       </section>
 
       {/* Hover-preview index of the same set */}
-      <section className="px-6 md:px-12 pb-section-sm border-t border-line pt-16">
+      <section className="px-6 md:px-12 pb-section-sm section-rule pt-16">
         <p className="eyebrow mb-10">Index</p>
         <HoverIndexList items={indexItems} />
       </section>
@@ -116,10 +118,12 @@ export function PortfolioArchive({ active }: { active: Filter }) {
 function PortfolioCard({ project, index }: { project: (typeof projects)[number]; index: number }) {
   const tilt = useTilt<HTMLAnchorElement>({ rotX: 7, rotY: 9 })
   const revealRef = useScrollReveal<HTMLDivElement>()
+  const curtainRef = useReveal<HTMLDivElement>('curtain')
+  const parallaxRef = useFrameParallax<HTMLDivElement>()
   const num = String(index + 1).padStart(2, '0')
 
   return (
-    <div ref={revealRef} style={{ perspective: '1100px' }}>
+    <div style={{ perspective: '1100px' }}>
       <Link
         ref={tilt}
         href={`/work/${project.slug}`}
@@ -128,26 +132,40 @@ function PortfolioCard({ project, index }: { project: (typeof projects)[number];
         className="group block"
         style={{ transformStyle: 'preserve-3d', willChange: 'transform' }}
       >
+        {/* Fixed ratio from the project's orientation: space is reserved
+            before the photo loads, so scroll triggers below never shift. */}
         <div
-          className="relative overflow-hidden bg-fg/5"
+          className={`relative overflow-hidden bg-fg/5 ${project.aspect === 'landscape' ? 'aspect-[3/2]' : 'aspect-[4/5]'}`}
           style={{
             '--attention-grayscale': ATTENTION.restGrayscale,
             '--attention-contrast': ATTENTION.restContrast,
           } as React.CSSProperties}
-          ref={(el) => el?.style.setProperty('view-transition-name', morphTransitionName(project.slug))}
+          ref={(el) => {
+            (curtainRef as React.MutableRefObject<HTMLDivElement | null>).current = el
+            el?.style.setProperty('view-transition-name', morphTransitionName(project.slug))
+          }}
         >
-          <Image
-            src={project.image}
-            alt={`${project.title} ${project.subtitle ?? ''}`.trim()}
-            width={0}
-            height={0}
-            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            quality={90}
-            className="attention-grade block w-full h-auto group-hover:scale-[1.03] transition-transform duration-swift ease-premium"
-            priority={index < 3}
-          />
+          {/* Media layer: curtain settle + scroll drift (GSAP). It overhangs
+              the frame so the drift never exposes an edge; the hover zoom
+              stays on the img, in CSS. */}
+          <div
+            ref={parallaxRef}
+            data-reveal-media=""
+            className="absolute inset-x-0 will-change-transform"
+            style={{ top: `-${FRAME_BLEED}%`, bottom: `-${FRAME_BLEED}%` }}
+          >
+            <Image
+              src={project.image}
+              alt={`${project.title} ${project.subtitle ?? ''}`.trim()}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              quality={90}
+              className="attention-grade object-cover group-hover:scale-[1.03] transition-transform duration-swift ease-premium"
+              priority={index < 3}
+            />
+          </div>
         </div>
-        <div className="flex items-baseline gap-4 mt-5">
+        <div ref={revealRef} className="flex items-baseline gap-4 mt-5">
           <span className="font-sans text-label-xs text-muted">{num}</span>
           <div>
             <p className="font-serif text-fg text-xl md:text-2xl leading-tight group-hover:text-accent transition-colors duration-300" style={{ fontWeight: 300 }}>

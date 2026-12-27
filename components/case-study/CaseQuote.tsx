@@ -30,7 +30,7 @@ export default function CaseQuote({ client }: { client: string }) {
   if (!quote) return null
 
   return (
-    <section className="px-6 md:px-12 py-section-sm border-t border-line">
+    <section className="px-6 md:px-12 py-section-sm section-rule">
       <div ref={revealRef} className="max-w-measure-wide mx-auto text-center">
         <p className="eyebrow mb-10">Client</p>
         <blockquote

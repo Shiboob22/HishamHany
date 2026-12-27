@@ -15,7 +15,7 @@ export default function CaseApproach({ project }: { project: Project }) {
   if (!direction && !approach && !equipment?.length) return null
 
   return (
-    <section className="px-6 md:px-12 py-section-sm border-t border-line">
+    <section className="px-6 md:px-12 py-section-sm section-rule">
       <div ref={revealRef} className="grid md:grid-cols-12 gap-x-8 gap-y-14">
         {direction && (
           <div className="approach-item md:col-span-4">

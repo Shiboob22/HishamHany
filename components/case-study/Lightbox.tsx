@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { lockScroll } from '@/lib/lenis'
 import { prefersReducedMotion } from '@/lib/motion'
@@ -37,6 +37,19 @@ export default function Lightbox({ images, open, title, label, onClose, onNaviga
   // horizontal: null until the drag picks an axis, then locked for the gesture.
   const touch = useRef<{ x: number; y: number; dx: number; horizontal: boolean | null } | null>(null)
   const isOpen = open !== null && Boolean(images[open])
+
+  // Exit beat: after the parent closes us, keep the last frame mounted for one
+  // swift tier so it can fade out (data-state="closing") instead of vanishing.
+  // Tracked during render (not in an effect) so the same node stays mounted.
+  // The page is already unlocked and focus returned — the exit never blocks.
+  const [shown, setShown] = useState<number | null>(null)
+  if (isOpen && shown !== open) setShown(open)
+  const closing = !isOpen && shown !== null
+  useEffect(() => {
+    if (!closing) return
+    const t = window.setTimeout(() => setShown(null), prefersReducedMotion() ? 0 : DUR.swift * 1000)
+    return () => window.clearTimeout(t)
+  }, [closing])
 
   const go = useCallback(
     (dir: number) => {
@@ -91,10 +104,11 @@ export default function Lightbox({ images, open, title, label, onClose, onNaviga
     el.style.transform = x ? `translateX(${x}px)` : ''
   }
 
-  if (!isOpen) return null
-  const frame = images[open!]
-  const position = `${open! + 1} / ${images.length}`
-  const alt = `${title}${label ? ` — ${label}` : ''} — ${open! + 1} of ${images.length}`
+  const idx = isOpen ? open! : shown
+  if (idx === null || !images[idx]) return null
+  const frame = images[idx]
+  const position = `${idx + 1} / ${images.length}`
+  const alt = `${title}${label ? ` — ${label}` : ''} — ${idx + 1} of ${images.length}`
 
   return (
     <div
@@ -102,7 +116,9 @@ export default function Lightbox({ images, open, title, label, onClose, onNaviga
       role="dialog"
       aria-modal="true"
       aria-label={`${title}${label ? ` — ${label}` : ''} gallery viewer`}
-      className="fixed inset-0 z-modal bg-ink/95 flex items-center justify-center"
+      aria-hidden={isOpen ? undefined : true}
+      data-state={isOpen ? 'open' : 'closing'}
+      className="lightbox fixed inset-0 z-modal bg-ink/90 backdrop-blur-md flex items-center justify-center data-[state=closing]:pointer-events-none"
       onClick={onClose}
       onTouchStart={(e) => {
         const t = e.touches[0]
@@ -141,6 +157,8 @@ export default function Lightbox({ images, open, title, label, onClose, onNaviga
         }, DUR.micro * 1000)
       }}
     >
+      {/* Entrance scale lives on this wrapper; the stage's own transform is the swipe. */}
+      <div className="lightbox-frame">
       <div ref={stageRef} className="flex items-center justify-center will-change-transform">
         {frame.w && frame.h ? (
           <Image
@@ -160,11 +178,12 @@ export default function Lightbox({ images, open, title, label, onClose, onNaviga
           </div>
         )}
       </div>
+      </div>
 
       {/* Warm the neighbours: same src/sizes/quality picks the same srcset file, so a swipe lands on a cached frame. */}
       <div hidden aria-hidden="true">
-        {Array.from(new Set([open! + 1, open! - 1 + images.length].map((i) => i % images.length)))
-          .filter((i) => i !== open)
+        {Array.from(new Set([idx + 1, idx - 1 + images.length].map((i) => i % images.length)))
+          .filter((i) => i !== idx)
           .map((i) => (
             <div key={images[i].src} className="relative h-px w-px">
               <Image src={images[i].src} alt="" fill sizes="92vw" quality={90} loading="eager" />

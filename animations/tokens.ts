@@ -87,6 +87,12 @@ export const REVEAL = {
 export const PARALLAX = {
   background: -60,
   foreground: -30,
+  /**
+   * In-frame drift for grid photographs, yPercent each way of the media layer.
+   * The layer overhangs its frame by FRAME_BLEED % top and bottom, so keep
+   * frame × 1.1 ≤ FRAME_BLEED or an edge shows.
+   */
+  frame: 4,
 } as const
 
 /**
@@ -235,6 +241,22 @@ export const CHAPTER = {
   copyAtTouch: 0.85,
   phoneHeight: 40,
   scrub: 0.5,
+} as const
+
+/**
+ * Hero depth stack — px travel (and bg scale) of each cut-out layer across the
+ * hero's exit (progress 0 → 1). Nearer layers travel further; translation only —
+ * a per-layer scale would break the mid / fg seam. `bleed` is the px
+ * every layer overhangs the stage top and bottom: it must stay ≥ the largest
+ * |y| here, or a layer's edge shows. All layers share one box, so they stay
+ * in registration whatever the viewport.
+ */
+export const HERO_DEPTH = {
+  bleed: 64,
+  bg: { y: [0, 0] },
+  mid: { y: [-12, 12] },
+  hero: { y: [-28, 28] },
+  fg: { y: [-42, 42] },
 } as const
 
 /**

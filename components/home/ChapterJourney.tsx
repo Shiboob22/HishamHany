@@ -22,13 +22,17 @@ export default function ChapterJourney({
   useChapterScroll(listRef, heroRef)
 
   return (
-    <section id="work" aria-labelledby="work-title" className="chapters stage-scope">
+    <section id="work" aria-labelledby="work-title" className="chapters stage-scope relative">
+      {/* Feathers chapter 1's leading edge as it rises over the held hero — faded in by the
+          hero exit (useChapterScroll), so at rest the frieze reads in full. */}
+      <div aria-hidden="true" className="chapters-lead pointer-events-none absolute inset-x-0 bottom-full h-[22lvh] bg-gradient-to-b from-transparent to-ink opacity-0" />
       <h2 id="work-title" className="sr-only">
         Selected work
       </h2>
       <ol ref={listRef} className="m-0 p-0">
-        {chapters.map((chapter) => (
-          <Chapter key={chapter.slug} chapter={chapter} />
+        {chapters.map((chapter, i) => (
+          // The first two plates load with the page, so scrolling into them never shows a gap.
+          <Chapter key={chapter.slug} chapter={chapter} eager={i < 2} />
         ))}
       </ol>
     </section>
