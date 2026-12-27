@@ -74,18 +74,21 @@ export default function Navigation() {
   //
   // On home the header also takes the stage's dark roles (.stage-vars) while
   // it sits over the always-ink stage — the hero, the chapters, the portfolio button and
-  // the Statement — so a light-theme visitor never gets ink type on ink.
+  // the Statement — so a light-theme visitor never gets ink type on ink. A case
+  // study's cover is the same dark stage.
   useEffect(() => {
     const header = headerRef.current
     if (!header) return
-    const stageEnd = isHome ? document.getElementById('about-section') : null
     let raf = 0
     const update = () => {
       raf = 0
       const p = Math.min(1, Math.max(0, (window.scrollY - 80) / 120))
       header.style.setProperty('--nav-p', p.toFixed(3))
       header.toggleAttribute('data-scrolled', p > 0)
-      header.classList.toggle('stage-vars', !!stageEnd && stageEnd.getBoundingClientRect().top > header.offsetHeight)
+      const about = isHome && document.getElementById('about-section')
+      const cover = document.querySelector('.cover-hold')
+      const stageEnd = about ? about.getBoundingClientRect().top : cover ? cover.getBoundingClientRect().bottom : 0
+      header.classList.toggle('stage-vars', stageEnd > header.offsetHeight)
     }
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update)
@@ -97,7 +100,7 @@ export default function Navigation() {
       if (raf) cancelAnimationFrame(raf)
       header.classList.remove('stage-vars')
     }
-  }, [isHome])
+  }, [isHome, pathname])
 
   // Menu open/close animation
   useEffect(() => {
@@ -188,7 +191,7 @@ export default function Navigation() {
             // is open underneath the header.
             onClick={() => open && closeMenu(false)}
             data-cursor="Inquire"
-            className="magnetic-btn tap-target font-sans text-[0.6rem] tracking-[0.06em] uppercase text-silver hover:text-bone transition-colors duration-300"
+            className="magnetic-btn tap-target font-sans text-[0.6rem] tracking-[0.06em] uppercase text-bone hover:text-silver transition-colors duration-300"
           >
             Inquire
           </a>

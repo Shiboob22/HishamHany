@@ -45,7 +45,7 @@ export interface Project {
   subtitle?: string            // italic accent line, e.g. "GLE 450 4MATIC"
   category: Category
   year: string
-  client: string
+  client?: string              // a real, named client only; never a category or scope
   agency?: string              // commissioning agency, when not the client directly
   usage?: string               // licence scope, e.g. "Digital campaign, 12 months"
   credits?: string             // key crew, e.g. "Styling: X · Hair & MUA: Y"
@@ -247,7 +247,6 @@ const raw: Omit<Project, 'slug'>[] = [
     subtitle: 'Press Coverage',
     category: 'Editorial',
     year: '2023',
-    client: 'Events & Press',
     location: 'Cairo',
     scope: 'Press Coverage',
     output: 'Editorial selects',
@@ -292,7 +291,6 @@ const raw: Omit<Project, 'slug'>[] = [
     subtitle: 'Ibiza Dealer Campaign',
     category: 'Automotive',
     year: '2024',
-    client: 'Automotive Campaign',
     location: 'Cairo',
     scope: 'Dealer Campaign',
     output: '4 hero frames',
@@ -306,7 +304,6 @@ const raw: Omit<Project, 'slug'>[] = [
     subtitle: 'Architectural Editorial',
     category: 'Editorial',
     year: '2023',
-    client: 'Architectural Editorial',
     location: 'New Administrative Capital',
     scope: 'Architectural Editorial',
     output: '26 frames',
@@ -321,7 +318,6 @@ const raw: Omit<Project, 'slug'>[] = [
     subtitle: 'Documentary Essay',
     category: 'Editorial',
     year: '2023',
-    client: 'Independent Reportage',
     location: 'Egypt',
     scope: 'Documentary Photo Essay',
     output: 'Photo essay — 6 selects',
@@ -574,7 +570,7 @@ export async function getProjectsFromDB(): Promise<Project[]> {
         subtitle: fallback?.subtitle,
         category: r.category as Category,
         year: r.year,
-        client: r.client,
+        client: r.client || undefined,
         location: fallback?.location,
         scope: fallback?.scope,
         output: fallback?.output,

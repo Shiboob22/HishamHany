@@ -63,7 +63,7 @@ export function PortfolioArchive({ active }: { active: Filter }) {
 
   const indexItems = filtered.map((p) => ({
     title: p.subtitle ? `${p.title} — ${p.subtitle}` : p.title,
-    meta: `${p.category} · ${p.client} · ${p.year}`,
+    meta: [p.category, p.client, p.year].filter(Boolean).join(' · '),
     img: p.image,
     href: `/work/${p.slug}`,
   }))
@@ -173,7 +173,7 @@ function PortfolioCard({ project, index }: { project: (typeof projects)[number];
               {project.subtitle && <em className="italic text-fg/70"> — {project.subtitle}</em>}
             </p>
             <p className="eyebrow mt-2">
-              {project.category} · {project.client} · {project.year}
+              {[project.category, project.client, project.year].filter(Boolean).join(' · ')}
             </p>
           </div>
         </div>

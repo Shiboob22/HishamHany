@@ -815,7 +815,7 @@ html[data-vt]::view-transition-group(*) { animation-duration: var(--dur-medium);
    sits on a page that opens on the hero. */
 .stage-scope,
 .stage-vars,
-html:not([data-js]) .site-header:has(~ main [data-scene="hero"]) {
+html:not([data-js]) .site-header:has(~ main :is([data-scene="hero"], .cover-hold)) {
   --bg-rgb:     var(--ink-rgb);
   --fg-rgb:     var(--paper-rgb);
   --muted-rgb:  170 164 152;

@@ -123,15 +123,15 @@ function ChapterCopy({ chapter, titleId, large = false }: { chapter: ChapterData
         <a
           href={chapter.href}
           className="stretched-link"
+          // Titles repeat across a client's projects: the subtitle makes the
+          // link's purpose unambiguous to assistive tech.
+          aria-label={chapter.subtitle ? `${chapter.title}, ${chapter.subtitle}` : undefined}
           data-cursor="View"
           data-morph-slug={chapter.morph ? chapter.slug : undefined}
         >
           <span className="chapter-mask block overflow-hidden pb-[0.06em]">
             <span className="chapter-line block">{chapter.title}</span>
           </span>
-          {/* Titles repeat across a client's projects — the subtitle makes the
-              link's purpose unambiguous to assistive tech. */}
-          {chapter.subtitle && <span className="sr-only">, {chapter.subtitle}</span>}
         </a>
       </h3>
       {chapter.subtitle && (

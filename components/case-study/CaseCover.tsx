@@ -130,7 +130,7 @@ export default function CaseCover({ project, size, from = 0, x = 50 }: {
           <div ref={photoRef} className="cover-photo absolute inset-x-0 top-0">
             <Image
               src={project.image}
-              alt={`${project.title} ${project.subtitle ?? ''} — ${project.category} photography for ${project.client}`.trim()}
+              alt={`${project.title} ${project.subtitle ?? ''} — ${project.category} photography${project.client ? ` for ${project.client}` : ''}`}
               fill
               priority
               sizes={fillSizes(size.w, size.h)}
@@ -139,12 +139,12 @@ export default function CaseCover({ project, size, from = 0, x = 50 }: {
               style={{ objectPosition: `${x}% 50%` }}
             />
           </div>
-          {/* Cinematic scrim — keeps the ink title block readable on any frame */}
+          {/* Cinematic scrim — keeps the title block, and the header at the top, readable on any frame */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(to top, rgb(var(--ink-rgb) / 0.82) 0%, rgb(var(--ink-rgb) / 0.25) 42%, rgb(var(--ink-rgb) / 0.12) 100%)',
+                'linear-gradient(to bottom, rgb(var(--ink-rgb) / 0.62) 3.5rem, rgb(var(--ink-rgb) / 0) 11rem), linear-gradient(to top, rgb(var(--ink-rgb) / 0.82) 0%, rgb(var(--ink-rgb) / 0.25) 42%, rgb(var(--ink-rgb) / 0.12) 100%)',
             }}
           />
         </div>
@@ -178,11 +178,13 @@ export default function CaseCover({ project, size, from = 0, x = 50 }: {
               </p>
             </div>
           )}
-          <div className="overflow-hidden mt-6">
-            <p className="cover-line font-sans text-label-xs uppercase text-paper/60">
-              Client — {project.client}
-            </p>
-          </div>
+          {project.client && (
+            <div className="overflow-hidden mt-6">
+              <p className="cover-line font-sans text-label-xs uppercase text-paper/60">
+                Client — {project.client}
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </section>

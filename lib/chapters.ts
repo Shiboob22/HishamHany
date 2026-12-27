@@ -23,7 +23,7 @@ export interface ChapterData {
   title: string
   subtitle?: string
   category: Category
-  /** "Client" for a named client; "Commission" when the work had none. */
+  /** "Client" for a named client; "Commission" (its scope) when there is none. */
   creditLabel: 'Client' | 'Commission'
   credit: string
   year: string
@@ -48,8 +48,6 @@ interface ChapterEntry {
   composition?: Composition
   side?: 'left' | 'right'
   copyZone?: CopyZone
-  /** For projects whose registry `client` holds a scope, not a client. */
-  commission?: string
 }
 
 /**
@@ -69,7 +67,6 @@ const EXHIBITION: ChapterEntry[] = [
     slug: 'seat-ibiza-dealer-campaign',
     alt: 'White Seat Ibiza photographed head-on across paving stones against a dark background',
     copyZone: 'top-left',
-    commission: 'Dealer campaign',
   },
   {
     slug: 'glitch-goods-party-till-die-capsule',
@@ -86,13 +83,11 @@ const EXHIBITION: ChapterEntry[] = [
     cover: '/images/New%20capital/NewCapital_architecture-005.JPG',
     alt: 'Brass lanterns glowing beneath an ornate carved ceiling',
     copyZone: 'bottom-left',
-    commission: 'Architectural editorial',
   },
   {
     slug: 'hands-of-clay-documentary-essay',
     alt: 'Potter with tousled grey hair studying a pierced clay vessel in warm window light',
     side: 'left',
-    commission: 'Independent reportage',
   },
 ]
 
@@ -127,8 +122,8 @@ export function getChapters(): ChapterData[] {
       title: project.title,
       subtitle: project.subtitle,
       category: project.category,
-      creditLabel: entry.commission ? 'Commission' : 'Client',
-      credit: entry.commission ?? project.client,
+      creditLabel: project.client ? 'Client' : 'Commission',
+      credit: project.client ?? project.scope ?? '',
       year: project.year,
       image: { src, w, h, alt: entry.alt },
       composition,

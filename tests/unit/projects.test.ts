@@ -109,4 +109,12 @@ describe('getRelated', () => {
   it('returns empty for unknown slugs', () => {
     expect(getRelated('does-not-exist')).toEqual([])
   })
+
+  it('never credits a category or scope as the client', () => {
+    for (const p of projects) {
+      if (!p.client) continue
+      expect([p.category, p.scope, p.subtitle], p.slug).not.toContain(p.client)
+      expect(p.client, p.slug).not.toMatch(/campaign|editorial|reportage|events & press/i)
+    }
+  })
 })

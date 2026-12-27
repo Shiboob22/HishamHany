@@ -114,11 +114,11 @@ export default function Hero({ stageRef }: { stageRef?: RefObject<HTMLElement> }
               <h1 id="hero-title" className="normal-case text-paper" style={{ letterSpacing: '-0.035em', lineHeight: 0.9 }}>
                 <span className="block overflow-hidden pb-[0.06em]">
                   <span className="hero-line block font-serif text-display-lg">Hisham</span>
-                </span>
+                </span>{' '}
                 <span className="block overflow-hidden pb-[0.06em]">
                   <span className="hero-line block font-serif text-display-lg">Hany</span>
-                </span>
-                <span className="sr-only">, photographer in Cairo</span>
+                </span>{' '}
+                <span className="sr-only">photographer in Cairo</span>
               </h1>
 
               <p className="hero-fade mt-6 font-sans text-body-sm text-paper/70">

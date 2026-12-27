@@ -50,7 +50,8 @@ describe('Hero — identity scene', () => {
   it('is the page’s one h1, named for people and search engines alike', () => {
     render(<Hero />)
     const h1 = screen.getByRole('heading', { level: 1 })
-    expect(h1).toHaveAccessibleName(/Hisham\s*Hany, photographer in Cairo/)
+    expect(h1).toHaveAccessibleName('Hisham Hany photographer in Cairo')
+    expect(h1.textContent).not.toMatch(/\s,/)
     expect(screen.getByText('Fashion · Automotive · Cinematic')).toBeInTheDocument()
   })
 

@@ -72,6 +72,21 @@ describe('Navigation', () => {
     expect(screen.getByRole('link', { name: /02\s*Portfolio/i })).toHaveAttribute('aria-current', 'page')
   })
 
+  it('takes the dark roles over a case-study cover, in either theme, and drops them below it', () => {
+    pathname.mockReturnValue('/work/seat-ibiza-dealer-campaign')
+    const { container } = render(<><Navigation /><div className="cover-hold" /></>)
+    const header = container.querySelector('header')!
+    const bottom = (px: number) => vi.spyOn(container.querySelector('.cover-hold')!, 'getBoundingClientRect').mockReturnValue({ bottom: px } as DOMRect)
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => { cb(0); return 0 })
+    bottom(800)
+    fireEvent.scroll(window)
+    expect(header).toHaveClass('stage-vars')
+    bottom(-1)
+    fireEvent.scroll(window)
+    expect(header).not.toHaveClass('stage-vars')
+    vi.restoreAllMocks()
+  })
+
   it('locks page scroll when the menu opens and restores it on close', () => {
     render(<Navigation />)
     fireEvent.click(openButton())
