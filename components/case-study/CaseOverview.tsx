@@ -19,7 +19,7 @@ export default function CaseOverview({ project }: { project: Project }) {
     <section className="px-gutter py-section-sm">
       <div ref={revealRef} className="grid md:grid-cols-12 gap-x-8 gap-y-14">
         <div className="overview-item md:col-span-6 md:col-start-1">
-          <p className="eyebrow mb-8">Overview</p>
+          <h2 className="eyebrow mb-8">Overview</h2>
           {paragraphs.map((text, i) => (
             <p
               key={i}
@@ -34,7 +34,7 @@ export default function CaseOverview({ project }: { project: Project }) {
 
         {objectives.length > 0 && (
           <div className="overview-item md:col-span-4 md:col-start-9">
-            <p className="eyebrow mb-8">Objectives</p>
+            <h2 className="eyebrow mb-8">Objectives</h2>
             <ol className="space-y-5">
               {objectives.map((obj, i) => (
                 <li key={i} className="flex gap-5 border-t border-line pt-4">

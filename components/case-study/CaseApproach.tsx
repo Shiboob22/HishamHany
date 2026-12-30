@@ -19,7 +19,7 @@ export default function CaseApproach({ project }: { project: Project }) {
       <div ref={revealRef} className="grid md:grid-cols-12 gap-x-8 gap-y-14">
         {direction && (
           <div className="approach-item md:col-span-4">
-            <p className="eyebrow mb-6">Creative Direction</p>
+            <h2 className="eyebrow mb-6">Creative Direction</h2>
             <p className="font-sans text-body-sm text-fg/80 leading-relaxed max-w-measure-narrow">
               {direction}
             </p>
@@ -27,7 +27,7 @@ export default function CaseApproach({ project }: { project: Project }) {
         )}
         {approach && (
           <div className="approach-item md:col-span-4 md:col-start-6">
-            <p className="eyebrow mb-6">Production</p>
+            <h2 className="eyebrow mb-6">Production</h2>
             <p className="font-sans text-body-sm text-fg/80 leading-relaxed max-w-measure-narrow">
               {approach}
             </p>
@@ -35,7 +35,7 @@ export default function CaseApproach({ project }: { project: Project }) {
         )}
         {equipment && equipment.length > 0 && (
           <div className="approach-item md:col-span-2 md:col-start-11">
-            <p className="eyebrow mb-6">Equipment</p>
+            <h2 className="eyebrow mb-6">Equipment</h2>
             <ul className="space-y-3">
               {equipment.map((item) => (
                 <li key={item} className="font-sans text-label-sm uppercase text-fg/65 border-t border-line pt-3">

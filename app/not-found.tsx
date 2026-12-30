@@ -1,6 +1,9 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import SiteChrome from '@/components/SiteChrome'
 import SkipLink from '@/components/SkipLink'
+
+export const metadata: Metadata = { title: 'Page not found — Hisham Hany' }
 
 /**
  * 404 in the editorial voice — the number as a Bodoni display object, one

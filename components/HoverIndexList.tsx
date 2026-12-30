@@ -49,8 +49,11 @@ export default function HoverIndexList({ items }: { items: IndexItem[] }) {
           <Row key={i} href={it.href} onMouseEnter={() => show(it.img)} onMouseLeave={hide}
             className="group flex items-baseline justify-between gap-6 border-t border-fg/15 py-6 no-underline last:border-b">
             <span className="font-serif italic text-[clamp(1rem,2.2vw,1.5rem)] text-muted tabular-nums leading-none">{String(i + 1).padStart(2, '0')}</span>
-            <span className="flex-1 font-serif uppercase leading-none tracking-[-0.03em] text-[clamp(1.6rem,5vw,3.4rem)] text-fg transition-[transform,color] duration-swift ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-7 group-hover:text-accent">{it.title}</span>
-            <span className="font-sans text-[0.6875rem] uppercase tracking-[0.06em] text-muted text-right">{it.meta}</span>
+            {/* Phones stack the details under the title; side by side they run off the screen. */}
+            <span className="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-baseline sm:gap-6">
+              <span className="sm:flex-1 font-serif uppercase leading-none tracking-[-0.03em] text-[clamp(1.6rem,5vw,3.4rem)] text-fg transition-[transform,color] duration-swift ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-7 group-hover:text-accent">{it.title}</span>
+              <span className="font-sans text-[0.6875rem] uppercase tracking-[0.06em] text-muted sm:text-right">{it.meta}</span>
+            </span>
           </Row>
         )
       })}

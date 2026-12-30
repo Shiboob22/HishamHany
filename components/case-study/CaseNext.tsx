@@ -57,7 +57,7 @@ export default function CaseNext({
     <>
       {related.length > 0 && (
         <section className="px-gutter py-section-sm section-rule">
-          <p className="eyebrow mb-12">Related Projects</p>
+          <h2 className="eyebrow mb-12">Related Projects</h2>
           <div ref={revealRef} className="grid md:grid-cols-3 items-start gap-8 md:gap-12">
             {related.map((p) => (
               <RelatedCard key={p.slug} project={p} />
@@ -69,7 +69,7 @@ export default function CaseNext({
       {/* Commission — the direct route from this work to a project like it. */}
       {category && (
         <section className="px-gutter py-stack section-rule flex flex-wrap items-baseline justify-between gap-4">
-          <p className="eyebrow">Commission</p>
+          <h2 className="eyebrow">Commission</h2>
           <Link
             href={`/contact?project=${encodeURIComponent(category)}`}
             className="tap-line link-underline font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300"

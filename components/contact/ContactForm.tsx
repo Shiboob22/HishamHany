@@ -346,7 +346,7 @@ function InputField({
             id={id}
             value={value}
             onChange={(e) => onChange(e.target.value)}
-            className="w-full bg-transparent border-b border-line-control outline-none text-fg font-sans text-base md:[@media(pointer:fine)]:text-body-sm py-3 transition-colors duration-300"
+            className="h-12 w-full bg-transparent border-b border-line-control outline-none text-fg font-sans text-base md:[@media(pointer:fine)]:text-body-sm py-3 transition-colors duration-300"
           >
             <option value="" className="bg-bg">{emptyLabel}</option>
             {options.map((o) => (
@@ -368,7 +368,7 @@ function InputField({
           aria-invalid={problem ? true : undefined}
           aria-describedby={problem ? `${id}-problem` : undefined}
           // 16px on phones so iOS Safari doesn't zoom the page on focus.
-          className={`w-full bg-transparent border-b outline-none text-fg font-sans text-base md:[@media(pointer:fine)]:text-body-sm py-3 transition-colors duration-300 placeholder:text-muted ${
+          className={`h-12 w-full bg-transparent border-b outline-none text-fg font-sans text-base md:[@media(pointer:fine)]:text-body-sm py-3 transition-colors duration-300 placeholder:text-muted ${
             problem ? 'border-danger' : 'border-line-control'
           }`}
         />

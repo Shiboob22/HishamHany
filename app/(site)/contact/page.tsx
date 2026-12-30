@@ -40,7 +40,7 @@ export default function ContactPage() {
           {/* Direct channels */}
           <aside className="md:col-span-4 md:col-start-9">
             <div className="border-t border-line pt-6">
-              <p className="eyebrow mb-4">Direct</p>
+              <h2 className="eyebrow mb-4">Direct</h2>
               <a
                 href={`mailto:${SITE.email}`}
                 data-cursor="Email"
@@ -56,7 +56,7 @@ export default function ContactPage() {
             </div>
 
             <div className="border-t border-line pt-6 mt-10">
-              <p className="eyebrow mb-4">Elsewhere</p>
+              <h2 className="eyebrow mb-4">Elsewhere</h2>
               <ul className="flex items-center gap-7">
                 {SOCIAL_LINKS.map(({ label, href, external }) => (
                   <li key={label}>
@@ -74,7 +74,7 @@ export default function ContactPage() {
             </div>
 
             <div className="border-t border-line pt-6 mt-10">
-              <p className="eyebrow mb-4">Practical</p>
+              <h2 className="eyebrow mb-4">Practical</h2>
               <ul className="space-y-3 font-sans text-body-sm text-fg/75">
                 <li>Based in Cairo — worldwide by commission</li>
                 <li>Replies within 24 hours, Cairo time</li>

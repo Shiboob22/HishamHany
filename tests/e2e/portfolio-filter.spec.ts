@@ -41,4 +41,16 @@ test.describe('Portfolio filter', () => {
       .poll(() => page.locator('[data-photo]').evaluateAll((f) => f.every((e) => (e as HTMLElement).style.getPropertyValue('view-transition-name').startsWith('case-cover-'))))
       .toBe(true)
   })
+
+  // The page clips sideways overflow, so a too-wide row loses its text silently.
+  test('keeps every index row inside a small phone screen', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 })
+    await page.goto('/portfolio')
+    const rows = page.locator('section', { has: page.getByRole('heading', { name: 'Index' }) }).locator('a')
+    await expect(rows).not.toHaveCount(0)
+    const cut = await rows.locator('span').evaluateAll(
+      (spans) => spans.filter((s) => s.getBoundingClientRect().right > document.documentElement.clientWidth).length
+    )
+    expect(cut).toBe(0)
+  })
 })

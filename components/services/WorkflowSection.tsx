@@ -49,9 +49,7 @@ export default function WorkflowSection() {
             {workflow.map(({ num, title, body }, i) => (
               <div
                 key={num}
-                className={`workflow-step border-t border-line py-4 md:transition-opacity md:duration-swift ${
-                  pinned && i !== active ? 'md:opacity-30' : ''
-                }`}
+                className="workflow-step border-t border-line py-4"
               >
                 <div className="flex items-baseline gap-5">
                   <span className={`font-sans text-label-xs transition-colors duration-300 ${pinned && i === active ? 'text-accent' : 'text-muted'}`}>

@@ -139,7 +139,7 @@ export function PortfolioArchive({ active }: { active: Filter }) {
 
       {/* Hover-preview index of the same set */}
       <section className="px-gutter pb-section-sm section-rule pt-16">
-        <p className="eyebrow mb-10">Index</p>
+        <h2 className="eyebrow mb-10">Index</h2>
         <HoverIndexList items={indexItems} />
       </section>
     </>

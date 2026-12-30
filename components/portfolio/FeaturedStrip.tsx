@@ -38,7 +38,7 @@ export default function FeaturedStrip() {
       className="featured-strip relative overflow-hidden border-t border-line md:min-h-screen md:flex md:flex-col md:justify-center"
     >
       <div className="flex items-baseline gap-3 px-gutter pt-10 md:pt-0 mb-8 eyebrow">
-        <p>Featured — scroll</p>
+        <h2 className="eyebrow">Featured — scroll</h2>
         <span className="hidden md:inline ml-auto tabular-nums" aria-hidden="true">
           <span ref={counterRef}>01</span> / {String(featured.length).padStart(2, '0')}
         </span>

@@ -32,7 +32,7 @@ export default function CaseQuote({ client }: { client: string }) {
   return (
     <section className="px-gutter py-section-sm section-rule">
       <div ref={revealRef} className="max-w-measure-wide mx-auto text-center">
-        <p className="eyebrow mb-10">Client</p>
+        <h2 className="eyebrow mb-10">Client</h2>
         <blockquote
           className="font-serif italic text-fg text-[clamp(1.5rem,3.5vw,2.75rem)] leading-[1.25]"
           style={{ fontWeight: 300 }}
