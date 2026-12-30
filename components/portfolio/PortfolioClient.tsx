@@ -4,7 +4,7 @@ import { useMemo } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { projects, categories, type Category } from '@/lib/projects'
+import { gridProjects, categories, type Category } from '@/lib/projects'
 import { registerMotion } from '@/lib/motion'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
 import { useReveal } from '@/hooks/useReveal'
@@ -26,7 +26,7 @@ export function toFilter(param: string | null | undefined): Filter {
  * URL-bound entry: reads ?category= so filtered views are shareable and
  * survive a hard refresh. useSearchParams makes this subtree client-only in a
  * static route, so the page renders <PortfolioArchive active="All" /> as the
- * Suspense fallback — the server HTML always carries the full record.
+ * Suspense fallback — the server HTML always carries the full grid.
  */
 export default function PortfolioClient() {
   const searchParams = useSearchParams()
@@ -35,20 +35,20 @@ export default function PortfolioClient() {
 
 /**
  * The portfolio archive: masked headline, shareable category rail and one
- * editorial cover grid. Home curates; this page is the complete record.
+ * editorial cover grid. Projects flagged `archived` stay out of it.
  */
 export function PortfolioArchive({ active }: { active: Filter }) {
   const router = useRouter()
 
   const filtered = useMemo(
-    () => (active === 'All' ? projects : projects.filter((p) => p.category === (active as Category))),
+    () => (active === 'All' ? gridProjects : gridProjects.filter((p) => p.category === (active as Category))),
     [active]
   )
 
   const counts = useMemo(() => {
-    const map = new Map<Filter, number>([['All', projects.length]])
+    const map = new Map<Filter, number>([['All', gridProjects.length]])
     for (const c of categories.slice(1)) {
-      map.set(c, projects.filter((p) => p.category === c).length)
+      map.set(c, gridProjects.filter((p) => p.category === c).length)
     }
     return map
   }, [])
@@ -59,7 +59,7 @@ export function PortfolioArchive({ active }: { active: Filter }) {
 
   return (
     <>
-      <PageHeader eyebrow={`Portfolio — ${projects.length} projects`} title="Selected" accent="Works" />
+      <PageHeader eyebrow={`Portfolio — ${gridProjects.length} projects`} title="Selected" accent="Works" />
 
       <section className="px-6 md:px-12">
         {/* Category rail — shareable filter state */}
@@ -95,7 +95,7 @@ export function PortfolioArchive({ active }: { active: Filter }) {
   )
 }
 
-function PortfolioCard({ project, index }: { project: (typeof projects)[number]; index: number }) {
+function PortfolioCard({ project, index }: { project: (typeof gridProjects)[number]; index: number }) {
   const tilt = useTilt<HTMLAnchorElement>({ rotX: 7, rotY: 9 })
   const revealRef = useScrollReveal<HTMLDivElement>()
   const curtainRef = useReveal<HTMLDivElement>('curtain')

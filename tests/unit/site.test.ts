@@ -24,7 +24,7 @@ describe('SITE_URL fallback', () => {
     vi.stubEnv('NEXT_PUBLIC_SITE_URL', '')
     vi.resetModules()
     const { SITE_URL } = await import('@/lib/site')
-    expect(SITE_URL).toBe('https://hishamhany.vercel.app')
+    expect(SITE_URL).toBe('https://hishamhanyphoto.vercel.app')
   })
 
   it('never falls back to the decommissioned hishamhany-pink host', async () => {

@@ -2,9 +2,10 @@
 
 import { useEffect, useRef } from 'react'
 import type { RefObject } from 'react'
+import Image from 'next/image'
 import { gsap } from 'gsap'
 import { useIntroPhase } from '@/components/MotionProvider'
-import HeroDomeParallax, { HERO_IMAGE } from '@/components/HeroDomeParallax'
+import { markHeroSettled } from '@/lib/preload'
 import {
   APERTURE,
   CHAPTER,
@@ -18,12 +19,20 @@ import {
   registerMotion,
 } from '@/lib/motion'
 
-export { HERO_IMAGE }
+export const HERO_IMAGE = {
+  src: '/images/Automotive/Seat%20ibiza/Hero.JPG',
+  alt: 'White Seat Ibiza photographed head-on across paving stones against a dark wall',
+}
+
+/** The intro opens on a decoded photograph, never on bare ink. */
+function photoReady(e: { currentTarget: HTMLImageElement }) {
+  e.currentTarget.decode().then(markHeroSettled, markHeroSettled)
+}
 
 /**
  * The opening scene. Full-bleed photograph on the ink stage, identity copy in
- * the upper left on a static scrim — kept clear of the calligraphy band along
- * the photograph's lower third. The photo is the LCP element: it paints at
+ * the upper left. The photo hangs beside the copy, or below it on portrait
+ * screens, sized so both headlights show (.hero-photo in globals.css). The photo is the LCP element: it paints at
  * full opacity from the first frame and only ever moves by transform.
  *
  * Choreography is shared with the Loader through the intro phase: on
@@ -108,39 +117,58 @@ export default function Hero({ stageRef }: { stageRef?: RefObject<HTMLElement> }
       >
         {/* The layer that recedes as chapter 1 rises over the hero. */}
         <div data-stacked-seam="hero" className="scene-recede absolute inset-0">
-          <HeroDomeParallax>
-            <div
-              ref={copyRef}
-              className="hero-copy relative z-[25] flex flex-col items-start px-gutter pt-[max(7.5rem,16svh)]"
-            >
-              <h1 id="hero-title" className="normal-case text-paper" style={{ letterSpacing: '-0.035em', lineHeight: 0.9 }}>
-                <span className="block overflow-hidden pb-[0.06em]">
-                  <span className="hero-line block font-serif text-display-lg">Hisham</span>
-                </span>{' '}
-                <span className="block overflow-hidden pb-[0.06em]">
-                  <span className="hero-line block font-serif text-display-lg">Hany</span>
-                </span>{' '}
-                <span className="sr-only">photographer in Cairo</span>
-              </h1>
-
-              <p className="hero-fade mt-6 font-sans text-body-sm text-paper/70">
-                Fashion · Automotive · Cinematic
-              </p>
-
-              <nav aria-label="Jump to" className="hero-fade mt-10 flex items-center gap-8">
-                <a href="#work" className="tap-target link-underline group inline-flex items-center gap-3 font-sans text-body-sm text-paper">
-                  Scroll to the work
-                  <span aria-hidden="true" className="hero-cue relative block h-6 w-px overflow-hidden bg-paper/30">
-                    <span className="hero-cue-dot absolute inset-x-0 top-0 h-2 bg-paper" />
-                  </span>
-                </a>
-                <a href="#portfolio" className="tap-target link-underline font-sans text-body-sm text-paper/70 hover:text-paper transition-colors duration-swift ease-touch">
-                  Portfolio
-                </a>
-              </nav>
+          <div className="hero-media absolute inset-0 z-20 will-change-transform">
+            <div className="scene-drift absolute inset-0">
+              <div className="hero-recede absolute inset-0">
+                <div className="hero-photo absolute bottom-0">
+                  <Image
+                    src={HERO_IMAGE.src}
+                    alt={HERO_IMAGE.alt}
+                    fill
+                    priority
+                    sizes="(max-aspect-ratio: 1/1) 125vw, 84vw"
+                    quality={90}
+                    // sync: Chrome's deferred decode can paint a re-rastered layer as bare ink mid-scroll.
+                    decoding="sync"
+                    className="object-cover"
+                    onLoad={photoReady}
+                    onError={photoReady}
+                  />
+                </div>
+                <div className="hero-scrim absolute inset-0" aria-hidden="true" />
+              </div>
             </div>
+          </div>
+          <div
+            ref={copyRef}
+            className="hero-copy relative z-[25] flex flex-col items-start px-gutter pt-[max(7.5rem,16svh)]"
+          >
+            <h1 id="hero-title" className="normal-case text-paper" style={{ letterSpacing: '-0.035em', lineHeight: 0.9 }}>
+              <span className="block overflow-hidden pb-[0.06em]">
+                <span className="hero-line block font-serif text-display-lg">Hisham</span>
+              </span>{' '}
+              <span className="block overflow-hidden pb-[0.06em]">
+                <span className="hero-line block font-serif text-display-lg">Hany</span>
+              </span>{' '}
+              <span className="sr-only">photographer in Cairo</span>
+            </h1>
 
-          </HeroDomeParallax>
+            <p className="hero-fade mt-6 font-sans text-body-sm text-paper/70">
+              Fashion · Automotive · Cinematic
+            </p>
+
+            <nav aria-label="Jump to" className="hero-fade mt-10 flex items-center gap-8">
+              <a href="#work" className="tap-target link-underline group inline-flex items-center gap-3 font-sans text-body-sm text-paper">
+                Scroll to the work
+                <span aria-hidden="true" className="hero-cue relative block h-6 w-px overflow-hidden bg-paper/30">
+                  <span className="hero-cue-dot absolute inset-x-0 top-0 h-2 bg-paper" />
+                </span>
+              </a>
+              <a href="#portfolio" className="tap-target link-underline font-sans text-body-sm text-paper/70 hover:text-paper transition-colors duration-swift ease-touch">
+                Portfolio
+              </a>
+            </nav>
+          </div>
 
           {/* Overhangs the receding box: the media (overscaled) extends past it, and must dim too. */}
           <div className="scene-dim absolute -inset-[8%] z-40 bg-ink opacity-0 pointer-events-none" aria-hidden="true" />

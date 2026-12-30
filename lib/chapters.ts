@@ -52,30 +52,22 @@ interface ChapterEntry {
 /**
  * The exhibition, in viewing order. Curated for full-screen viewing and kept
  * separate from `featured` (an editorial flag on the project):
- * disciplines alternate, compositions alternate, and only sources sharp enough
+ * disciplines rotate, compositions alternate, and only sources sharp enough
  * for full-bleed (≥2400px wide) are hung that way. Edit this list to re-hang
- * the show; every project not listed is still in /portfolio.
+ * the show; /portfolio is curated separately, by `archived`.
  */
 const EXHIBITION: ChapterEntry[] = [
   {
-    slug: 'glitch-goods-germany-tour-editorial',
-    alt: 'Model in a cream Glitch Club polo sweatshirt standing before a painted classical landscape backdrop',
+    slug: 'glitch-goods-street-edition',
+    // A tall frame: the project's own cover is square.
+    cover: '/images/Fashion/GLITCH%20GOODS/GLITCH%20CLUB_outdoor/Glitch_outdoor-042.jpg',
+    alt: 'Model seen from behind in a dark green sweatshirt with a white collar, looking out through a wire fence',
     side: 'right',
-  },
-  {
-    slug: 'seat-ibiza-dealer-campaign',
-    alt: 'White Seat Ibiza photographed head-on across paving stones against a dark background',
-    copyZone: 'top-left',
-  },
-  {
-    slug: 'glitch-goods-party-till-die-capsule',
-    alt: 'Model in a black Party Till Die T-shirt and white shorts standing beneath a concrete canopy, looking down',
-    side: 'left',
   },
   {
     slug: 'mercedes-benz-gle-450-detail-study',
     alt: 'Black Mercedes GLE 450 on a palm-lined avenue in soft daylight',
-    side: 'right',
+    side: 'left',
   },
   {
     slug: 'new-administrative-capital-architectural-editorial',
@@ -84,9 +76,21 @@ const EXHIBITION: ChapterEntry[] = [
     copyZone: 'bottom-left',
   },
   {
+    slug: 'glitch-goods-germany-tour-editorial',
+    alt: 'Model in a cream Glitch Club polo sweatshirt standing before a painted classical landscape backdrop',
+    side: 'right',
+  },
+  {
+    slug: 'seat-ibiza-dealer-campaign',
+    // The project's own cover is the hero photograph.
+    cover: '/images/Automotive/Seat%20ibiza/Auto_ibiza-004.JPG',
+    alt: 'Left headlight and bumper of a white Seat Ibiza parked on paving stones by a dark wall',
+    side: 'left',
+  },
+  {
     slug: 'hands-of-clay-documentary-essay',
     alt: 'Potter with tousled grey hair studying a pierced clay vessel in warm window light',
-    side: 'left',
+    side: 'right',
   },
 ]
 
@@ -140,8 +144,8 @@ export const EXHIBITION_SLUGS = EXHIBITION.map((e) => e.slug)
 /** Covers on the home portfolio button, in row order. None of them hangs in the
     exhibition above it, so the button shows work the visitor hasn't seen yet. */
 export const PORTFOLIO_PLATE_SLUGS = [
-  'glitch-goods-kanta-product-story',
-  'glitch-goods-street-edition',
+  'binghatti-cairo-launch-activation',
+  'cairo-international-festival-experimental-theatre-29th-edition',
   'volkswagen-jetta-showroom-campaign',
   'glide-electric-scooter-launch',
   'baby-gang-childrenswear-campaign',

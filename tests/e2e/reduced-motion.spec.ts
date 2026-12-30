@@ -70,4 +70,20 @@ test.describe('Full motion', () => {
     const cursor = await page.evaluate(() => getComputedStyle(document.body).cursor)
     expect(cursor).not.toBe('none')
   })
+
+  test('a full-bleed chapter keeps its title above the photograph', async ({ page }) => {
+    await page.goto('/')
+    const title = page.locator('#work .chapter-line', { hasText: 'New Administrative Capital' })
+    await title.evaluate((el) => el.scrollIntoView({ block: 'center' }))
+    await expect
+      .poll(() =>
+        title.evaluate((el) => {
+          const r = el.getBoundingClientRect()
+          const stack = document.elementsFromPoint(r.left + 20, r.top + r.height / 2)
+          const photo = stack.findIndex((e) => e.matches('.plate-img'))
+          return stack.includes(el) && (photo === -1 || stack.indexOf(el) < photo)
+        }),
+      )
+      .toBe(true)
+  })
 })

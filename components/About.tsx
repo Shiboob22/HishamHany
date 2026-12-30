@@ -9,16 +9,13 @@ import { useCountUp } from '@/hooks/useCountUp'
 registerMotion()
 
 const stats = [
-  { num: '6+',   label: 'Years of Practice' },
-  { num: '300+', label: 'Images Per Project' },
-  { num: '3',    label: 'Major Clients' },
-  { num: '200+', label: 'Campaign Visuals' },
+  { num: '6+', label: 'Years of Practice' },
 ]
 
 const philosophy = [
   'Photography is the art of translating brand identity into a single, indelible frame. With 6+ years producing high-impact imagery for brands, media organizations, and cultural institutions — I approach every project as a precise visual problem to solve.',
   'From sleek automotive campaigns to editorial fashion — my work lives at the intersection of commercial precision and cinematic atmosphere. Studio or on-location, I bring controlled light, composition, and narrative to every brief.',
-  'Trusted to deliver 300+ publication-ready images per project under tight advertising and editorial deadlines. Precision is my discipline. The image is the message.',
+  'Publication-ready images, delivered under tight advertising and editorial deadlines. Precision is my discipline. The image is the message.',
 ]
 
 export default function About() {
@@ -93,14 +90,14 @@ export default function About() {
               Hisham Hany
             </p>
             <p className="font-sans text-label-xs uppercase text-silver mt-1">
-              Commercial &amp; Fashion Photographer · Cairo, Egypt
+              Commercial &amp; Automotive Photographer · Cairo, Egypt
             </p>
           </div>
         </div>
       </div>
 
       {/* Stats row */}
-      <div ref={statsRef} className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-14 pt-10 md:mt-20 md:pt-14 border-t border-line">
+      <div ref={statsRef} className="mt-14 pt-10 md:mt-20 md:pt-14 border-t border-line">
         {stats.map(({ num, label }) => (
           <div key={label} className="stat-num opacity-0">
             <StatValue value={num} />

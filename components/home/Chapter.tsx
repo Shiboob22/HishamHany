@@ -104,7 +104,8 @@ function BleedScene({ chapter, titleId, eager }: { chapter: ChapterData; titleId
             : 'linear-gradient(15deg, rgb(var(--ink-rgb) / 0.82) 0%, rgb(var(--ink-rgb) / 0.45) 34%, rgb(var(--ink-rgb) / 0) 62%)',
         }}
       />
-      <div className={`flex flex-col px-gutter pt-stack pb-section-sm md:landscape:h-full md:landscape:min-h-[100svh] ${top ? 'md:landscape:justify-start md:landscape:pt-[max(7.5rem,16svh)]' : 'md:landscape:justify-end'}`}>
+      {/* isolate: paints above the absolute plate without becoming the stretched link's box. */}
+      <div className={`isolate flex flex-col px-gutter pt-stack pb-section-sm md:landscape:h-full md:landscape:min-h-[100svh] ${top ? 'md:landscape:justify-start md:landscape:pt-[max(7.5rem,16svh)]' : 'md:landscape:justify-end'}`}>
         <ChapterCopy chapter={chapter} titleId={titleId} large />
       </div>
     </>

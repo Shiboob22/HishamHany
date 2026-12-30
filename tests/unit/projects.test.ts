@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { projects, getProject, getAdjacent, getRelated, categories } from '@/lib/projects'
+import { projects, gridProjects, getProject, getAdjacent, getRelated, categories } from '@/lib/projects'
 
 describe('projects registry', () => {
   it('has a unique, non-empty slug for every project', () => {
@@ -32,6 +32,19 @@ describe('projects registry', () => {
     const last = projects[projects.length - 1].slug
     expect(getAdjacent(first)?.prev.slug).toBe(last)
     expect(getAdjacent(last)?.next.slug).toBe(first)
+  })
+})
+
+describe('portfolio grid', () => {
+  it('lists the curated 12, with every category filled', () => {
+    expect(gridProjects).toHaveLength(12)
+    for (const c of categories.slice(1)) expect(gridProjects.some((p) => p.category === c), c).toBe(true)
+  })
+
+  it('keeps archived projects resolvable, so their /work pages still build', () => {
+    const archived = projects.filter((p) => p.archived)
+    expect(archived).toHaveLength(7)
+    for (const p of archived) expect(getProject(p.slug)).toBe(p)
   })
 })
 
