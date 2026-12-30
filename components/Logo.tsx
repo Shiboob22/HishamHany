@@ -53,6 +53,9 @@ const SUBMARK = [
 ]
 
 export default function Logo({ className = '', size = 48, variant = 'mark', showSubmark = true, glyphClassName }: LogoProps) {
+  // The mark's crossbar is a 3.4-unit hairline on a 780-unit canvas: under 64px
+  // it falls below a fifth of a pixel and vanishes. A stroke brings it to ~0.7px.
+  const hairline = typeof size === 'number' && size < 64 ? 0.7 * (780 / size) - 3.41 : undefined
   const width = typeof size === 'number' ? `${size}px` : size
   // mark: tight crop around compact monogram (SVG-01/02 canvas bounds)
   // full: full lockup from monogram top through PHOTOGRAPHY baseline (or HISHAM HANY baseline when showSubmark=false)
@@ -71,7 +74,7 @@ export default function Logo({ className = '', size = 48, variant = 'mark', show
       aria-label="Hisham Hany"
     >
       {variant === 'mark' ? (
-        <path d={COMPACT_MONOGRAM} />
+        <path d={COMPACT_MONOGRAM} stroke={hairline ? 'currentColor' : undefined} strokeWidth={hairline} />
       ) : (
         <>
           <path d={MONOGRAM} />

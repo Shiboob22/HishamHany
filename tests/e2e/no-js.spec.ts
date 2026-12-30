@@ -13,7 +13,7 @@ test.describe('Home without JavaScript', () => {
     // The intro only exists when the inline bootstrap runs.
     await expect(page.locator('.intro-overlay')).toBeHidden()
 
-    const hero = page.locator('#hero-section img')
+    const hero = page.locator('#hero-section img').first()
     await expect(hero).toBeVisible()
     await expect.poll(() => hero.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0), { timeout: 15_000 }).toBe(true)
 

@@ -77,12 +77,13 @@ export default function ServicesSheet({ frames }: { frames: SheetFrame[] }) {
     const top = root.getBoundingClientRect().top + window.scrollY
     const y = top + ((i + 0.85) / frames.length) * (root.offsetHeight - window.innerHeight)
     const lenis = getLenis()
-    if (lenis) lenis.scrollTo(y)
+    // Immediate: a glide still running at the next Tab would carry the page away from it.
+    if (lenis) lenis.scrollTo(y, { immediate: true })
     else window.scrollTo(0, y)
   }
 
   return (
-    <section ref={rootRef} aria-label="Productions" className="productions px-6 md:px-12">
+    <section ref={rootRef} aria-label="Productions" className="productions px-gutter">
       <div className="productions-stage">
         <div className="productions-box">
           <ul className="productions-row">

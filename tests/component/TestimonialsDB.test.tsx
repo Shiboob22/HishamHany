@@ -20,7 +20,7 @@ function quotes(n: number): Testimonial[] {
 }
 
 // A single quote set at display size reads thinner than no section at all, so
-// "Client Voices" only appears once there is a real chorus of external clients.
+// The section only appears once there is a real chorus of external clients.
 describe('TestimonialsDB', () => {
   it('renders nothing with a single testimonial', () => {
     const { container } = render(<TestimonialsDB initialData={quotes(1)} />)
@@ -34,7 +34,7 @@ describe('TestimonialsDB', () => {
 
   it('renders the section once there are three', () => {
     render(<TestimonialsDB initialData={quotes(3)} />)
-    expect(screen.getByText(/Client Voices/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'What they say' })).toBeInTheDocument()
     expect(screen.getByText('Client 3')).toBeInTheDocument()
   })
 })

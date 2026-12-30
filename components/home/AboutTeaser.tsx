@@ -32,13 +32,10 @@ export default function AboutTeaser() {
         </div>
 
         <div className="md:col-span-5 md:col-start-7">
-          <p className="eyebrow mb-5">
-            The Photographer
-          </p>
-          <h2 className="font-serif text-display-sm text-fg" style={{ fontWeight: 300 }}>
+          <h2 className="normal-case font-serif text-display-sm text-fg">
             Commercial precision,
             <br />
-            <em className="text-accent italic">cinematic</em> atmosphere.
+            cinematic atmosphere.
           </h2>
           <p className="font-sans text-body-sm text-muted mt-8 max-w-measure">
             Six years producing high-impact imagery for brands, media organizations,
@@ -48,7 +45,7 @@ export default function AboutTeaser() {
           <Link
             href="/about"
             data-cursor="About"
-            className="magnetic-btn mt-10 inline-flex items-center gap-3 font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300 group"
+            className="magnetic-btn tap-line mt-10 inline-flex items-center gap-3 font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300 group"
           >
             The full story
             <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>

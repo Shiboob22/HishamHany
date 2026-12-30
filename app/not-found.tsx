@@ -1,6 +1,9 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import SiteChrome from '@/components/SiteChrome'
 import SkipLink from '@/components/SkipLink'
+
+export const metadata: Metadata = { title: 'Page not found — Hisham Hany' }
 
 /**
  * 404 in the editorial voice — the number as a Bodoni display object, one
@@ -13,7 +16,7 @@ export default function NotFound() {
     <>
       <SkipLink />
       <SiteChrome>
-        <main id="main" tabIndex={-1} className="min-h-screen bg-bg text-fg flex items-center px-6 md:px-12">
+        <main id="main" tabIndex={-1} className="min-h-screen bg-bg text-fg flex items-center px-gutter">
           <div>
             <p className="eyebrow mb-6">Out of frame</p>
             {/* The viewfinder hunts for focus on a frame that isn't there. */}
@@ -38,13 +41,13 @@ export default function NotFound() {
               </Link>
               <Link
                 href="/"
-                className="link-underline font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300"
+                className="tap-line link-underline font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300"
               >
                 Back to the start →
               </Link>
               <Link
                 href="/contact"
-                className="link-underline font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300"
+                className="tap-line link-underline font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300"
               >
                 Start a project →
               </Link>

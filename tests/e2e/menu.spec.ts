@@ -27,6 +27,24 @@ test.describe('Menu', () => {
     await expect(page.locator('main')).not.toHaveAttribute('inert', '')
   })
 
+  // The old close animation used to finish after the reopen and hide the menu
+  // while the page behind it stayed inert.
+  test('stays visible when reopened while it is still closing', async ({ page }) => {
+    await page.goto('/about')
+    await page.getByRole('button', { name: 'Open menu' }).click({ timeout: 30_000 })
+    const dialog = page.getByRole('dialog', { name: 'Menu' })
+    await expect(dialog.getByRole('link', { name: /01\s*Home/i })).toBeFocused()
+    await page.evaluate(async () => {
+      const toggle = document.querySelector<HTMLElement>('button[aria-expanded]')!
+      toggle.click()
+      await new Promise((r) => setTimeout(r, 120))
+      toggle.click()
+    })
+    await page.waitForTimeout(700) // past the end of the close animation
+    await expect(dialog).toBeVisible()
+    await expect(dialog).toHaveCSS('opacity', '1')
+  })
+
   test('menu links navigate straight away', async ({ page }) => {
     await page.goto('/about')
     await page.getByRole('button', { name: 'Open menu' }).click({ timeout: 30_000 })

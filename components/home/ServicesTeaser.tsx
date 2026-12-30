@@ -9,7 +9,8 @@ import { services } from '@/lib/services'
 import { getProject } from '@/lib/projects'
 import { DUR, MQ, gsapEase, registerMotion } from '@/lib/motion'
 
-const PRODUCTIONS = services.map(({ num, title, eyebrow, coverProject }) => ({
+const PRODUCTIONS = services.map(({ slug, num, title, eyebrow, coverProject }) => ({
+  slug,
   num,
   title,
   note: eyebrow,
@@ -97,20 +98,13 @@ export default function ServicesTeaser() {
 
   return (
     <section id="services" className="section-pad section-rule">
-      <div className="mb-16 max-w-5xl">
-        <p className="eyebrow mb-5">
-          Productions
-        </p>
-        <h2 className="font-serif text-display-sm text-fg" style={{ fontWeight: 300 }}>
-          What I <em className="text-accent italic">produce</em>
-        </h2>
-      </div>
+      <h2 className="mb-stack normal-case font-serif text-display text-fg">What I produce</h2>
 
       <div ref={revealRef} className="group/list relative">
-        {PRODUCTIONS.map(({ num, title, note }, i) => (
+        {PRODUCTIONS.map(({ slug, num, title, note }, i) => (
           <Link
             key={num}
-            href="/services"
+            href={`/services#${slug}`}
             data-cursor="Services"
             onPointerEnter={() => activate.current(i)}
             className="service-line group flex items-baseline gap-6 md:gap-10 py-6 border-t border-line last:border-b"
@@ -147,7 +141,7 @@ export default function ServicesTeaser() {
       <Link
         href="/services"
         data-cursor="View"
-        className="magnetic-btn mt-12 inline-flex items-center gap-3 font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300 group"
+        className="magnetic-btn tap-line mt-12 inline-flex items-center gap-3 font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300 group"
       >
         Process, deliverables &amp; investment
         <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>

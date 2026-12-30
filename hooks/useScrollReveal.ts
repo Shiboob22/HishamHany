@@ -17,6 +17,8 @@ interface RevealOptions {
   duration?: number
   /** Extra delay before the reveal starts (s). */
   delay?: number
+  /** False shows the element at once, no reveal. */
+  enabled?: boolean
 }
 
 /**
@@ -31,12 +33,12 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>(
   options: RevealOptions = {}
 ) {
   const ref = useRef<T>(null)
-  const { stagger, distance = MOTION.revealDistance, duration = MOTION.dur.reveal, delay = 0 } =
+  const { stagger, distance = MOTION.revealDistance, duration = MOTION.dur.reveal, delay = 0, enabled = true } =
     options
 
   useEffect(() => {
     const el = ref.current
-    if (!el) return
+    if (!el || !enabled) return
 
     const targets = stagger
       ? Array.from(el.querySelectorAll<HTMLElement>(stagger))
@@ -66,7 +68,7 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>(
     }, el)
 
     return () => ctx.revert()
-  }, [stagger, distance, duration, delay])
+  }, [stagger, distance, duration, delay, enabled])
 
   return ref
 }

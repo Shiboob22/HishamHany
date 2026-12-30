@@ -1,7 +1,7 @@
-import { test, expect, type Page, type Locator } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 
 // The hero recedes as chapter 1 rises over it (useChapterScroll drives the
-// hero's .scene-recede layer). The global config runs reducedMotion:
+// hero's .hero-recede media). The global config runs reducedMotion:
 // 'reduce', where nothing recedes — that case rides the default context.
 
 async function loadHome(page: Page) {
@@ -19,12 +19,11 @@ async function wheelScroll(page: Page, ticks: number, delta = 800) {
   await page.waitForTimeout(1200)
 }
 
-/** First cell of the computed transform matrix — scale·cos(rotation), <1 when receded. */
-async function matrixA(locator: Locator) {
-  return locator.evaluate((el: Element) => {
-    const t = getComputedStyle(el).transform
-    if (t === 'none') return 1
-    return parseFloat(t.replace('matrix(', '').split(',')[0])
+/** The hero's media groups recede through the standalone `scale` property. */
+async function heroScale(page: Page) {
+  return page.locator('.hero-recede').first().evaluate((el: Element) => {
+    const s = getComputedStyle(el).scale
+    return s === 'none' ? 1 : parseFloat(s)
   })
 }
 
@@ -40,17 +39,15 @@ test.describe('stacked seams', () => {
 
   test('hero recedes beneath the first chapter', async ({ page }) => {
     await loadHome(page)
-    const stage = page.locator('[data-stacked-seam="hero"]')
     await wheelScroll(page, 8)
-    expect(await matrixA(stage)).toBeLessThan(0.95)
+    expect(await heroScale(page)).toBeLessThan(0.95)
   })
 
   test('hero holds unscaled until the reader scrolls', async ({ page }) => {
     await loadHome(page)
     await page.waitForTimeout(1200)
-    const stage = page.locator('[data-stacked-seam="hero"]')
     expect(await page.evaluate(() => window.scrollY)).toBe(0)
-    expect(await matrixA(stage)).toBeGreaterThan(0.999)
+    expect(await heroScale(page)).toBeGreaterThan(0.999)
   })
 
   test('marquee dims and shrinks without rotating', async ({ page }) => {
@@ -70,11 +67,10 @@ test.describe('stacked seams', () => {
 
 test.describe('stacked seams — reduced motion', () => {
   // Default context: reducedMotion 'reduce'. The seam must not register.
-  test('hero stage never transforms', async ({ page }) => {
+  test('hero never recedes', async ({ page }) => {
     await loadHome(page)
-    const stage = page.locator('[data-stacked-seam="hero"]')
     await page.evaluate(() => window.scrollTo(0, window.innerHeight * 5))
     await page.waitForTimeout(800)
-    expect(await matrixA(stage)).toBe(1)
+    expect(await heroScale(page)).toBe(1)
   })
 })

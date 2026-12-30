@@ -32,6 +32,12 @@
   --ink:    rgb(var(--ink-rgb));
   --paper:  rgb(var(--paper-rgb));
 
+  /* The page's side margin (px-gutter). The vw part holds it back when the
+     reader enlarges the browser's text. 48px from 768px (below). */
+  --gutter: min(1.5rem, 6.25vw);
+  /* Between stacked text links, and what .tap-line reaches half of. */
+  --tap-gap: 1rem;
+
   /* Legacy aliases — let any remaining inline var(--bone)/var(--ember) reads
      keep working while pointing at the new semantic roles. */
   --bone:   rgb(var(--fg-rgb));
@@ -75,7 +81,6 @@
   --z-menu: 9989;             /* fullscreen menu overlay */
   --z-header: 9990;
   --z-progress: 9991;         /* scroll bar + chapter readout */
-  --z-popover-backdrop: 9992; /* settings panel click-away */
   --z-popover: 9993;          /* settings panel */
   --z-wipe: 9995;             /* route shutter */
   --z-modal: 9996;            /* lightboxes */
@@ -85,9 +90,12 @@
   --z-grain: 10000;           /* film grain, pointer-events: none */
   --z-skip: 10001;            /* skip link always wins */
 }
+@media (min-width: 768px) { :root { --gutter: min(3rem, 6.25vw); } }
+@media (pointer: coarse) { :root { --tap-gap: 1.8rem; } }
 
 /* Dark theme — invert the reactive roles; constants stay put. */
 [data-theme="dark"] {
+  color-scheme: dark;
   /* Ultramarine reads as black on ink — lift it for dark ground. */
   --accent-rgb: 122 119 255;
   --bg-rgb:    var(--ink-rgb);
@@ -149,7 +157,15 @@ body {
 /* ─── Selection ─────────────────────────────────────────── */
 ::selection {
   background: var(--accent);
-  color: var(--paper);
+  color: var(--bg);
+}
+
+/* ─── Browser-filled fields ─────────────────────────────── */
+/* The browser's own pale blue can only be covered, not recoloured. */
+input:autofill {
+  -webkit-text-fill-color: var(--fg);
+  caret-color: var(--fg);
+  box-shadow: inset 0 0 0 6rem var(--bg);
 }
 
 /* ─── Keyboard focus ────────────────────────────────────────
@@ -160,6 +176,9 @@ body {
   outline-offset: 3px;
   border-radius: 1px;
 }
+
+/* Tabbing to a control stops it below the fixed header, not under it. */
+:where(a, button, input, select, textarea) { scroll-margin-top: 5rem; }
 
 /* ─── Lenis smooth scroll ───────────────────────────────── */
 html.lenis, html.lenis body {
@@ -332,6 +351,18 @@ h1, h2, h3 {
     transform: translate(-50%, -50%);
   }
 
+  /* The same for text links that stand in lists, where fixed boxes would steal
+     each other's taps: reaches half of the gap between them (gap-y-tap), which
+     grows for fingers so the target is 44px on any touch screen. */
+  .tap-line {
+    position: relative;
+  }
+  .tap-line::after {
+    content: '';
+    position: absolute;
+    inset: calc(var(--tap-gap) / -2) -0.5rem;
+  }
+
   /* Magnetic pull is driven by GSAP (hooks/useMagnetic.ts), which already
      eases x/y — no CSS transform transition here, or the motion eases twice. */
   .magnetic-btn {
@@ -351,12 +382,12 @@ h1, h2, h3 {
 
 /* ─── Section spacing ────────────────────────────────────── */
 .section-pad {
-  padding: 10vw 6vw;
+  padding: 10vw theme('spacing.gutter');
 }
 
 @media (max-width: 768px) {
   .section-pad {
-    padding: 20vw 6vw;
+    padding-block: 20vw;
   }
 }
 
@@ -468,8 +499,21 @@ h1, h2, h3 {
 html[data-vt]::view-transition-old(root) { animation: vt-fade-out var(--dur-medium) var(--ease-premium) both; }
 html[data-vt]::view-transition-new(root) { animation: vt-fade-in var(--dur-medium) var(--ease-premium) both; }
 html[data-vt]::view-transition-group(*) { animation-duration: var(--dur-medium); }
+/* Pixels that don't change must not dip mid-fade. */
+html[data-vt]::view-transition-old(root),
+html[data-vt]::view-transition-new(root) { mix-blend-mode: plus-lighter; }
 @keyframes vt-fade-out { to { opacity: 0; } }
 @keyframes vt-fade-in { from { opacity: 0; } }
+/* Panels and messages that answer an action. */
+.fade-in { animation: vt-fade-in var(--dur-fast) var(--ease-premium); }
+
+/* ─── Portfolio filter (View Transitions) ───────────────────
+   Strip and grid crop the same photo differently: fill the moving frame.
+   The rail underneath keeps taking clicks. */
+html[data-vt='filter']::view-transition { pointer-events: none; }
+html[data-vt='filter']::view-transition-group(*) { overflow: clip; }
+html[data-vt='filter']::view-transition-old(*),
+html[data-vt='filter']::view-transition-new(*) { height: 100%; object-fit: cover; }
 
 /* Hover or focus closes the viewfinder brackets on a frame. */
 .sheet-marks {
@@ -637,7 +681,6 @@ html[data-vt]::view-transition-group(*) { animation-duration: var(--dur-medium);
   color: var(--paper);
   isolation: isolate;            /* contain the spotlight blend */
 }
-.dark-section ::selection { background: var(--accent); color: var(--paper); }
 
 /* Accent spotlight that follows the cursor over dark sections. Position is
    driven by --mx/--my (px) set on the element from JS; opacity by --spot. */
@@ -681,7 +724,10 @@ html[data-vt]::view-transition-group(*) { animation-duration: var(--dur-medium);
     transform: translateX(calc(var(--x, calc(var(--i) * (100cqw + 0.75rem) / 5)) - var(--side)));
     clip-path: inset(0 var(--side));
   }
-  .productions-link:focus-visible { outline-offset: -3px; }
+  /* The photo would cover an inset outline, so the frame is drawn above it. */
+  .productions-link { position: relative; }
+  .productions-link:focus-visible { outline: none; }
+  .productions-link:focus-visible::after { content: ''; position: absolute; inset: 0 var(--side) var(--cap); outline: 2px solid var(--accent); outline-offset: -2px; box-shadow: inset 0 0 0 4px var(--bg); }
   .productions-img { transform: scale(calc(1.08 - 0.08 * var(--open, 1))); }
   .productions-caption { flex-direction: column; row-gap: 0.25rem; height: var(--cap); padding-left: var(--side); white-space: nowrap; }
   .productions-name { letter-spacing: 0.08em; opacity: var(--open, 1); }
@@ -765,12 +811,13 @@ html[data-vt]::view-transition-group(*) { animation-duration: var(--dur-medium);
 /* ─── 20 · Fill-sweep button (pair with useMagnetic) ─── */
 .btn-fill { position: relative; overflow: hidden; isolation: isolate; transition: color var(--dur-fast) var(--ease-premium); }
 .btn-fill::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--accent); transform: translateY(101%); transition: transform var(--dur-medium) var(--ease-premium); }
-.btn-fill:hover, .btn-fill:focus-visible { color: var(--paper); }
+/* --bg, not paper: on the dark theme's lighter violet, paper misses AA contrast. */
+.btn-fill:hover, .btn-fill:focus-visible { color: var(--bg); }
 .btn-fill:hover::before, .btn-fill:focus-visible::before { transform: translateY(0); }
 
 /* Submit-state choreography: the fill holds down (as if hovered) and the
    label breathes, so a pending request reads as engaged, not frozen. */
-.btn-fill.is-sending { color: var(--paper); }
+.btn-fill.is-sending { color: var(--bg); }
 .btn-fill.is-sending::before { transform: translateY(0); }
 .btn-fill.is-sending .btn-fill__label { animation: btn-sending-pulse 1.4s ease-in-out infinite; }
 @keyframes btn-sending-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
@@ -815,7 +862,8 @@ html[data-vt]::view-transition-group(*) { animation-duration: var(--dur-medium);
    sits on a page that opens on the hero. */
 .stage-scope,
 .stage-vars,
-html:not([data-js]) .site-header:has(~ main [data-scene="hero"]) {
+html:not([data-js]) .site-header:has(~ main [data-scene="hero"]),
+html:not([data-js]):has(.cover-hold) .site-header {
   --bg-rgb:     var(--ink-rgb);
   --fg-rgb:     var(--paper-rgb);
   --muted-rgb:  170 164 152;
@@ -834,6 +882,14 @@ html:not([data-js]) .site-header:has(~ main [data-scene="hero"]) {
   background-color: var(--ink);
   color: var(--paper);
 }
+/* A case study opens on a photograph, not ink: the header's quiet links need
+   the full-strength role to read over it. */
+html:has(.cover-hold) .site-header.stage-vars,
+html:not([data-js]):has(.cover-hold) .site-header { --muted-rgb: var(--fg-rgb); }
+/* The same at the top of home, where the header has no surface of its own yet. */
+.site-header.stage-vars:not([data-scrolled]) { --muted-rgb: var(--fg-rgb); }
+/* Without JS the header can't change roles past the cover, so it stays on it. */
+html:not([data-js]):has(.cover-hold) .site-header { position: absolute; }
 
 /* The header waits for JS to fade it in (Navigation.tsx) — only when JS has
    proven it runs; the bootstrap's failsafe drops data-js if React never
@@ -909,6 +965,37 @@ html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .hero-med
 html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .hero-fade { opacity: 0; }
 html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .site-header { opacity: 0; pointer-events: none; }
 
+/* The opening copy. In a wide, short window the carved frieze rises to meet the
+   small text, so there the copy comes in front of it, tightens, and brings its
+   own shade. */
+.hero-copy { padding-top: max(7.5rem, 16svh); }
+.hero-role { margin-top: 1.5rem; letter-spacing: normal; line-height: 1.6; }
+.hero-jump { margin-top: 2.5rem; }
+/* The narrowest phones: the links reach past the photo's own shade, onto the chandelier. */
+@media (max-width: 359px) {
+  .hero-copy {
+    padding-bottom: 4rem;
+    background: linear-gradient(to bottom, transparent 30%, rgb(var(--ink-rgb) / 0.45) 60%, rgb(var(--ink-rgb) / 0.45) 82%, transparent);
+  }
+}
+@media (max-height: 860px) and (min-aspect-ratio: 3/2) {
+  .hero-stage .hero-copy {
+    z-index: 35;
+    padding-top: max(5.5rem, 13svh);
+    /* Full height, so the shade fades out inside the box, not at its edge. */
+    min-height: 100%;
+    background: radial-gradient(ellipse 34rem 42% at 6rem 58%, rgb(var(--ink-rgb) / 0.78) 0%, rgb(var(--ink-rgb) / 0.6) 45%, rgb(var(--ink-rgb) / 0) 100%);
+  }
+  .hero-stage .hero-jump { margin-top: 1.5rem; }
+}
+
+/* A phone on its side: the whole opening, links included, on one screen. */
+@screen short {
+  .hero-stage { min-height: 20rem; }
+  .hero-stage .hero-copy { padding-top: 4.5rem; }
+  .hero-stage .hero-line { font-size: 15svh; }
+}
+
 /* The scroll cue: a dot falls down a hairline, on the drift curve. */
 .hero-cue-dot { animation: hero-cue 2.2s var(--ease-drift) infinite; }
 @keyframes hero-cue {
@@ -944,8 +1031,8 @@ html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .site-hea
 
 /* A whole scene is one link: the title's anchor stretches over the stage. */
 .stretched-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
-.chapter-stage:has(.stretched-link:focus-visible) {
-  outline: 1px solid rgb(var(--paper-rgb) / 0.6);
+.chapter-stage .stretched-link:focus-visible::after {
+  outline: 2px solid var(--paper);
   outline-offset: -12px;
 }
 .chapter-stage .stretched-link:focus-visible { outline: none; }
@@ -1136,9 +1223,9 @@ html:not([data-js]) .cover-media { clip-path: none !important; transform: none !
    mark LENS.openAt of the pass (asserted by tests/unit/lens.test.ts). About is
    closed until useLensScroll opens it. */
 @media (prefers-reduced-motion: no-preference) and (min-height: 500px) {
-  html[data-js] .lens { display: block; height: 320lvh; }
+  html[data-js] .lens { display: block; height: 260lvh; }
   html[data-js] .lens-stage { display: block; position: sticky; top: 0; height: 100lvh; overflow: hidden; background: var(--ink); }
-  html[data-js] .lens-mark { position: absolute; inset: 198lvh 0 0; }
+  html[data-js] .lens-mark { position: absolute; inset: 144lvh 0 0; }
   html[data-js] .lens-stage > * { position: absolute; inset: 0; padding-bottom: calc(100lvh - 100svh); }
   html[data-js] .lens-quote { display: grid; align-items: center; z-index: 3; background: none; pointer-events: none; }
   html[data-js] .lens-optics { z-index: 0; padding: 0; background: none; }
@@ -1163,4 +1250,31 @@ html:not([data-js]) .cover-media { clip-path: none !important; transform: none !
   html[data-js] .lens-about > div { gap: 1.5rem; }
   html[data-js] .lens-about h2 + p { margin-top: 1rem; }
   html[data-js] .lens-about h2 ~ a { margin-top: 1.25rem; }
+}
+
+/* ─── Print ─────────────────────────────────────────────────────────────────
+   The static page (app/layout.tsx drops data-js), dark on white, with the
+   scroll-driven and pointer-driven chrome gone and every reveal finished. */
+@media print {
+  @page { margin: 12mm; }
+  /* Always the light theme, or "print backgrounds" puts ink on ink. */
+  :root { color-scheme: light !important; --bg-rgb: var(--paper-rgb) !important; --fg-rgb: var(--ink-rgb) !important; --muted-rgb: 96 88 76 !important; }
+  .site-header, .skip-link, .scroll-progress-track, .scene-dim, .featured-strip, .workflow-held,
+  .z-preview, .z-cursor-ring, .z-cursor, .grain::after { display: none !important; }
+  body, body * { color: var(--ink) !important; animation: none !important; transition: none !important; }
+  html, body, .stage-scope, .lens-optics { background: none !important; }
+  body :is([style*='opacity'], [style*='transform'], [style*='clip-path']) { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  .client-logo { filter: brightness(0) !important; }
+  .workflow-step p { display: block !important; }
+  .pin-spacer { height: auto !important; padding: 0 !important; }
+  .pin-spacer > * { position: static !important; }
+  figure, img, h1, h2, h3, dl { break-inside: avoid; }
+  /* Scenes take their own height; a full-bleed photo prints above its text. */
+  .chapter { break-inside: avoid; }
+  .chapter-stage, .chapter-stage > *, .chapter-stage > * > * { min-height: 0 !important; }
+  .chapter-plate[data-composition='bleed'] { position: relative; aspect-ratio: var(--bleed-ratio); }
+  .bleed-scrim { display: none !important; }
+  /* Text that sits on a photograph keeps the photograph, its shade and its colour. */
+  .cover-stage, .hero-stage { print-color-adjust: exact; min-height: 0 !important; height: 60vh !important; }
+  .cover-stage *, .hero-stage * { color: var(--paper) !important; }
 }

@@ -25,7 +25,8 @@ export interface ChapterData {
   category: Category
   /** "Client" for a named client; "Commission" when the work had none. */
   creditLabel: 'Client' | 'Commission'
-  credit: string
+  /** Absent when the title or subtitle already says it. */
+  credit?: string
   year: string
   image: { src: string; w: number; h: number; alt: string }
   composition: Composition
@@ -118,6 +119,8 @@ export function getChapters(): ChapterData[] {
     if (!project) throw new Error(`lib/chapters: unknown project slug "${entry.slug}"`)
     const src = entry.cover ?? project.image
     const [{ w, h }] = withDimensions([src])
+    const credit = entry.commission ?? project.client
+    const heading = `${project.title} ${project.subtitle ?? ''}`.toLowerCase()
     const composition = entry.composition ?? deriveComposition(w, h)
     return {
       slug: project.slug,
@@ -128,7 +131,7 @@ export function getChapters(): ChapterData[] {
       subtitle: project.subtitle,
       category: project.category,
       creditLabel: entry.commission ? 'Commission' : 'Client',
-      credit: entry.commission ?? project.client,
+      credit: heading.includes(credit.toLowerCase()) ? undefined : credit,
       year: project.year,
       image: { src, w, h, alt: entry.alt },
       composition,

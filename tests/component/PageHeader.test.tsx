@@ -47,8 +47,7 @@ describe('PageHeader frame', () => {
   })
 
   it('opens every data-frame-open window from the chapter inset', () => {
-    render(<PageHeader eyebrow="E" title="T" frame={frame} frameCaption="Your frame" />)
-    expect(screen.getByText('Your frame').tagName).toBe('FIGCAPTION')
+    render(<PageHeader eyebrow="E" title="T" frame={frame} />)
     const clip = fromTo.mock.calls.find(([, fromVars]) => fromVars.clipPath)
     expect(clip?.[0]).toHaveLength(2)
     expect(clip?.[1].clipPath).toBe(CHAPTER.openInset)

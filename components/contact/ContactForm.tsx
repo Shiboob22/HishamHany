@@ -72,8 +72,10 @@ export default function ContactForm() {
   // the marks in place and skips the blink.
   useEffect(() => {
     if (!sent) return
-    successRef.current?.focus()
     const box = sentRef.current
+    // The page just got shorter: focus alone can leave the message under the header.
+    successRef.current?.focus({ preventScroll: true })
+    box?.scrollIntoView({ block: 'center' })
     if (!box || prefersReducedMotion()) return
     const ease = gsapEase()
     const peak = DUR.micro / 3
@@ -178,6 +180,7 @@ export default function ContactForm() {
           value={form.project}
           onChange={(v) => setForm((f) => ({ ...f, project: v }))}
           placeholder="Fashion Campaign, Editorial..."
+          className="md:col-span-2"
         />
         <InputField
           label="Usage"
@@ -219,21 +222,21 @@ export default function ContactForm() {
             rows={5}
             aria-invalid={problems.message ? true : undefined}
             aria-describedby={problems.message ? `${FIELD_ID.message}-problem` : undefined}
-            className={`w-full bg-transparent border outline-none text-fg font-sans text-base md:text-body-sm px-5 py-4 resize-none transition-colors duration-300 placeholder:text-muted ${
+            className={`w-full bg-transparent border outline-none text-fg font-sans text-base md:[@media(pointer:fine)]:text-body-sm px-5 py-4 resize-none transition-colors duration-300 placeholder:text-muted ${
               problems.message ? 'border-danger' : 'border-line-control focus:border-accent/60'
             }`}
             placeholder="Describe your project, timeline, and vision..."
             required
           />
           {problems.message && (
-            <p id={`${FIELD_ID.message}-problem`} className="mt-2 font-sans text-label-sm text-danger">
+            <p id={`${FIELD_ID.message}-problem`} className="fade-in mt-2 font-sans text-label-sm text-danger">
               {problems.message}
             </p>
           )}
         </div>
 
         {error && (
-          <div role="alert" className="md:col-span-2">
+          <div role="alert" className="fade-in md:col-span-2">
             <p className="font-sans text-label-sm text-danger">{error}</p>
             {undelivered && (
               <p className="eyebrow mt-4 flex flex-wrap gap-6">
@@ -313,6 +316,7 @@ function InputField({
   placeholder,
   options,
   emptyLabel = 'Select',
+  className = '',
 }: {
   /** When set, renders a native <select> with these choices instead of a text input. */
   options?: { value: string; label: string }[]
@@ -330,10 +334,11 @@ function InputField({
   type?: string
   required?: boolean
   placeholder?: string
+  className?: string
 }) {
   const id = idProp ?? `contact-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`
   return (
-    <div className="group">
+    <div className={`group ${className}`}>
       <label
         htmlFor={id}
         className="block eyebrow mb-3 transition-colors duration-300 group-focus-within:text-accent"
@@ -346,7 +351,7 @@ function InputField({
             id={id}
             value={value}
             onChange={(e) => onChange(e.target.value)}
-            className="w-full bg-transparent border-b border-line-control outline-none text-fg font-sans text-base md:text-body-sm py-3 transition-colors duration-300"
+            className="h-12 w-full bg-transparent border-b border-line-control outline-none text-fg font-sans text-base md:[@media(pointer:fine)]:text-body-sm py-3 transition-colors duration-300"
           >
             <option value="" className="bg-bg">{emptyLabel}</option>
             {options.map((o) => (
@@ -368,7 +373,7 @@ function InputField({
           aria-invalid={problem ? true : undefined}
           aria-describedby={problem ? `${id}-problem` : undefined}
           // 16px on phones so iOS Safari doesn't zoom the page on focus.
-          className={`w-full bg-transparent border-b outline-none text-fg font-sans text-base md:text-body-sm py-3 transition-colors duration-300 placeholder:text-muted ${
+          className={`h-12 w-full bg-transparent border-b outline-none text-fg font-sans text-base md:[@media(pointer:fine)]:text-body-sm py-3 transition-colors duration-300 placeholder:text-muted ${
             problem ? 'border-danger' : 'border-line-control'
           }`}
         />
@@ -379,7 +384,7 @@ function InputField({
         />
       </div>
       {problem && (
-        <p id={`${id}-problem`} className="mt-2 font-sans text-label-sm text-danger">
+        <p id={`${id}-problem`} className="fade-in mt-2 font-sans text-label-sm text-danger">
           {problem}
         </p>
       )}

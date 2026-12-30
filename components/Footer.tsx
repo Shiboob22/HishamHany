@@ -23,7 +23,7 @@ export default function Footer() {
         {/* Identity */}
         <div className="md:col-span-5">
           <Logo size={36} className="text-fg/80" />
-          <p className="font-sans text-label-sm uppercase text-muted mt-5 max-w-measure-narrow leading-relaxed">
+          <p className="font-sans text-label-sm uppercase text-muted mt-5 max-w-measure-narrow text-balance leading-relaxed">
             {SITE.title}
           </p>
           <p className="font-sans text-label-sm uppercase text-muted mt-3">
@@ -34,12 +34,12 @@ export default function Footer() {
         {/* Site map */}
         <nav className="md:col-span-3" aria-label="Footer">
           <p className="eyebrow mb-4">Index</p>
-          <ul className="space-y-2">
+          <ul className="space-y-tap">
             {NAV.map(({ label, href }) => (
               <li key={href}>
                 <Link
                   href={href}
-                  className="link-underline font-sans text-label-sm uppercase text-muted hover:text-fg transition-colors duration-300"
+                  className="tap-line link-underline font-sans text-label-sm uppercase text-muted hover:text-fg transition-colors duration-300"
                 >
                   {label}
                 </Link>
@@ -53,17 +53,17 @@ export default function Footer() {
           <p className="eyebrow mb-4">Direct</p>
           <a
             href={`mailto:${SITE.email}`}
-            className="link-underline font-sans text-body-sm text-fg/85 hover:text-fg transition-colors duration-300 break-all"
+            className="tap-line link-underline font-sans text-body-sm text-fg/85 hover:text-fg transition-colors duration-300 break-all"
           >
             {SITE.email}
           </a>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2 mt-4">
+          <ul className="flex flex-wrap gap-x-5 gap-y-tap mt-tap">
             {SOCIAL_LINKS.map(({ label, href, external }) => (
               <li key={label}>
                 <a
                   href={href}
                   {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="link-underline font-sans text-label-sm uppercase text-muted hover:text-fg transition-colors duration-300"
+                  className="tap-line link-underline font-sans text-label-sm uppercase text-muted hover:text-fg transition-colors duration-300"
                 >
                   {label}
                 </a>

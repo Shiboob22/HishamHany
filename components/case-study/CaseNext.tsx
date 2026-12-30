@@ -56,8 +56,8 @@ export default function CaseNext({
   return (
     <>
       {related.length > 0 && (
-        <section className="px-6 md:px-12 py-section-sm section-rule">
-          <p className="eyebrow mb-12">Related Projects</p>
+        <section className="px-gutter py-section-sm section-rule">
+          <h2 className="eyebrow mb-12">Related Projects</h2>
           <div ref={revealRef} className="grid md:grid-cols-3 items-start gap-8 md:gap-12">
             {related.map((p) => (
               <RelatedCard key={p.slug} project={p} />
@@ -68,11 +68,11 @@ export default function CaseNext({
 
       {/* Commission — the direct route from this work to a project like it. */}
       {category && (
-        <section className="px-6 md:px-12 py-stack section-rule flex flex-wrap items-baseline justify-between gap-4">
-          <p className="eyebrow">Commission</p>
+        <section className="px-gutter py-stack section-rule flex flex-wrap items-baseline justify-between gap-4">
+          <h2 className="eyebrow">Commission</h2>
           <Link
             href={`/contact?project=${encodeURIComponent(category)}`}
-            className="link-underline font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300"
+            className="tap-line link-underline font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300"
           >
             Commission {/^[aeiou]/i.test(category) ? 'an' : 'a'} {category.toLowerCase()} production →
           </Link>
@@ -98,10 +98,11 @@ export default function CaseNext({
           />
           <div className="absolute inset-0 bg-bg/60 group-hover:bg-bg/45 transition-colors duration-swift" />
         </div>
-        <div className="relative px-6 md:px-12 py-stack-lg md:py-32 text-center">
+        <div className="relative px-gutter py-stack-lg md:py-32 text-center">
           <p className="eyebrow mb-6">Next Project</p>
+          {/* 8.5: ADMINISTRATIVE, the longest word, in ems, as on the cover. */}
           <p
-            className="font-serif uppercase text-fg leading-[0.9] tracking-tight text-[clamp(2.5rem,8vw,7rem)] group-hover:text-accent transition-colors duration-swift"
+            className="font-serif uppercase text-fg leading-[0.9] tracking-tight text-[length:min(clamp(2.5rem,8vw,7rem),calc((100vw-2*var(--gutter))/8.5))] group-hover:text-accent transition-colors duration-swift"
             style={{ fontWeight: 400 }}
           >
             {next.title}

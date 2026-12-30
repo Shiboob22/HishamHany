@@ -1,15 +1,14 @@
-import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import PortfolioClient, { PortfolioArchive } from '@/components/portfolio/PortfolioClient'
 import { projects } from '@/lib/projects'
-import { SITE, portfolioJsonLd } from '@/lib/site'
+import { SITE, portfolioJsonLd, pageMetadata } from '@/lib/site'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: `Fashion & Automotive Photography Portfolio, Cairo | ${SITE.name}`,
   description:
     'The complete record — fashion, automotive, commercial, and editorial photography. Campaigns and case studies by Hisham Hany, Cairo.',
-  alternates: { canonical: '/portfolio' },
-}
+  path: '/portfolio',
+})
 
 /**
  * Portfolio archive. The client component reads ?category= via

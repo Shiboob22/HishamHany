@@ -32,7 +32,7 @@ export default function WorkflowSection() {
 
   return (
     <section className="section-rule">
-      <div ref={pinRef} className="px-6 md:px-12 py-stack-lg md:min-h-screen md:flex md:flex-col md:justify-center">
+      <div ref={pinRef} className="px-gutter py-stack-lg md:min-h-screen md:flex md:flex-col md:justify-center">
         <div className="mb-14 max-w-5xl">
           <p className="eyebrow mb-5">The Client Experience</p>
           <h2 className="font-serif text-display-sm text-fg" style={{ fontWeight: 300 }}>
@@ -49,9 +49,7 @@ export default function WorkflowSection() {
             {workflow.map(({ num, title, body }, i) => (
               <div
                 key={num}
-                className={`workflow-step border-t border-line py-4 transition-opacity duration-swift ${
-                  pinned && i !== active ? 'md:opacity-30' : ''
-                }`}
+                className="workflow-step border-t border-line py-4"
               >
                 <div className="flex items-baseline gap-5">
                   <span className={`font-sans text-label-xs transition-colors duration-300 ${pinned && i === active ? 'text-accent' : 'text-muted'}`}>
@@ -70,7 +68,7 @@ export default function WorkflowSection() {
           </div>
 
           {/* Held panel — the active step, large. Only exists while pinning. */}
-          <div className={`${pinned ? 'hidden md:block' : 'hidden'} md:col-span-6 md:col-start-7 md:sticky md:top-1/3`}>
+          <div className={`workflow-held ${pinned ? 'hidden md:block' : 'hidden'} md:col-span-6 md:col-start-7 md:sticky md:top-1/3`}>
             <p className="font-serif text-accent leading-none" style={{ fontWeight: 300, fontSize: 'clamp(4rem, 8vw, 8rem)' }} aria-hidden="true">
               {current.num}
             </p>

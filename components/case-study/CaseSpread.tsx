@@ -249,7 +249,7 @@ export default function CaseSpread({ images, title, scene }: {
           }
           if (block.kind === 'pair') {
             return (
-              <div key={i} className="px-6 md:px-12 grid md:grid-cols-2 gap-6 md:gap-16 items-start">
+              <div key={i} className="px-gutter grid md:grid-cols-2 gap-6 md:gap-16 items-start">
                 {frame(block.images[0], '(max-width: 768px) 100vw, 50vw')}
                 <div className="md:mt-24">{frame(block.images[1], '(max-width: 768px) 100vw, 50vw')}</div>
               </div>
@@ -265,7 +265,7 @@ export default function CaseSpread({ images, title, scene }: {
             const sizes = '(min-width: 768px) 540px, (min-width: 640px) 312px, 264px'
             const centerSizes = '(min-width: 768px) 105vh, (min-width: 640px) 83vh, 69vh'
             return (
-              <div key={i} className="px-6 md:px-12">
+              <div key={i} className="px-gutter">
                 {/* Three columns at every breakpoint; the centre pins via CSS
                     `position: sticky` while the side stacks scroll past. `svh`
                     keeps the pinned centre inside the phone viewport and
@@ -291,7 +291,7 @@ export default function CaseSpread({ images, title, scene }: {
             )
           }
           return (
-            <div key={i} className="px-6 md:px-12 grid md:grid-cols-12">
+            <div key={i} className="px-gutter grid md:grid-cols-12">
               <div className={block.side === 'right' ? 'md:col-span-7 md:col-start-6' : 'md:col-span-7'}>
                 {frame(block.images[0], '(max-width: 768px) 100vw, 60vw')}
               </div>
@@ -307,7 +307,7 @@ export default function CaseSpread({ images, title, scene }: {
           type="button"
           onClick={toggle}
           aria-pressed={sheet}
-          className="tap-target pointer-events-auto rounded-full border border-line-strong bg-bg/80 px-5 py-3 font-sans text-[0.65rem] uppercase tracking-[0.25em] text-fg backdrop-blur aria-pressed:border-paper/40 aria-pressed:bg-paper aria-pressed:text-ink transition-colors duration-300"
+          className="tap-target pointer-events-auto rounded-full border border-line-strong bg-bg/80 px-5 py-3 font-sans text-[0.6875rem] uppercase tracking-[0.2em] text-fg backdrop-blur aria-pressed:border-paper/40 aria-pressed:bg-paper aria-pressed:text-ink transition-colors duration-300"
         >
           Contact sheet
         </button>

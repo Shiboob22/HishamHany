@@ -27,6 +27,19 @@ test.describe('Contact form', () => {
     await expect(page.getByText(/message received/i)).toBeVisible()
   })
 
+  // Sending shortens the page, which used to leave the message under the fixed header.
+  test('keeps the confirmation clear of the header', async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 700 })
+    await page.route('**/api/contact', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }))
+    await openContact(page)
+    await fillForm(page)
+    await page.getByRole('button', { name: /send inquiry/i }).click()
+
+    const message = page.getByText(/message received/i)
+    await expect(message).toBeFocused()
+    await expect.poll(async () => (await message.boundingBox())!.y).toBeGreaterThan(120)
+  })
+
   test('surfaces a server error message', async ({ page }) => {
     await page.route('**/api/contact', (route) =>
       route.fulfill({

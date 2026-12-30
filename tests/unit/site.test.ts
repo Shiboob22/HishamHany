@@ -1,5 +1,21 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
-import { SITE, SOCIAL_LINKS, personJsonLd } from '@/lib/site'
+import { SITE, SOCIAL_LINKS, pageMetadata, personJsonLd } from '@/lib/site'
+
+describe('pageMetadata', () => {
+  const page = { title: 'About', description: 'Who', path: '/about' }
+
+  it("shares each page as itself, with the site's picture", () => {
+    expect(pageMetadata(page)).toMatchObject({
+      alternates: { canonical: '/about' },
+      openGraph: { title: 'About', description: 'Who', url: '/about', images: [{ url: '/opengraph-image.jpg' }] },
+    })
+  })
+
+  it('lets a page bring its own preview', () => {
+    const { openGraph } = pageMetadata({ ...page, openGraph: { type: 'article', images: [{ url: '/x' }] } })
+    expect(openGraph).toMatchObject({ type: 'article', title: 'About', images: [{ url: '/x' }] })
+  })
+})
 
 describe('SITE metadata', () => {
   it('exposes core identity', () => {

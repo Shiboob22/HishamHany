@@ -40,12 +40,7 @@ export default function TestimonialsDB({ initialData }: Props) {
 
   return (
     <section className="section-pad section-rule">
-      <div className="mb-16">
-        <p className="eyebrow mb-5">Client Voices</p>
-        <h2 className="font-serif text-display-sm text-fg" style={{ fontWeight: 300 }}>
-          What they <em className="text-accent italic">say</em>
-        </h2>
-      </div>
+      <h2 className="mb-stack normal-case font-serif text-display text-fg">What they say</h2>
 
       <div ref={revealRef} className="space-y-0">
         {testimonials.map((t) => (

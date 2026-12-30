@@ -51,12 +51,60 @@ export default function Lightbox({ images, open, title, label, onClose, onNaviga
     return () => window.clearTimeout(t)
   }, [closing])
 
+  // The live index, so a turn that lands after another press (or after closing)
+  // steps from where the viewer is now, not from where the turn began.
+  const at = useRef(open)
+  at.current = open
+  const leaving = useRef<{ timer: number; dir: number } | null>(null)
+  const turnedAt = useRef(-Infinity)
+
   const go = useCallback(
     (dir: number) => {
-      if (open === null) return
-      onNavigate((open + dir + images.length) % images.length)
+      if (at.current === null) return
+      at.current = (at.current + dir + images.length) % images.length
+      onNavigate(at.current)
     },
-    [open, images.length, onNavigate]
+    [images.length, onNavigate]
+  )
+
+  /** Move the photo stage; `animate` eases there, otherwise it tracks the finger 1:1. */
+  const slide = useCallback((x: number, animate: boolean) => {
+    const el = stageRef.current
+    if (!el) return
+    el.style.transition = animate && !prefersReducedMotion() ? `transform ${DUR.micro}s ${EASE_CSS.touch}` : 'none'
+    el.style.transform = x ? `translateX(${x}px)` : ''
+  }, [])
+
+  /** One frame on or back: this one leaves, the next enters from the far side. */
+  const turn = useCallback(
+    (dir: number) => {
+      const last = leaving.current
+      leaving.current = null
+      const now = performance.now()
+      const quick = now - turnedAt.current < DUR.micro * 1000
+      turnedAt.current = now
+      // Pressed again mid-turn (or a key held down), the viewer cuts to keep up
+      // instead of queueing slides.
+      if (last || quick || prefersReducedMotion()) {
+        if (last) {
+          window.clearTimeout(last.timer)
+          go(last.dir)
+        }
+        go(dir)
+        return slide(0, false)
+      }
+      const w = window.innerWidth
+      slide(-dir * w, true)
+      const timer = window.setTimeout(() => {
+        leaving.current = null
+        go(dir)
+        slide(dir * w, false)
+        stageRef.current?.getBoundingClientRect() // commit the off-screen start before animating in
+        slide(0, true)
+      }, DUR.micro * 1000)
+      leaving.current = { timer, dir }
+    },
+    [go, slide]
   )
 
   // Open/close lifecycle: remember who opened us, take focus, lock the page;
@@ -67,6 +115,8 @@ export default function Lightbox({ images, open, title, label, onClose, onNaviga
     closeRef.current?.focus()
     lockScroll(true)
     return () => {
+      if (leaving.current) window.clearTimeout(leaving.current.timer)
+      leaving.current = null
       lockScroll(false)
       opener?.focus?.()
     }
@@ -76,8 +126,8 @@ export default function Lightbox({ images, open, title, label, onClose, onNaviga
     if (!isOpen) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
-      else if (e.key === 'ArrowRight') go(1)
-      else if (e.key === 'ArrowLeft') go(-1)
+      else if (e.key === 'ArrowRight') turn(1)
+      else if (e.key === 'ArrowLeft') turn(-1)
       else if (e.key === 'Tab') {
         const controls = dialogRef.current?.querySelectorAll<HTMLElement>('button')
         if (!controls?.length) return
@@ -94,15 +144,7 @@ export default function Lightbox({ images, open, title, label, onClose, onNaviga
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
-  }, [isOpen, onClose, go])
-
-  /** Move the photo stage; `animate` eases there, otherwise it tracks the finger 1:1. */
-  function slide(x: number, animate: boolean) {
-    const el = stageRef.current
-    if (!el) return
-    el.style.transition = animate && !prefersReducedMotion() ? `transform ${DUR.micro}s ${EASE_CSS.touch}` : 'none'
-    el.style.transform = x ? `translateX(${x}px)` : ''
-  }
+  }, [isOpen, onClose, turn])
 
   const idx = isOpen ? open! : shown
   if (idx === null || !images[idx]) return null
@@ -140,21 +182,9 @@ export default function Lightbox({ images, open, title, label, onClose, onNaviga
         const g = touch.current
         touch.current = null
         if (!g?.horizontal) return
-        // Past 50px the frame leaves with the finger and the next one enters from the far side.
+        // Past 50px the frame leaves with the finger.
         if (Math.abs(g.dx) <= 50) return slide(0, true)
-        const dir = g.dx < 0 ? 1 : -1
-        const w = window.innerWidth
-        if (prefersReducedMotion()) {
-          go(dir)
-          return slide(0, false)
-        }
-        slide(-dir * w, true)
-        window.setTimeout(() => {
-          go(dir)
-          slide(dir * w, false)
-          stageRef.current?.getBoundingClientRect() // commit the off-screen start before animating in
-          slide(0, true)
-        }, DUR.micro * 1000)
+        turn(g.dx < 0 ? 1 : -1)
       }}
     >
       {/* Entrance scale lives on this wrapper; the stage's own transform is the swipe. */}
@@ -203,22 +233,22 @@ export default function Lightbox({ images, open, title, label, onClose, onNaviga
 
       <button
         type="button"
-        onClick={(e) => { e.stopPropagation(); go(-1) }}
+        onClick={(e) => { e.stopPropagation(); turn(-1) }}
         aria-label="Previous image"
-        className="absolute left-4 md:left-8 text-paper/60 hover:text-paper text-3xl px-3 py-2"
+        className="absolute left-4 md:left-8 bg-ink/80 text-paper/80 hover:text-paper text-3xl px-3 py-2"
       >
         ‹
       </button>
       <button
         type="button"
-        onClick={(e) => { e.stopPropagation(); go(1) }}
+        onClick={(e) => { e.stopPropagation(); turn(1) }}
         aria-label="Next image"
-        className="absolute right-4 md:right-8 text-paper/60 hover:text-paper text-3xl px-3 py-2"
+        className="absolute right-4 md:right-8 bg-ink/80 text-paper/80 hover:text-paper text-3xl px-3 py-2"
       >
         ›
       </button>
 
-      <span className="absolute bottom-6 left-1/2 -translate-x-1/2 font-sans text-[0.6rem] tracking-[0.25em] uppercase text-paper/50">
+      <span className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-ink/80 px-2 py-1 font-sans text-[0.6875rem] tracking-[0.17em] uppercase text-paper/80">
         {label ? `${label} · ${position}` : position}
       </span>
     </div>

@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation'
 import { projects, getProject, getAdjacent, getRelated } from '@/lib/projects'
 import { getGallery, getColorGroups, withDimensions } from '@/lib/galleries'
 import { scenes, sceneImages } from '@/lib/scenes'
-import { SITE, SITE_URL, breadcrumbJsonLd } from '@/lib/site'
+import { SITE, SITE_URL, breadcrumbJsonLd, pageMetadata } from '@/lib/site'
 import CaseCover from '@/components/case-study/CaseCover'
 import CaseMeta from '@/components/case-study/CaseMeta'
 import CaseOverview from '@/components/case-study/CaseOverview'
@@ -32,18 +32,16 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     project.editorial?.overview?.[0] ??
     project.description ??
     `${project.category} photography for ${project.client} (${project.year}) by ${SITE.name}.`
-  return {
+  return pageMetadata({
     title,
     description,
-    alternates: { canonical: `/work/${project.slug}` },
+    path: `/work/${project.slug}`,
     openGraph: {
-      title,
-      description,
       type: 'article',
-      url: `${SITE_URL}/work/${project.slug}`,
-      images: [{ url: project.image }],
+      // Resized: chat apps drop preview photos as heavy as the originals.
+      images: [{ url: `/_next/image?url=${encodeURIComponent(project.image)}&w=1200&q=75`, alt: project.title }],
     },
-  }
+  })
 }
 
 /**
@@ -98,7 +96,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
 
       {/* Image sequence — colorized projects lead with the color-grid study */}
       {project.colorized && colorGroups.length > 0 && (
-        <section className="px-6 md:px-12 pb-16">
+        <section className="px-gutter pb-16">
           <ColorStudyGrid colorSets={colorGroups} title={project.title} />
         </section>
       )}
@@ -115,10 +113,10 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
       {adjacent && <CaseNext related={related} next={adjacent.next} category={project.category} />}
 
       {/* Index escape hatch */}
-      <div className="px-6 md:px-12 py-10 border-t border-line">
+      <div className="px-gutter py-10 border-t border-line">
         <Link
           href="/portfolio"
-          className="link-underline font-sans text-label-sm uppercase text-muted hover:text-fg transition-colors duration-300"
+          className="tap-line link-underline font-sans text-label-sm uppercase text-muted hover:text-fg transition-colors duration-300"
         >
           ← All projects
         </Link>

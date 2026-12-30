@@ -1,9 +1,10 @@
 'use client'
 
-import { useMemo } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useSearchParams } from 'next/navigation'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { projects, categories, type Category } from '@/lib/projects'
 import { registerMotion } from '@/lib/motion'
 import { ATTENTION } from '@/animations/tokens'
@@ -14,7 +15,7 @@ import { useTilt } from '@/hooks/useTilt'
 import HoverIndexList from '@/components/HoverIndexList'
 import PageHeader from '@/components/PageHeader'
 import FeaturedStrip from '@/components/portfolio/FeaturedStrip'
-import { morphTransitionName } from '@/lib/view-transitions'
+import { morphTransitionName, transitionState } from '@/lib/view-transitions'
 
 registerMotion()
 
@@ -42,7 +43,21 @@ export default function PortfolioClient() {
  * curates; this page is the complete record.
  */
 export function PortfolioArchive({ active }: { active: Filter }) {
-  const router = useRouter()
+  // Photos already chosen by a click are simply there: scroll reveals belong to
+  // the first arrival, and a filtered grid must never wait on one.
+  const [arrivedOn] = useState(active)
+  const [switched, setSwitched] = useState(false)
+  if (!switched && active !== arrivedOn) setSwitched(true)
+
+  // Runs after the cards' own effects, so the new grid is settled when the
+  // view transition captures it.
+  const committed = useRef<(() => void) | null>(null)
+  const runs = useRef(0)
+  useEffect(() => {
+    if (switched) ScrollTrigger.refresh() // the page above the grid changed height
+    committed.current?.()
+    committed.current = null
+  }, [active, switched])
 
   const filtered = useMemo(
     () => (active === 'All' ? projects : projects.filter((p) => p.category === (active as Category))),
@@ -57,8 +72,24 @@ export function PortfolioArchive({ active }: { active: Filter }) {
     return map
   }, [])
 
+  // Photos on screen before and after glide from their old place to the new
+  // one, strip and grid alike; everything else cross-fades.
   const setCategory = (c: Filter) => {
-    router.replace(c === 'All' ? '/portfolio' : `/portfolio?category=${c}`, { scroll: false })
+    if (c === active) return
+    const run = ++runs.current
+    const before = nameFramesOnScreen()
+    transitionState('filter', async () => {
+      await new Promise<void>((resolve) => {
+        committed.current?.()
+        committed.current = resolve
+        setTimeout(resolve, 800) // never hold the page if the update is lost
+        window.history.replaceState(null, '', c === 'All' ? '/portfolio' : `/portfolio?category=${c}`)
+      })
+      nameFramesOnScreen(before)
+    }).then(() => {
+      // A newer change owns the names now.
+      if (run === runs.current) restoreFrameNames()
+    })
   }
 
   const indexItems = filtered.map((p) => ({
@@ -72,21 +103,21 @@ export function PortfolioArchive({ active }: { active: Filter }) {
     <>
       <PageHeader eyebrow={`Portfolio — ${projects.length} projects`} title="Selected" accent="Works" />
 
-      <section className="px-6 md:px-12 pb-16">
+      <section className="px-gutter pb-16">
         {/* Category rail — shareable filter state */}
-        <nav aria-label="Filter by category" className="flex flex-wrap gap-x-8 gap-y-3 border-t border-line pt-6">
+        <nav aria-label="Filter by category" className="flex flex-wrap gap-x-8 gap-y-tap border-t border-line pt-6">
           {categories.map((c) => (
             <button
               key={c}
               type="button"
               onClick={() => setCategory(c)}
               aria-pressed={active === c}
-              className={`group font-sans text-label-sm uppercase transition-colors duration-300 ${
+              className={`tap-line group font-sans text-label-sm uppercase transition-colors duration-300 ${
                 active === c ? 'text-accent' : 'text-muted hover:text-fg'
               }`}
             >
               {c}
-              <sup className="ml-1.5 font-sans text-[0.55em] text-muted group-hover:text-muted">
+              <sup className="ml-1.5 font-sans text-[1em] text-muted group-hover:text-muted">
                 {counts.get(c)}
               </sup>
             </button>
@@ -98,27 +129,52 @@ export function PortfolioArchive({ active }: { active: Filter }) {
       {active === 'All' && <FeaturedStrip />}
 
       {/* Editorial cover grid */}
-      <section aria-label={`${active} projects`} className="px-6 md:px-12 pb-section-sm pt-16">
-        <div className="grid gap-x-8 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
+      <section aria-label={`${active} projects`} className="px-gutter pb-section-sm pt-16">
+        <div className="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((p, i) => (
-            <PortfolioCard key={p.slug} project={p} index={i} />
+            <PortfolioCard key={p.slug} project={p} index={i} reveal={!switched} />
           ))}
         </div>
       </section>
 
       {/* Hover-preview index of the same set */}
-      <section className="px-6 md:px-12 pb-section-sm section-rule pt-16">
-        <p className="eyebrow mb-10">Index</p>
+      <section className="px-gutter pb-section-sm section-rule pt-16">
+        <h2 className="eyebrow mb-10">Index</h2>
         <HoverIndexList items={indexItems} />
       </section>
     </>
   )
 }
 
-function PortfolioCard({ project, index }: { project: (typeof projects)[number]; index: number }) {
+const photoFrames = () => Array.from(document.querySelectorAll<HTMLElement>('[data-photo]'))
+
+/** Gives one on-screen frame per project its transition name (optionally only
+ *  those in `among`) and takes it from the rest: names must be unique. */
+function nameFramesOnScreen(among?: Set<string>): Set<string> {
+  const named = new Set<string>()
+  for (const el of photoFrames()) {
+    const slug = el.dataset.photo!
+    const r = el.getBoundingClientRect()
+    const onScreen = r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth
+    const use = onScreen && !named.has(slug) && (!among || among.has(slug))
+    if (use) named.add(slug)
+    el.style.setProperty('view-transition-name', use ? morphTransitionName(slug) : 'none')
+  }
+  return named
+}
+
+/** Back to rest: grid frames keep their name for the morph into a case study. */
+function restoreFrameNames() {
+  for (const el of photoFrames()) {
+    if (el.closest('.featured-strip')) el.style.removeProperty('view-transition-name')
+    else el.style.setProperty('view-transition-name', morphTransitionName(el.dataset.photo!))
+  }
+}
+
+function PortfolioCard({ project, index, reveal }: { project: (typeof projects)[number]; index: number; reveal: boolean }) {
   const tilt = useTilt<HTMLAnchorElement>({ rotX: 7, rotY: 9 })
-  const revealRef = useScrollReveal<HTMLDivElement>()
-  const curtainRef = useReveal<HTMLDivElement>('curtain')
+  const revealRef = useScrollReveal<HTMLDivElement>({ enabled: reveal })
+  const curtainRef = useReveal<HTMLDivElement>('curtain', { enabled: reveal })
   const parallaxRef = useFrameParallax<HTMLDivElement>()
   const num = String(index + 1).padStart(2, '0')
 
@@ -135,6 +191,7 @@ function PortfolioCard({ project, index }: { project: (typeof projects)[number];
         {/* Fixed ratio from the project's orientation: space is reserved
             before the photo loads, so scroll triggers below never shift. */}
         <div
+          data-photo={project.slug}
           className={`relative overflow-hidden bg-fg/5 ${project.aspect === 'landscape' ? 'aspect-[3/2]' : 'aspect-[4/5]'}`}
           style={{
             '--attention-grayscale': ATTENTION.restGrayscale,
@@ -158,7 +215,7 @@ function PortfolioCard({ project, index }: { project: (typeof projects)[number];
               src={project.image}
               alt={`${project.title} ${project.subtitle ?? ''}`.trim()}
               fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              sizes="(max-width: 639px) 100vw, (max-width: 1024px) 50vw, 33vw"
               quality={90}
               className="attention-grade object-cover group-hover:scale-[1.03] transition-transform duration-swift ease-premium"
               priority={index < 3}

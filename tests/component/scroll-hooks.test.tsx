@@ -19,6 +19,10 @@ vi.mock('gsap', () => ({
       fn()
       return { revert: vi.fn() }
     },
+    matchMedia: () => ({
+      add: (q: string, fn: () => void) => { if (window.matchMedia(q).matches) fn() },
+      revert: vi.fn(),
+    }),
   },
 }))
 vi.mock('gsap/ScrollTrigger', () => ({

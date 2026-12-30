@@ -25,4 +25,12 @@ describe('Logo', () => {
     expect(container.querySelector('line')).toBeInTheDocument()
     expect(container.querySelectorAll('path').length).toBeGreaterThan(5)
   })
+
+  it('thickens the crossbar only at small pixel sizes', () => {
+    const stroke = (size: number | string) =>
+      render(<Logo size={size} />).container.querySelector('path')?.getAttribute('stroke-width')
+    expect(Number(stroke(30))).toBeGreaterThan(10)
+    expect(stroke(64)).toBeNull()
+    expect(stroke('min(72vw,340px)')).toBeNull()
+  })
 })
