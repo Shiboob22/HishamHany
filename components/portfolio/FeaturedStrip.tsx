@@ -35,27 +35,28 @@ export default function FeaturedStrip() {
     <section
       ref={sectionRef}
       aria-label="Featured projects"
-      className="featured-strip relative overflow-hidden border-t border-line md:min-h-screen md:flex md:flex-col md:justify-center"
+      className="featured-strip relative overflow-clip border-t border-line gallery:min-h-screen gallery:flex gallery:flex-col gallery:justify-center gallery:pt-[5.5rem]"
     >
-      <div className="flex items-baseline gap-3 px-gutter pt-10 md:pt-0 mb-8 eyebrow">
+      <div className="flex items-baseline gap-3 px-gutter pt-10 gallery:pt-0 mb-8 eyebrow">
         <h2 className="eyebrow">Featured — scroll</h2>
-        <span className="hidden md:inline ml-auto tabular-nums" aria-hidden="true">
+        <span className="hidden gallery:inline ml-auto tabular-nums" aria-hidden="true">
           <span ref={counterRef}>01</span> / {String(featured.length).padStart(2, '0')}
         </span>
       </div>
-      <div className="hidden md:block absolute inset-x-gutter top-[4.6rem] h-px bg-fg/10" aria-hidden="true">
+      <div className="hidden gallery:block absolute inset-x-gutter top-[4.6rem] h-px bg-fg/10" aria-hidden="true">
         <div ref={fillRef} className="h-full bg-accent origin-left" style={{ transform: 'scaleX(0)' }} />
       </div>
       <div
         ref={trackRef}
-        className="flex items-start gap-6 md:gap-10 px-gutter pb-10 md:pb-0 overflow-x-auto md:overflow-x-visible snap-x snap-mandatory scroll-px-gutter md:snap-none will-change-transform"
+        className="flex items-start gap-6 md:gap-10 px-gutter pb-10 gallery:pb-0 overflow-x-auto gallery:overflow-x-visible snap-x snap-mandatory scroll-px-gutter gallery:snap-none gallery:will-change-transform"
       >
+        {/* Pinned, the tallest (2:3) photo and its caption fit under the header. */}
         {featured.map((p, i) => (
           <Link
             key={p.slug}
             href={`/work/${p.slug}`}
             data-cursor="View Case"
-            className="group shrink-0 snap-start w-[78vw] sm:w-[52vw] md:w-[38vw] lg:w-[30vw]"
+            className="group shrink-0 snap-start w-[78vw] sm:w-[52vw] md:w-[38vw] lg:w-[30vw] gallery:w-[max(14rem,min(30vw,calc((100svh-16rem)/1.5)))]"
           >
             <div
               data-photo={p.slug}

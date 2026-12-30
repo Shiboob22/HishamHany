@@ -283,6 +283,7 @@ export const MQ = {
   pointer: '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
   sheet: '(prefers-reduced-motion: no-preference) and (min-width: 1024px) and (min-height: 560px) and (scripting: enabled)',
   lens: '(prefers-reduced-motion: no-preference) and (min-height: 500px)',
+  gallery: '(prefers-reduced-motion: no-preference) and (min-width: 768px) and (pointer: fine)', // mirrored as the `gallery` screen in tailwind.config.js
 } as const
 
 /**

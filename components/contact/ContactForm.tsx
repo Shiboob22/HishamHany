@@ -180,6 +180,7 @@ export default function ContactForm() {
           value={form.project}
           onChange={(v) => setForm((f) => ({ ...f, project: v }))}
           placeholder="Fashion Campaign, Editorial..."
+          className="md:col-span-2"
         />
         <InputField
           label="Usage"
@@ -315,6 +316,7 @@ function InputField({
   placeholder,
   options,
   emptyLabel = 'Select',
+  className = '',
 }: {
   /** When set, renders a native <select> with these choices instead of a text input. */
   options?: { value: string; label: string }[]
@@ -332,10 +334,11 @@ function InputField({
   type?: string
   required?: boolean
   placeholder?: string
+  className?: string
 }) {
   const id = idProp ?? `contact-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`
   return (
-    <div className="group">
+    <div className={`group ${className}`}>
       <label
         htmlFor={id}
         className="block eyebrow mb-3 transition-colors duration-300 group-focus-within:text-accent"

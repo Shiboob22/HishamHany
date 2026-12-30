@@ -716,7 +716,10 @@ html[data-vt='filter']::view-transition-new(*) { height: 100%; object-fit: cover
     transform: translateX(calc(var(--x, calc(var(--i) * (100cqw + 0.75rem) / 5)) - var(--side)));
     clip-path: inset(0 var(--side));
   }
-  .productions-link:focus-visible { outline-offset: -3px; }
+  /* The photo would cover an inset outline, so the frame is drawn above it. */
+  .productions-link { position: relative; }
+  .productions-link:focus-visible { outline: none; }
+  .productions-link:focus-visible::after { content: ''; position: absolute; inset: 0 var(--side) var(--cap); outline: 2px solid var(--accent); outline-offset: -2px; box-shadow: inset 0 0 0 4px var(--bg); }
   .productions-img { transform: scale(calc(1.08 - 0.08 * var(--open, 1))); }
   .productions-caption { flex-direction: column; row-gap: 0.25rem; height: var(--cap); padding-left: var(--side); white-space: nowrap; }
   .productions-name { letter-spacing: 0.08em; opacity: var(--open, 1); }

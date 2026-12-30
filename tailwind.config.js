@@ -48,8 +48,12 @@ module.exports = {
         snug:  '-0.02em',
         label: '0.08em',
       },
-      // A phone on its side.
-      screens: { short: { raw: '(max-height: 500px) and (orientation: landscape)' } },
+      screens: {
+        // A phone on its side.
+        short: { raw: '(max-height: 500px) and (orientation: landscape)' },
+        // The portfolio's pinned row (MQ.gallery in animations/tokens.ts); elsewhere it swipes.
+        gallery: { raw: '(prefers-reduced-motion: no-preference) and (min-width: 768px) and (pointer: fine)' },
+      },
       fontSize: {
         // Mono label ladder — eyebrows, nav, meta captions. Tracking is part
         // of the token so labels read identically everywhere. 11px is the floor;

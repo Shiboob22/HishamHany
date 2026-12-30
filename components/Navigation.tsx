@@ -216,9 +216,9 @@ export default function Navigation() {
             aria-controls={MENU_ID}
             className="tap-target flex flex-col gap-[5px] group"
           >
-            <span className={`block h-px w-6 bg-bone transition-all duration-swift origin-center ${open ? 'rotate-45 translate-y-[6px]' : ''}`} />
-            <span className={`block h-px bg-bone transition-all duration-swift ${open ? 'w-0 opacity-0' : 'w-4'}`} />
-            <span className={`block h-px w-6 bg-bone transition-all duration-swift origin-center ${open ? '-rotate-45 -translate-y-[6px]' : ''}`} />
+            <span className={`block h-px w-6 bg-bone forced-colors:bg-[ButtonText] transition-all duration-swift origin-center ${open ? 'rotate-45 translate-y-[6px]' : ''}`} />
+            <span className={`block h-px bg-bone forced-colors:bg-[ButtonText] transition-all duration-swift ${open ? 'w-0 opacity-0' : 'w-4'}`} />
+            <span className={`block h-px w-6 bg-bone forced-colors:bg-[ButtonText] transition-all duration-swift origin-center ${open ? '-rotate-45 -translate-y-[6px]' : ''}`} />
           </button>
         </div>
       </header>
