@@ -29,7 +29,7 @@ export default function CaseMeta({ project }: { project: Project }) {
   ]
 
   return (
-    <section className="px-6 md:px-12 py-stack-lg border-b border-line">
+    <section className="px-gutter py-stack-lg border-b border-line">
       <dl ref={revealRef} className="grid grid-cols-2 md:grid-cols-12 gap-x-8 gap-y-10">
         {facts
           .filter((f): f is { label: string; value: string } => Boolean(f.value))

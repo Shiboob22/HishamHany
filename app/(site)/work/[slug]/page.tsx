@@ -98,7 +98,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
 
       {/* Image sequence — colorized projects lead with the color-grid study */}
       {project.colorized && colorGroups.length > 0 && (
-        <section className="px-6 md:px-12 pb-16">
+        <section className="px-gutter pb-16">
           <ColorStudyGrid colorSets={colorGroups} title={project.title} />
         </section>
       )}
@@ -115,7 +115,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
       {adjacent && <CaseNext related={related} next={adjacent.next} category={project.category} />}
 
       {/* Index escape hatch */}
-      <div className="px-6 md:px-12 py-10 border-t border-line">
+      <div className="px-gutter py-10 border-t border-line">
         <Link
           href="/portfolio"
           className="tap-line link-underline font-sans text-label-sm uppercase text-muted hover:text-fg transition-colors duration-300"

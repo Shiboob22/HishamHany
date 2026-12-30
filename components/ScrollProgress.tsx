@@ -62,7 +62,7 @@ export default function ScrollProgress() {
       </div>
       {scene.index >= 0 && (
         <div
-          className={`fixed bottom-10 left-10 z-progress hidden md:flex items-baseline gap-2 pointer-events-none mix-blend-difference transition-opacity duration-swift ${scene.on ? 'opacity-100' : 'opacity-0'}`}
+          className={`fixed bottom-10 left-10 z-progress hidden md:flex short:hidden items-baseline gap-2 pointer-events-none mix-blend-difference transition-opacity duration-swift ${scene.on ? 'opacity-100' : 'opacity-0'}`}
           aria-hidden="true"
         >
           <span className="font-serif italic text-paper text-lg tabular-nums leading-none">{pad(scene.index + 1)}</span>

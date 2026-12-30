@@ -82,7 +82,7 @@ export default function ServicesSheet({ frames }: { frames: SheetFrame[] }) {
   }
 
   return (
-    <section ref={rootRef} aria-label="Productions" className="productions px-6 md:px-12">
+    <section ref={rootRef} aria-label="Productions" className="productions px-gutter">
       <div className="productions-stage">
         <div className="productions-box">
           <ul className="productions-row">

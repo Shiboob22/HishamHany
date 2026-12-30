@@ -25,7 +25,7 @@ export default function SiteError({
   }, [error])
 
   return (
-    <main id="main" tabIndex={-1} className="min-h-screen bg-bg text-fg flex items-center px-6 md:px-12">
+    <main id="main" tabIndex={-1} className="min-h-screen bg-bg text-fg flex items-center px-gutter">
       <div>
         <p className="eyebrow mb-6">Out of focus</p>
         <h1 className="font-serif text-display text-fg" style={{ fontWeight: 400 }}>

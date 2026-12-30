@@ -73,7 +73,7 @@ export default function About() {
           </p>
 
           <div className="overflow-hidden mb-6">
-            <h2 className="about-heading font-serif text-[clamp(2.4rem,5vw,5rem)] text-bone leading-[1.05]">
+            <h2 className="about-heading font-serif text-[length:min(clamp(2.4rem,5vw,5rem),12vw)] text-bone leading-[1.05]">
               <span className="chroma about-chroma-1" data-text="Light, craft,">Light, craft,</span>
               <br />
               <span className="chroma about-chroma-2" data-text="and intention.">and intention.</span>
@@ -82,7 +82,7 @@ export default function About() {
 
           <div className="flex flex-col gap-6 mt-4">
             {philosophy.map((text, i) => (
-              <p key={i} className="about-para font-sans text-[0.78rem] leading-[1.85] text-silver opacity-0">
+              <p key={i} className="about-para max-w-measure font-sans text-[0.78rem] leading-[1.85] text-silver opacity-0">
                 {text}
               </p>
             ))}

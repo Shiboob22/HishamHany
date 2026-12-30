@@ -13,7 +13,7 @@ export default function NotFound() {
     <>
       <SkipLink />
       <SiteChrome>
-        <main id="main" tabIndex={-1} className="min-h-screen bg-bg text-fg flex items-center px-6 md:px-12">
+        <main id="main" tabIndex={-1} className="min-h-screen bg-bg text-fg flex items-center px-gutter">
           <div>
             <p className="eyebrow mb-6">Out of frame</p>
             {/* The viewfinder hunts for focus on a frame that isn't there. */}

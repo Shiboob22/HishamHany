@@ -15,7 +15,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
 const ContactSheet = forwardRef<HTMLDivElement, { images: GalleryImage[]; title: string; onOpen: (index: number) => void }>(
   function ContactSheet({ images, title, onOpen }, ref) {
     return (
-      <div ref={ref} className="bg-ink text-paper px-6 md:px-12 pt-24 pb-16">
+      <div ref={ref} className="bg-ink text-paper px-gutter pt-24 pb-16">
         <h2 className="eyebrow mb-10 text-paper/60">
           {title}: {images.length} frames
         </h2>

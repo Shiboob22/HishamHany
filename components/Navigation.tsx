@@ -164,7 +164,7 @@ export default function Navigation() {
       <header
         ref={headerRef}
         // Those two pages open over ink, so the first paint already carries the roles.
-        className={`site-header nav-shrink fixed top-0 left-0 right-0 z-header flex items-center justify-between px-6 md:px-12 ${
+        className={`site-header nav-shrink fixed top-0 left-0 right-0 z-header flex items-center justify-between px-gutter ${
           isHome || pathname.startsWith('/work/') ? 'stage-vars' : ''
         }`}
         style={{ '--nav-p': 0 } as React.CSSProperties}
@@ -172,7 +172,7 @@ export default function Navigation() {
         {/* Logo — scales down with the header compression, anchored left. */}
         <a
           href="/"
-          className="text-bone hover:text-silver transition-colors duration-swift inline-block"
+          className="tap-target text-bone hover:text-silver transition-colors duration-swift inline-block"
           style={{
             transform: 'scale(calc(1 - 0.15 * var(--nav-p)))',
             transformOrigin: 'left center',
@@ -188,7 +188,7 @@ export default function Navigation() {
         </a>
 
         {/* Right side */}
-        <div className="flex items-center gap-6 md:gap-8">
+        <div className="flex items-center gap-[min(1.5rem,6vw)] md:gap-8">
           <a
             ref={inquireRef}
             href="/contact"
@@ -196,7 +196,7 @@ export default function Navigation() {
             // is open underneath the header.
             onClick={() => open && closeMenu(false)}
             data-cursor="Inquire"
-            className="magnetic-btn tap-target border border-line-strong px-3 py-2 font-sans text-[0.6875rem] tracking-[0.06em] uppercase text-bone hover:border-bone transition-colors duration-300"
+            className="magnetic-btn tap-target border border-line-strong px-[min(0.75rem,3vw)] py-2 font-sans text-[length:min(0.6875rem,5vw)] tracking-[0.06em] uppercase text-bone hover:border-bone transition-colors duration-300"
           >
             Inquire
           </a>
@@ -280,7 +280,7 @@ export default function Navigation() {
 
           {/* Footer strip */}
           <div className="mt-12 flex shrink-0 flex-wrap items-center justify-between gap-6 border-t border-line pt-8">
-            <div className="flex flex-wrap gap-x-6 gap-y-6 md:gap-y-4">
+            <div className="flex flex-wrap gap-x-6 gap-y-tap">
               {SOCIAL_LINKS.map(({ label, href, external }) => (
                 <a
                   key={label}

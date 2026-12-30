@@ -35,20 +35,20 @@ export default function FeaturedStrip() {
     <section
       ref={sectionRef}
       aria-label="Featured projects"
-      className="relative overflow-hidden border-t border-line md:min-h-screen md:flex md:flex-col md:justify-center"
+      className="featured-strip relative overflow-hidden border-t border-line md:min-h-screen md:flex md:flex-col md:justify-center"
     >
-      <div className="flex items-baseline gap-3 px-6 md:px-12 pt-10 md:pt-0 mb-8 eyebrow">
+      <div className="flex items-baseline gap-3 px-gutter pt-10 md:pt-0 mb-8 eyebrow">
         <p>Featured — scroll</p>
         <span className="hidden md:inline ml-auto tabular-nums" aria-hidden="true">
           <span ref={counterRef}>01</span> / {String(featured.length).padStart(2, '0')}
         </span>
       </div>
-      <div className="hidden md:block absolute left-6 right-6 md:left-12 md:right-12 top-[4.6rem] h-px bg-fg/10" aria-hidden="true">
+      <div className="hidden md:block absolute inset-x-gutter top-[4.6rem] h-px bg-fg/10" aria-hidden="true">
         <div ref={fillRef} className="h-full bg-accent origin-left" style={{ transform: 'scaleX(0)' }} />
       </div>
       <div
         ref={trackRef}
-        className="flex items-start gap-6 md:gap-10 px-6 md:px-12 pb-10 md:pb-0 overflow-x-auto md:overflow-x-visible snap-x snap-mandatory scroll-px-6 md:snap-none will-change-transform"
+        className="flex items-start gap-6 md:gap-10 px-gutter pb-10 md:pb-0 overflow-x-auto md:overflow-x-visible snap-x snap-mandatory scroll-px-gutter md:snap-none will-change-transform"
       >
         {featured.map((p, i) => (
           <Link

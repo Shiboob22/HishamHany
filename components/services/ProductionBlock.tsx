@@ -41,7 +41,7 @@ export default function ProductionBlock({ service, image, flip }: { service: Ser
   return (
     <article id={service.slug} className="scroll-mt-14 border-t border-line">
       <div
-        className={`grid md:grid-cols-12 gap-x-8 gap-y-10 px-6 md:px-12 py-stack-lg items-start`}
+        className={`grid md:grid-cols-12 gap-x-8 gap-y-10 px-gutter py-stack-lg items-start`}
       >
         {/* Media column — sticky against the copy */}
         <div className={`production-item md:col-span-5 md:sticky md:top-28 ${flip ? 'md:order-2 md:col-start-8' : ''}`}>
@@ -102,7 +102,7 @@ export default function ProductionBlock({ service, image, flip }: { service: Ser
             <Link
               href="/contact"
               data-cursor="Inquire"
-              className="magnetic-btn link-underline font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300"
+              className="magnetic-btn tap-line link-underline font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300"
             >
               Request a proposal →
             </Link>

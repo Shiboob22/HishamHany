@@ -63,6 +63,7 @@ const themeBootstrap = `(function(){try{
  * and a claimed intro that stalls gets LOAD.watchdog more before the same.
  * The first timer also drops data-js when React never hydrated (e.g. a chunk
  * failed to load), releasing every data-js-gated starting state site-wide.
+ * Printing drops it too, for as long as the page is on paper.
  */
 const introBootstrap = `(function(){try{
   var d=document.documentElement;
@@ -74,6 +75,8 @@ const introBootstrap = `(function(){try{
     if(!window.__hhHydrated){delete d.dataset.js;}
     var s=d.dataset.intro; if(s==='full'||s==='short'){d.dataset.intro='done';}
   },${Math.round(LOAD.failsafe * 1000)});
+  var js; addEventListener('beforeprint',function(){js=d.dataset.js;delete d.dataset.js;});
+  addEventListener('afterprint',function(){if(js)d.dataset.js=js;});
   setTimeout(function(){if(d.dataset.intro==='run'){d.dataset.intro='done';}},${Math.round((LOAD.failsafe + LOAD.watchdog) * 1000)});
 }catch(e){}})();`
 

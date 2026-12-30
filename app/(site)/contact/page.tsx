@@ -30,7 +30,7 @@ export default function ContactPage() {
         lead="Tell me what the images need to do — campaign, launch, story, or portrait. Replies within 24 hours, Cairo time."
       />
 
-      <section className="px-6 md:px-12 pb-section-sm">
+      <section className="px-gutter pb-section-sm">
         <div className="grid md:grid-cols-12 gap-x-8 gap-y-16">
           {/* Form */}
           <div className="md:col-span-7">
@@ -48,7 +48,7 @@ export default function ContactPage() {
               >
                 {SITE.email}
               </a>
-              <p className="mt-6 md:mt-4">
+              <p className="mt-tap">
                 <a href={`tel:${SITE.phone}`} className="tap-line link-underline font-sans text-body-sm text-fg/85 hover:text-fg transition-colors duration-300">
                   +20 111 280 5807
                 </a>

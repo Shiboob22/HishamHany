@@ -17,7 +17,7 @@ export default function JournalIndex() {
     <main id="main" tabIndex={-1} className="min-h-screen bg-bg text-fg">
       <PageHeader eyebrow="Journal" title="Notes" accent="on light" />
 
-      <section className="px-6 md:px-12 pb-24 max-w-3xl">
+      <section className="px-gutter pb-24 max-w-3xl">
         {posts.length === 0 ? (
           <p className="font-sans text-[0.75rem] text-silver">No entries yet.</p>
         ) : (

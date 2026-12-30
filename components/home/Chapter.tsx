@@ -85,14 +85,14 @@ function BleedScene({ chapter, titleId, eager }: { chapter: ChapterData; titleId
       {/* Static scrim under the copy's zone — chosen per photograph. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 pointer-events-none hidden md:block"
+        className="bleed-scrim absolute inset-0 pointer-events-none hidden md:block"
         style={{
           background: top
             ? 'linear-gradient(165deg, rgb(var(--ink-rgb) / 0.85) 0%, rgb(var(--ink-rgb) / 0.74) 46%, rgb(var(--ink-rgb) / 0) 80%)'
             : 'linear-gradient(15deg, rgb(var(--ink-rgb) / 0.82) 0%, rgb(var(--ink-rgb) / 0.45) 34%, rgb(var(--ink-rgb) / 0) 62%)',
         }}
       />
-      <div className={`flex h-full flex-col px-gutter py-section-sm md:min-h-[100svh] ${top ? 'md:justify-start md:pt-[max(7.5rem,16svh)]' : 'md:justify-end'}`}>
+      <div className={`flex h-full flex-col px-gutter py-section-sm md:min-h-[100svh] md:short:pb-6 ${top ? 'md:justify-start md:pt-[max(7.5rem,16svh)] md:short:pt-20' : 'md:justify-end'}`}>
         <ChapterCopy chapter={chapter} titleId={titleId} large />
       </div>
     </>

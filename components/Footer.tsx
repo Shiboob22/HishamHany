@@ -34,7 +34,7 @@ export default function Footer() {
         {/* Site map */}
         <nav className="md:col-span-3" aria-label="Footer">
           <p className="eyebrow mb-4">Index</p>
-          <ul className="space-y-6 md:space-y-4">
+          <ul className="space-y-tap">
             {NAV.map(({ label, href }) => (
               <li key={href}>
                 <Link
@@ -57,7 +57,7 @@ export default function Footer() {
           >
             {SITE.email}
           </a>
-          <ul className="flex flex-wrap gap-x-5 gap-y-6 mt-6 md:gap-y-4 md:mt-4">
+          <ul className="flex flex-wrap gap-x-5 gap-y-tap mt-tap">
             {SOCIAL_LINKS.map(({ label, href, external }) => (
               <li key={label}>
                 <a

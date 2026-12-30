@@ -32,6 +32,12 @@
   --ink:    rgb(var(--ink-rgb));
   --paper:  rgb(var(--paper-rgb));
 
+  /* The page's side margin (px-gutter). The vw part holds it back when the
+     reader enlarges the browser's text. 48px from 768px (below). */
+  --gutter: min(1.5rem, 6.25vw);
+  /* Between stacked text links, and what .tap-line reaches half of. */
+  --tap-gap: 1rem;
+
   /* Legacy aliases — let any remaining inline var(--bone)/var(--ember) reads
      keep working while pointing at the new semantic roles. */
   --bone:   rgb(var(--fg-rgb));
@@ -84,6 +90,8 @@
   --z-grain: 10000;           /* film grain, pointer-events: none */
   --z-skip: 10001;            /* skip link always wins */
 }
+@media (min-width: 768px) { :root { --gutter: min(3rem, 6.25vw); } }
+@media (pointer: coarse) { :root { --tap-gap: 1.8rem; } }
 
 /* Dark theme — invert the reactive roles; constants stay put. */
 [data-theme="dark"] {
@@ -331,18 +339,16 @@ h1, h2, h3 {
     transform: translate(-50%, -50%);
   }
 
-  /* The same for text links that stand in lists, where 44px boxes would steal
-     each other's taps: reaches half of a gap of 1.5rem (1rem from md). */
+  /* The same for text links that stand in lists, where fixed boxes would steal
+     each other's taps: reaches half of the gap between them (gap-y-tap), which
+     grows for fingers so the target is 44px on any touch screen. */
   .tap-line {
     position: relative;
   }
   .tap-line::after {
     content: '';
     position: absolute;
-    inset: -0.75rem -0.5rem;
-  }
-  @media (min-width: 768px) {
-    .tap-line::after { inset: -0.5rem; }
+    inset: calc(var(--tap-gap) / -2) -0.5rem;
   }
 
   /* Magnetic pull is driven by GSAP (hooks/useMagnetic.ts), which already
@@ -955,6 +961,13 @@ html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .site-hea
   .hero-stage .hero-jump { margin-top: 1.5rem; }
 }
 
+/* A phone on its side: the whole opening, links included, on one screen. */
+@screen short {
+  .hero-stage { min-height: 20rem; }
+  .hero-stage .hero-copy { padding-top: 4.5rem; }
+  .hero-stage .hero-line { font-size: 15svh; }
+}
+
 /* The scroll cue: a dot falls down a hairline, on the drift curve. */
 .hero-cue-dot { animation: hero-cue 2.2s var(--ease-drift) infinite; }
 @keyframes hero-cue {
@@ -1209,4 +1222,29 @@ html:not([data-js]) .cover-media { clip-path: none !important; transform: none !
   html[data-js] .lens-about > div { gap: 1.5rem; }
   html[data-js] .lens-about h2 + p { margin-top: 1rem; }
   html[data-js] .lens-about h2 ~ a { margin-top: 1.25rem; }
+}
+
+/* ─── Print ─────────────────────────────────────────────────────────────────
+   The static page (app/layout.tsx drops data-js), dark on white, with the
+   scroll-driven and pointer-driven chrome gone and every reveal finished. */
+@media print {
+  @page { margin: 12mm; }
+  .site-header, .skip-link, .scroll-progress-track, .scene-dim, .featured-strip, .workflow-held,
+  .z-preview, .z-cursor-ring, .z-cursor, .grain::after { display: none !important; }
+  body, body * { color: var(--ink) !important; animation: none !important; transition: none !important; }
+  html, body, .stage-scope, .lens-optics { background: none !important; }
+  body :is([style*='opacity'], [style*='transform'], [style*='clip-path']) { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  .client-logo { filter: brightness(0) !important; }
+  .workflow-step p { display: block !important; }
+  .pin-spacer { height: auto !important; padding: 0 !important; }
+  .pin-spacer > * { position: static !important; }
+  figure, img, h1, h2, h3, dl { break-inside: avoid; }
+  /* Scenes take their own height; a full-bleed photo prints above its text. */
+  .chapter { break-inside: avoid; }
+  .chapter-stage, .chapter-stage > *, .chapter-stage > * > * { min-height: 0 !important; }
+  .chapter-plate[data-composition='bleed'] { position: relative; aspect-ratio: var(--bleed-ratio); }
+  .bleed-scrim { display: none !important; }
+  /* Text that sits on a photograph keeps the photograph, its shade and its colour. */
+  .cover-stage, .hero-stage { print-color-adjust: exact; min-height: 0 !important; height: 60vh !important; }
+  .cover-stage *, .hero-stage * { color: var(--paper) !important; }
 }

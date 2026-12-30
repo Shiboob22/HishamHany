@@ -72,9 +72,9 @@ export function PortfolioArchive({ active }: { active: Filter }) {
     <>
       <PageHeader eyebrow={`Portfolio — ${projects.length} projects`} title="Selected" accent="Works" />
 
-      <section className="px-6 md:px-12 pb-16">
+      <section className="px-gutter pb-16">
         {/* Category rail — shareable filter state */}
-        <nav aria-label="Filter by category" className="flex flex-wrap gap-x-8 gap-y-6 md:gap-y-4 border-t border-line pt-6">
+        <nav aria-label="Filter by category" className="flex flex-wrap gap-x-8 gap-y-tap border-t border-line pt-6">
           {categories.map((c) => (
             <button
               key={c}
@@ -98,8 +98,8 @@ export function PortfolioArchive({ active }: { active: Filter }) {
       {active === 'All' && <FeaturedStrip />}
 
       {/* Editorial cover grid */}
-      <section aria-label={`${active} projects`} className="px-6 md:px-12 pb-section-sm pt-16">
-        <div className="grid gap-x-8 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
+      <section aria-label={`${active} projects`} className="px-gutter pb-section-sm pt-16">
+        <div className="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((p, i) => (
             <PortfolioCard key={p.slug} project={p} index={i} />
           ))}
@@ -107,7 +107,7 @@ export function PortfolioArchive({ active }: { active: Filter }) {
       </section>
 
       {/* Hover-preview index of the same set */}
-      <section className="px-6 md:px-12 pb-section-sm section-rule pt-16">
+      <section className="px-gutter pb-section-sm section-rule pt-16">
         <p className="eyebrow mb-10">Index</p>
         <HoverIndexList items={indexItems} />
       </section>
@@ -158,7 +158,7 @@ function PortfolioCard({ project, index }: { project: (typeof projects)[number];
               src={project.image}
               alt={`${project.title} ${project.subtitle ?? ''}`.trim()}
               fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              sizes="(max-width: 639px) 100vw, (max-width: 1024px) 50vw, 33vw"
               quality={90}
               className="attention-grade object-cover group-hover:scale-[1.03] transition-transform duration-swift ease-premium"
               priority={index < 3}

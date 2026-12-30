@@ -48,6 +48,8 @@ module.exports = {
         snug:  '-0.02em',
         label: '0.08em',
       },
+      // A phone on its side.
+      screens: { short: { raw: '(max-height: 500px) and (orientation: landscape)' } },
       fontSize: {
         // Mono label ladder — eyebrows, nav, meta captions. Tracking is part
         // of the token so labels read identically everywhere. 11px is the floor;
@@ -60,15 +62,17 @@ module.exports = {
         'body':     ['0.9375rem', { lineHeight: '1.75' }],
         'body-lg':  ['1.125rem',  { lineHeight: '1.7'  }],
         // Bodoni fluid display ladder — the editorial voice. Line-height
-        // tightens as size grows, matching the global h1-h3 treatment.
+        // tightens as size grows, matching the global h1-h3 treatment. The outer
+        // vw caps only act when the reader enlarges the browser's text.
         'display-sm': ['clamp(1.75rem, 1.2rem + 2vw, 3rem)',    { lineHeight: '1.05', letterSpacing: '-0.02em' }],
-        'display':    ['clamp(2.5rem, 1.5rem + 4.5vw, 5.5rem)', { lineHeight: '0.95', letterSpacing: '-0.03em' }],
-        'display-lg': ['clamp(3.5rem, 2rem + 7vw, 8.5rem)',     { lineHeight: '0.87', letterSpacing: '-0.04em' }],
+        'display':    ['min(clamp(2.5rem, 1.5rem + 4.5vw, 5.5rem), 14vw)', { lineHeight: '0.95', letterSpacing: '-0.03em' }],
+        'display-lg': ['min(clamp(3.5rem, 2rem + 7vw, 8.5rem), 18vw)',     { lineHeight: '0.87', letterSpacing: '-0.04em' }],
         'display-xl': ['clamp(4.5rem, 2.5rem + 10vw, 12rem)',   { lineHeight: '0.85', letterSpacing: '-0.04em' }],
       },
       spacing: {
         // Fluid layout rhythm — matches the existing 10vw/6vw section cadence.
-        'gutter':     'clamp(1.5rem, 4vw, 3rem)',
+        'gutter':     'var(--gutter)', // the page's one side margin, in app/globals.css
+        'tap':        'var(--tap-gap)', // between stacked text links
         'section-sm': 'clamp(4rem, 6vw, 7rem)',
         'section':    'clamp(6rem, 10vw, 12rem)',
         'stack-sm':   'clamp(1rem, 2vw, 1.5rem)',

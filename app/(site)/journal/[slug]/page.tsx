@@ -44,7 +44,7 @@ export default function JournalPost({ params }: { params: { slug: string } }) {
     <main id="main" tabIndex={-1} className="min-h-screen bg-bg text-fg">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <article className="px-6 md:px-12 pt-36 pb-28 max-w-2xl mx-auto">
+      <article className="px-gutter pt-36 pb-28 max-w-2xl mx-auto">
         <Link
           href="/journal"
           className="tap-line link-underline inline-block font-sans text-[0.6875rem] tracking-[0.17em] uppercase text-silver hover:text-bone transition-colors mb-10"
