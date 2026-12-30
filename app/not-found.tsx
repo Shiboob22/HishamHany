@@ -38,13 +38,13 @@ export default function NotFound() {
               </Link>
               <Link
                 href="/"
-                className="link-underline font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300"
+                className="tap-line link-underline font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300"
               >
                 Back to the start →
               </Link>
               <Link
                 href="/contact"
-                className="link-underline font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300"
+                className="tap-line link-underline font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300"
               >
                 Start a project →
               </Link>

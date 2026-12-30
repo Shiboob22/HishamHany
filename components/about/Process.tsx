@@ -63,7 +63,7 @@ export default function Process() {
         <Link
           href="/services"
           data-cursor="View"
-          className="link-underline font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300"
+          className="tap-line link-underline font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300"
         >
           See the client experience →
         </Link>

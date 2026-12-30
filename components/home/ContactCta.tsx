@@ -36,7 +36,7 @@ export default function ContactCta() {
           </Link>
         </div>
         <p className="cta-item font-sans text-label-sm uppercase text-muted mt-10">
-          <a href={`mailto:${SITE.email}`} className="link-underline hover:text-fg transition-colors duration-300">
+          <a href={`mailto:${SITE.email}`} className="tap-line link-underline hover:text-fg transition-colors duration-300">
             {SITE.email}
           </a>
           <span className="mx-3 text-muted">·</span>
@@ -44,7 +44,7 @@ export default function ContactCta() {
             href={SITE.social.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="link-underline hover:text-fg transition-colors duration-300"
+            className="tap-line link-underline hover:text-fg transition-colors duration-300"
           >
             WhatsApp
           </a>

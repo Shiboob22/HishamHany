@@ -50,9 +50,10 @@ module.exports = {
       },
       fontSize: {
         // Mono label ladder — eyebrows, nav, meta captions. Tracking is part
-        // of the token so labels read identically everywhere.
-        'label-xs': ['0.5625rem', { letterSpacing: '0.3em',  lineHeight: '1.4' }],
-        'label-sm': ['0.625rem',  { letterSpacing: '0.25em', lineHeight: '1.4' }],
+        // of the token so labels read identically everywhere. 11px is the floor;
+        // the steps differ by tracking, tuned to keep each label's line width.
+        'label-xs': ['0.6875rem', { letterSpacing: '0.14em', lineHeight: '1.4' }],
+        'label-sm': ['0.6875rem', { letterSpacing: '0.17em', lineHeight: '1.4' }],
         'label':    ['0.6875rem', { letterSpacing: '0.2em',  lineHeight: '1.5' }],
         // Body ladder — mirrors the prose defaults in globals.css.
         'body-sm':  ['0.8125rem', { lineHeight: '1.7'  }],
@@ -94,7 +95,6 @@ module.exports = {
         menu:     'var(--z-menu)',
         header:   'var(--z-header)',
         progress: 'var(--z-progress)',
-        'popover-backdrop': 'var(--z-popover-backdrop)',
         popover:  'var(--z-popover)',
         modal:    'var(--z-modal)',
         'cursor-ring': 'var(--z-cursor-ring)',

@@ -218,7 +218,7 @@ export default function Lightbox({ images, open, title, label, onClose, onNaviga
         ›
       </button>
 
-      <span className="absolute bottom-6 left-1/2 -translate-x-1/2 font-sans text-[0.6rem] tracking-[0.25em] uppercase text-paper/50">
+      <span className="absolute bottom-6 left-1/2 -translate-x-1/2 font-sans text-[0.6875rem] tracking-[0.17em] uppercase text-paper/50">
         {label ? `${label} · ${position}` : position}
       </span>
     </div>

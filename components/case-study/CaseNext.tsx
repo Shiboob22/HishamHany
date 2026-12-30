@@ -72,7 +72,7 @@ export default function CaseNext({
           <p className="eyebrow">Commission</p>
           <Link
             href={`/contact?project=${encodeURIComponent(category)}`}
-            className="link-underline font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300"
+            className="tap-line link-underline font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300"
           >
             Commission {/^[aeiou]/i.test(category) ? 'an' : 'a'} {category.toLowerCase()} production →
           </Link>

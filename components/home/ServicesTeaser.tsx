@@ -9,7 +9,8 @@ import { services } from '@/lib/services'
 import { getProject } from '@/lib/projects'
 import { DUR, MQ, gsapEase, registerMotion } from '@/lib/motion'
 
-const PRODUCTIONS = services.map(({ num, title, eyebrow, coverProject }) => ({
+const PRODUCTIONS = services.map(({ slug, num, title, eyebrow, coverProject }) => ({
+  slug,
   num,
   title,
   note: eyebrow,
@@ -107,10 +108,10 @@ export default function ServicesTeaser() {
       </div>
 
       <div ref={revealRef} className="group/list relative">
-        {PRODUCTIONS.map(({ num, title, note }, i) => (
+        {PRODUCTIONS.map(({ slug, num, title, note }, i) => (
           <Link
             key={num}
-            href="/services"
+            href={`/services#${slug}`}
             data-cursor="Services"
             onPointerEnter={() => activate.current(i)}
             className="service-line group flex items-baseline gap-6 md:gap-10 py-6 border-t border-line last:border-b"

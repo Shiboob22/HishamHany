@@ -21,7 +21,6 @@ interface PageHeaderProps {
    */
   frame?: React.ReactNode
   /** Caption under the frame, eyebrow style. */
-  frameCaption?: string
 }
 
 /**
@@ -29,7 +28,7 @@ interface PageHeaderProps {
  * accent line, optional reading-measure lead, optional viewfinder frame.
  * Keeps every interior page opening on the same editorial beat.
  */
-export default function PageHeader({ eyebrow, title, accent, lead, frame, frameCaption }: PageHeaderProps) {
+export default function PageHeader({ eyebrow, title, accent, lead, frame }: PageHeaderProps) {
   const rootRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -108,7 +107,6 @@ export default function PageHeader({ eyebrow, title, accent, lead, frame, frameC
           {frame}
           <span aria-hidden="true" className="frame-marks" />
         </div>
-        {frameCaption && <figcaption className="eyebrow mt-5">{frameCaption}</figcaption>}
       </figure>
     </div>
   )

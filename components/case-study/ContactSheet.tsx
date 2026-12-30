@@ -38,7 +38,7 @@ const ContactSheet = forwardRef<HTMLDivElement, { images: GalleryImage[]; title:
                 </span>
                 <span className="frame-marks sheet-marks" aria-hidden="true" />
               </button>
-              <span className="sheet-num mt-2 block font-sans text-[0.6rem] tracking-[0.25em] text-paper/50" aria-hidden="true">
+              <span className="sheet-num mt-2 block font-sans text-[0.6875rem] tracking-[0.17em] text-paper/50" aria-hidden="true">
                 {pad(i + 1)}
               </span>
             </li>

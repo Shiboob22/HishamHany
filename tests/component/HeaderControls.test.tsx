@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { renderToString } from 'react-dom/server'
 import { hydrateRoot, type Root } from 'react-dom/client'
-import { act, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 
 // SettingsProvider pulls the motion engine in for intensity; stub it out.
 vi.mock('@/lib/motion', () => ({ setIntensity: vi.fn() }))
@@ -46,6 +46,23 @@ describe('HeaderControls', () => {
     act(() => screen.getByLabelText('Switch to light theme').click())
     expect(document.documentElement.dataset.theme).toBe('light')
     expect(window.localStorage.getItem('hh-theme')).toBeNull()
+  })
+
+  it('closes the settings on an outside press or Escape, not on a press inside', () => {
+    render(<App />)
+    const knob = screen.getByRole('button', { name: /settings/i })
+    const panel = () => screen.queryByRole('dialog', { name: 'Settings' })
+
+    fireEvent.click(knob)
+    fireEvent.pointerDown(screen.getByRole('switch', { name: 'Smooth scroll' }))
+    expect(panel()).toBeInTheDocument()
+    fireEvent.pointerDown(document.body)
+    expect(panel()).toBeNull()
+
+    fireEvent.click(knob)
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(panel()).toBeNull()
+    expect(document.activeElement).toBe(knob)
   })
 
   it('hydrates cleanly when the bootstrap script set dark mode before React', async () => {

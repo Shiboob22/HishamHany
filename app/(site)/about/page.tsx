@@ -72,7 +72,7 @@ export default function AboutPage() {
           <Link
             href="/contact"
             data-cursor="Contact"
-            className="link-underline font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300"
+            className="tap-line link-underline font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300"
           >
             Start a project →
           </Link>

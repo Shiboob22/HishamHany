@@ -50,7 +50,7 @@ export default function HoverIndexList({ items }: { items: IndexItem[] }) {
             className="group flex items-baseline justify-between gap-6 border-t border-fg/15 py-6 no-underline last:border-b">
             <span className="font-serif italic text-[clamp(1rem,2.2vw,1.5rem)] text-muted tabular-nums leading-none">{String(i + 1).padStart(2, '0')}</span>
             <span className="flex-1 font-serif uppercase leading-none tracking-[-0.03em] text-[clamp(1.6rem,5vw,3.4rem)] text-fg transition-[transform,color] duration-swift ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-7 group-hover:text-accent">{it.title}</span>
-            <span className="font-sans text-[0.56rem] uppercase tracking-[0.18em] text-muted text-right">{it.meta}</span>
+            <span className="font-sans text-[0.6875rem] uppercase tracking-[0.06em] text-muted text-right">{it.meta}</span>
           </Row>
         )
       })}

@@ -88,7 +88,7 @@ function BleedScene({ chapter, titleId, eager }: { chapter: ChapterData; titleId
         className="absolute inset-0 pointer-events-none hidden md:block"
         style={{
           background: top
-            ? 'linear-gradient(165deg, rgb(var(--ink-rgb) / 0.8) 0%, rgb(var(--ink-rgb) / 0.45) 32%, rgb(var(--ink-rgb) / 0) 60%)'
+            ? 'linear-gradient(165deg, rgb(var(--ink-rgb) / 0.85) 0%, rgb(var(--ink-rgb) / 0.72) 40%, rgb(var(--ink-rgb) / 0) 72%)'
             : 'linear-gradient(15deg, rgb(var(--ink-rgb) / 0.82) 0%, rgb(var(--ink-rgb) / 0.45) 34%, rgb(var(--ink-rgb) / 0) 62%)',
         }}
       />

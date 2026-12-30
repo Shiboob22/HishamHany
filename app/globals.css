@@ -75,7 +75,6 @@
   --z-menu: 9989;             /* fullscreen menu overlay */
   --z-header: 9990;
   --z-progress: 9991;         /* scroll bar + chapter readout */
-  --z-popover-backdrop: 9992; /* settings panel click-away */
   --z-popover: 9993;          /* settings panel */
   --z-wipe: 9995;             /* route shutter */
   --z-modal: 9996;            /* lightboxes */
@@ -330,6 +329,20 @@ h1, h2, h3 {
     width: max(100%, 44px);
     height: max(100%, 44px);
     transform: translate(-50%, -50%);
+  }
+
+  /* The same for text links that stand in lists, where 44px boxes would steal
+     each other's taps: reaches half of a gap of 1.5rem (1rem from md). */
+  .tap-line {
+    position: relative;
+  }
+  .tap-line::after {
+    content: '';
+    position: absolute;
+    inset: -0.75rem -0.5rem;
+  }
+  @media (min-width: 768px) {
+    .tap-line::after { inset: -0.5rem; }
   }
 
   /* Magnetic pull is driven by GSAP (hooks/useMagnetic.ts), which already
@@ -815,7 +828,8 @@ html[data-vt]::view-transition-group(*) { animation-duration: var(--dur-medium);
    sits on a page that opens on the hero. */
 .stage-scope,
 .stage-vars,
-html:not([data-js]) .site-header:has(~ main [data-scene="hero"]) {
+html:not([data-js]) .site-header:has(~ main [data-scene="hero"]),
+html:not([data-js]):has(.cover-hold) .site-header {
   --bg-rgb:     var(--ink-rgb);
   --fg-rgb:     var(--paper-rgb);
   --muted-rgb:  170 164 152;
@@ -834,6 +848,12 @@ html:not([data-js]) .site-header:has(~ main [data-scene="hero"]) {
   background-color: var(--ink);
   color: var(--paper);
 }
+/* A case study opens on a photograph, not ink: the header's quiet links need
+   the full-strength role to read over it. */
+html:has(.cover-hold) .site-header.stage-vars,
+html:not([data-js]):has(.cover-hold) .site-header { --muted-rgb: var(--fg-rgb); }
+/* Without JS the header can't change roles past the cover, so it stays on it. */
+html:not([data-js]):has(.cover-hold) .site-header { position: absolute; }
 
 /* The header waits for JS to fade it in (Navigation.tsx) — only when JS has
    proven it runs; the bootstrap's failsafe drops data-js if React never

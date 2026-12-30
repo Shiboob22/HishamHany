@@ -118,7 +118,7 @@ function ColorTile({ set, title, onOpen }: TileProps) {
           />
         </div>
       </button>
-      <span className="font-sans text-[0.55rem] tracking-[0.3em] uppercase text-muted text-center">
+      <span className="font-sans text-[0.6875rem] tracking-[0.14em] uppercase text-muted text-center">
         {set.label}
       </span>
     </div>

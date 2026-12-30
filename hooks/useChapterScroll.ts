@@ -187,6 +187,8 @@ function setupImmersive(items: HTMLElement[], hero: HTMLElement | null) {
 
 /** Which scene holds the reader's eye line — the counter's source of truth. */
 function trackActiveChapter(items: HTMLElement[]) {
+  // What follows arrives over the last scene, which is still held beneath it.
+  const after = document.querySelector('.after-chapters')
   let current = -2
   let raf = 0
   const update = () => {
@@ -198,6 +200,7 @@ function trackActiveChapter(items: HTMLElement[]) {
       // Later scenes overlap earlier ones, so the last match is the one on top.
       if (r.top <= mid && r.bottom > mid) index = i
     })
+    if (after && after.getBoundingClientRect().top <= mid) index = -1
     if (index !== current) {
       current = index
       window.dispatchEvent(new CustomEvent<ChapterEventDetail>(CHAPTER_EVENT, { detail: { index, total: items.length } }))

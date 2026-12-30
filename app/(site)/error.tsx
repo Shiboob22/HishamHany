@@ -40,16 +40,16 @@ export default function SiteError({
           </button>
           <Link
             href="/portfolio"
-            className="link-underline font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300"
+            className="tap-line link-underline font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300"
           >
             View the portfolio
           </Link>
         </div>
         <p className="eyebrow mt-12 flex flex-wrap gap-6">
-          <a href={`mailto:${SITE.email}`} className="link-underline hover:text-fg">
+          <a href={`mailto:${SITE.email}`} className="tap-line link-underline hover:text-fg">
             Email
           </a>
-          <a href={SITE.social.whatsapp} target="_blank" rel="noopener noreferrer" className="link-underline hover:text-fg">
+          <a href={SITE.social.whatsapp} target="_blank" rel="noopener noreferrer" className="tap-line link-underline hover:text-fg">
             WhatsApp
           </a>
         </p>

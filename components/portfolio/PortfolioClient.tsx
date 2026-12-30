@@ -74,19 +74,19 @@ export function PortfolioArchive({ active }: { active: Filter }) {
 
       <section className="px-6 md:px-12 pb-16">
         {/* Category rail — shareable filter state */}
-        <nav aria-label="Filter by category" className="flex flex-wrap gap-x-8 gap-y-3 border-t border-line pt-6">
+        <nav aria-label="Filter by category" className="flex flex-wrap gap-x-8 gap-y-6 md:gap-y-4 border-t border-line pt-6">
           {categories.map((c) => (
             <button
               key={c}
               type="button"
               onClick={() => setCategory(c)}
               aria-pressed={active === c}
-              className={`group font-sans text-label-sm uppercase transition-colors duration-300 ${
+              className={`tap-line group font-sans text-label-sm uppercase transition-colors duration-300 ${
                 active === c ? 'text-accent' : 'text-muted hover:text-fg'
               }`}
             >
               {c}
-              <sup className="ml-1.5 font-sans text-[0.55em] text-muted group-hover:text-muted">
+              <sup className="ml-1.5 font-sans text-[1em] text-muted group-hover:text-muted">
                 {counts.get(c)}
               </sup>
             </button>

@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { MOTION } from '@/lib/motion'
 import { useStackedSeam } from '@/hooks/useStackedSeam'
 
@@ -16,6 +16,7 @@ const logos = [
 
 export default function ClientsMarquee() {
   const track = [...logos, ...logos]
+  const [paused, setPaused] = useState(false)
 
   // Stacked seam: the strip dims and shrinks slightly as the lookbook slides
   // over. No rotation — a tipping 170px band reads as breakage, not depth.
@@ -27,6 +28,7 @@ export default function ClientsMarquee() {
       ref={sectionRef}
       data-stacked-seam="marquee"
       style={{
+        position: 'relative',
         overflow: 'hidden',
         padding: '4px 0',
         borderTop: '1px solid rgba(255,255,255,0.08)',
@@ -38,7 +40,7 @@ export default function ClientsMarquee() {
         style={{
           display: 'flex',
           width: 'max-content',
-          animation: `marquee-scroll ${MOTION.ambient.logoMarquee}s linear infinite`,
+          animation: `marquee-scroll ${MOTION.ambient.logoMarquee}s linear infinite ${paused ? 'paused' : 'running'}`,
           willChange: 'transform',
         }}
       >
@@ -54,7 +56,8 @@ export default function ClientsMarquee() {
           >
             <img
               src={logo.src}
-              alt={logo.alt}
+              // The second set only closes the loop: named once, not twice.
+              alt={i < logos.length ? logo.alt : ''}
               className={logo.themed ? 'client-logo' : undefined}
               style={{
                 height: `${logo.h}px`,
@@ -68,6 +71,20 @@ export default function ClientsMarquee() {
             />
           </div>
         ))}
+      </div>
+
+      {/* Nothing to pause under reduced motion: the strip never moves. */}
+      <div className="absolute inset-y-0 right-0 flex items-center bg-bg pl-6 pr-6 motion-reduce:hidden md:pr-12">
+        <button
+          type="button"
+          onClick={() => setPaused((p) => !p)}
+          aria-label={paused ? 'Play client logos' : 'Pause client logos'}
+          className="flex h-11 w-11 items-center justify-center border border-line-strong text-fg/80 transition-colors duration-300 hover:text-fg"
+        >
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+            <path d={paused ? 'M2.5 1v10l8-5z' : 'M2 1h2.5v10H2zM7.5 1H10v10H7.5z'} />
+          </svg>
+        </button>
       </div>
 
       <style>{`

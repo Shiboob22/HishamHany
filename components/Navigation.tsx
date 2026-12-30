@@ -72,20 +72,25 @@ export default function Navigation() {
   // alpha, and logo scale from it — the header never "pops" between states.
   // rAF-throttled, writes a CSS var (no React re-render per scroll frame).
   //
-  // On home the header also takes the stage's dark roles (.stage-vars) while
-  // it sits over the always-ink stage — the hero, the chapters, the portfolio button and
-  // the Statement — so a light-theme visitor never gets ink type on ink.
+  // The header also takes the stage's dark roles (.stage-vars) while it sits
+  // over ink: home's stage (hero to Statement) and a case study's cover. Not
+  // while the menu is open: the header then sits on the menu's own surface.
   useEffect(() => {
     const header = headerRef.current
     if (!header) return
+    const cover = document.querySelector('.cover-hold')
     const stageEnd = isHome ? document.getElementById('about-section') : null
+    const overInk = () =>
+      stageEnd
+        ? stageEnd.getBoundingClientRect().top > header.offsetHeight
+        : !!cover && cover.getBoundingClientRect().bottom > header.offsetHeight
     let raf = 0
     const update = () => {
       raf = 0
       const p = Math.min(1, Math.max(0, (window.scrollY - 80) / 120))
       header.style.setProperty('--nav-p', p.toFixed(3))
       header.toggleAttribute('data-scrolled', p > 0)
-      header.classList.toggle('stage-vars', !!stageEnd && stageEnd.getBoundingClientRect().top > header.offsetHeight)
+      header.classList.toggle('stage-vars', !open && overInk())
     }
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update)
@@ -97,7 +102,7 @@ export default function Navigation() {
       if (raf) cancelAnimationFrame(raf)
       header.classList.remove('stage-vars')
     }
-  }, [isHome])
+  }, [isHome, pathname, open])
 
   // Menu open/close animation
   useEffect(() => {
@@ -158,7 +163,10 @@ export default function Navigation() {
       {/* Header */}
       <header
         ref={headerRef}
-        className="site-header nav-shrink fixed top-0 left-0 right-0 z-header flex items-center justify-between px-8 md:px-12"
+        // Those two pages open over ink, so the first paint already carries the roles.
+        className={`site-header nav-shrink fixed top-0 left-0 right-0 z-header flex items-center justify-between px-6 md:px-12 ${
+          isHome || pathname.startsWith('/work/') ? 'stage-vars' : ''
+        }`}
         style={{ '--nav-p': 0 } as React.CSSProperties}
       >
         {/* Logo — scales down with the header compression, anchored left. */}
@@ -188,7 +196,7 @@ export default function Navigation() {
             // is open underneath the header.
             onClick={() => open && closeMenu(false)}
             data-cursor="Inquire"
-            className="magnetic-btn tap-target font-sans text-[0.6rem] tracking-[0.06em] uppercase text-silver hover:text-bone transition-colors duration-300"
+            className="magnetic-btn tap-target font-sans text-[0.6875rem] tracking-[0.06em] uppercase text-silver hover:text-bone transition-colors duration-300"
           >
             Inquire
           </a>
@@ -219,7 +227,7 @@ export default function Navigation() {
         role="dialog"
         aria-modal="true"
         aria-label="Menu"
-        className="fixed inset-0 z-menu bg-bg/95 hidden flex-col justify-between px-8 md:px-16 py-24"
+        className="fixed inset-0 z-menu bg-bg/95 hidden flex-col pt-20"
       >
         {/* Background ambient */}
         <div
@@ -229,59 +237,67 @@ export default function Navigation() {
           }}
         />
 
-        {/* Links */}
-        <nav ref={linksRef} className="flex flex-col gap-2 mt-auto">
-          {navLinks.map(({ label, href, num }) => {
-            const active = isCurrent(href, pathname)
-            return (
-              <div key={label} className="nav-link-item overflow-hidden">
-                <Link
-                  href={href}
-                  data-route-direct=""
-                  onClick={(e) => onMenuLinkClick(e, href)}
-                  aria-current={active ? 'page' : undefined}
-                  className="group flex items-baseline gap-6 py-3 w-full text-left"
-                >
-                  <span
-                    className={`font-sans text-[0.55rem] tracking-[0.06em] uppercase transition-colors duration-swift min-w-[2rem] ${
-                      active ? 'text-ember' : 'text-muted group-hover:text-ember'
-                    }`}
+        {/* Scrolls below the header when a short screen can't hold it all. */}
+        <div
+          data-lenis-prevent
+          className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-6 pb-8 md:px-16 md:pb-10"
+        >
+          {/* Links */}
+          <nav ref={linksRef} className="mt-auto flex shrink-0 flex-col gap-2">
+            {navLinks.map(({ label, href, num }) => {
+              const active = isCurrent(href, pathname)
+              return (
+                <div key={label} className="nav-link-item overflow-hidden">
+                  <Link
+                    href={href}
+                    data-route-direct=""
+                    onClick={(e) => onMenuLinkClick(e, href)}
+                    aria-current={active ? 'page' : undefined}
+                    className="group flex items-baseline gap-4 md:gap-6 py-3 w-full text-left"
                   >
-                    {num}
-                  </span>
-                  <span
-                    className={`font-serif text-[clamp(3rem,8vw,7rem)] transition-colors duration-swift uppercase ${
-                      active ? 'text-ember italic' : 'text-bone group-hover:text-silver'
-                    }`}
-                    style={{ fontWeight: 400, lineHeight: 1 }}
-                  >
-                    {label}
-                  </span>
-                </Link>
-              </div>
-            )
-          })}
-        </nav>
+                    <span
+                      className={`font-sans text-[0.6875rem] tracking-[0.06em] uppercase transition-colors duration-swift min-w-[2rem] ${
+                        active ? 'text-ember' : 'text-muted group-hover:text-ember'
+                      }`}
+                    >
+                      {num}
+                    </span>
+                    {/* Sized by width and height: the longest word fits a 320px
+                        phone, and all five lines fit a laptop. */}
+                    <span
+                      className={`font-serif text-[clamp(2.25rem,min(11.5vw,20svh_-_5rem),7rem)] md:text-[clamp(2.25rem,min(8vw,20svh_-_5rem),7rem)] transition-colors duration-swift uppercase ${
+                        active ? 'text-ember italic' : 'text-bone group-hover:text-silver'
+                      }`}
+                      style={{ fontWeight: 400, lineHeight: 1 }}
+                    >
+                      {label}
+                    </span>
+                  </Link>
+                </div>
+              )
+            })}
+          </nav>
 
-        {/* Footer strip */}
-        <div className="flex items-end justify-between mt-16 pt-8 border-t border-line">
-          <div className="flex flex-wrap gap-6">
-            {SOCIAL_LINKS.map(({ label, href, external }) => (
-              <a
-                key={label}
-                href={href}
-                {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className="link-underline font-sans text-[0.55rem] tracking-[0.05em] uppercase text-muted hover:text-bone transition-colors duration-300"
-              >
-                {label}
-              </a>
-            ))}
-          </div>
-          <div className="flex items-center gap-4">
-            <Logo size={30} className="text-muted" />
-            <p className="font-sans text-[0.55rem] tracking-[0.04em] uppercase text-muted">
-              Available for projects
-            </p>
+          {/* Footer strip */}
+          <div className="mt-12 flex shrink-0 flex-wrap items-center justify-between gap-6 border-t border-line pt-8">
+            <div className="flex flex-wrap gap-x-6 gap-y-6 md:gap-y-4">
+              {SOCIAL_LINKS.map(({ label, href, external }) => (
+                <a
+                  key={label}
+                  href={href}
+                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  className="tap-line link-underline font-sans text-[0.6875rem] tracking-[0.05em] uppercase text-muted hover:text-bone transition-colors duration-300"
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
+            <div className="flex items-center gap-4">
+              <Logo size={30} className="text-muted" />
+              <p className="font-sans text-[0.6875rem] tracking-[0.04em] uppercase text-muted">
+                Available for projects
+              </p>
+            </div>
           </div>
         </div>
       </div>
