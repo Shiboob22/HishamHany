@@ -17,12 +17,14 @@ export interface Scene {
   coverFrom?: number
   /** Side of the cover (0 left, 100 right) a phone keeps, where the subject is off centre. */
   coverX?: number
+  /** Part of the cover's width (from%, to%) a phone must show whole, for a subject too wide to crop. Replaces coverX. */
+  coverSpan?: [number, number]
 }
 
 export const scenes: Record<string, Scene> = {
   // Cars: a light travels over the bodywork in the dark.
   'mercedes-benz-gle-450-detail-study': { kind: 'beam', frames: ['-037'] },
-  'seat-ibiza-dealer-campaign': { kind: 'beam', frames: ['-004', '-003', '-002'] },
+  'seat-ibiza-dealer-campaign': { kind: 'beam', frames: ['-004', '-003', '-002'], coverSpan: [13, 89] },
   'volkswagen-jetta-showroom-campaign': { kind: 'beam', frames: ['-029'], coverX: 33 },
   'glide-electric-scooter-launch': { kind: 'beam', frames: ['-027', '-022', '-020'] },
 

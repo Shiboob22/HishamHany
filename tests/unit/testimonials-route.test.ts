@@ -24,4 +24,14 @@ describe('GET /api/testimonials (public)', () => {
     // The route applies a `where(eq(visible, true))` filter; assert it was issued.
     expect(__lastCall('where')).toBeDefined()
   })
+
+  it('answers with no quotes, not a 500, when the database is unavailable', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {})
+    __queue(Promise.reject(new Error('connection refused')))
+    const res = await GET()
+    expect(res.status).toBe(200)
+    expect(await res.json()).toEqual([])
+    expect(log).toHaveBeenCalled()
+    log.mockRestore()
+  })
 })

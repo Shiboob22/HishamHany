@@ -31,7 +31,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const description =
     project.editorial?.overview?.[0] ??
     project.description ??
-    `${project.category} photography for ${project.client} (${project.year}) by ${SITE.name}.`
+    `${project.category} photography${project.client ? ` for ${project.client}` : ''} (${project.year}) by ${SITE.name}.`
   return {
     title,
     description,
@@ -92,7 +92,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(project)) }}
       />
 
-      <CaseCover project={project} size={withDimensions([project.image])[0]} from={scene?.coverFrom} x={scene?.coverX} />
+      <CaseCover project={project} size={withDimensions([project.image])[0]} from={scene?.coverFrom} x={scene?.coverX} span={scene?.coverSpan} />
       <CaseMeta project={project} />
       <CaseOverview project={project} />
 
@@ -110,7 +110,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
         <FeatureSlot key={key} featureKey={key} />
       ))}
 
-      <CaseQuote client={project.client} />
+      {project.client && <CaseQuote client={project.client} />}
 
       {adjacent && <CaseNext related={related} next={adjacent.next} category={project.category} />}
 

@@ -37,11 +37,11 @@ const raw: RawProject[] = [
   { id: 13, title: 'Glitch — Kanta', category: 'Fashion', year: '2024', client: 'Glitch Goods', image: '/images/Fashion/GLITCH%20GOODS/kanta/Glitch_kanta-001.JPG', aspect: 'portrait' },
   { id: 14, title: 'Glitch — Circle KK', category: 'Fashion', year: '2024', client: 'Glitch Goods', image: '/images/Fashion/GLITCH%20GOODS/circle%20kk/Glitch_circlekk-001.JPG', aspect: 'portrait' },
   { id: 15, title: 'Glitch — Bag', category: 'Fashion', year: '2024', client: 'Glitch Goods', image: '/images/Fashion/GLITCH%20GOODS/bag/Glitch_bag-001.JPG', aspect: 'portrait' },
-  { id: 4, title: 'Isis Festival', category: 'Editorial', year: '2023', client: 'Events & Press', image: '/images/Events/Isis%20festival%20event/Isis_glitchybag-001.jpg', aspect: 'portrait' },
+  { id: 4, title: 'Isis Festival', category: 'Editorial', year: '2023', client: '', image: '/images/Events/Isis%20festival%20event/Isis_glitchybag-001.jpg', aspect: 'portrait' },
   { id: 9, title: 'Volkswagen Jetta', category: 'Automotive', year: '2024', client: 'El Koptan Cars', image: '/images/Automotive/koptan%20jetta/hero%20jetta.JPG', aspect: 'landscape' },
   { id: 16, title: 'Glide Scooter', category: 'Automotive', year: '2024', client: 'Glide', image: '/images/Automotive/Glide%20scooter/hero.JPG', aspect: 'landscape', colorized: true },
-  { id: 5, title: 'Seat Ibiza', category: 'Automotive', year: '2024', client: 'Automotive Campaign', image: '/images/Automotive/Seat%20ibiza/Hero.JPG', aspect: 'landscape' },
-  { id: 6, title: 'New Capital', category: 'Editorial', year: '2023', client: 'Architectural Editorial', image: '/images/New%20capital/NewCapital_architecture-%20Hero.JPG', aspect: 'landscape' },
+  { id: 5, title: 'Seat Ibiza', category: 'Automotive', year: '2024', client: '', image: '/images/Automotive/Seat%20ibiza/Hero.JPG', aspect: 'landscape' },
+  { id: 6, title: 'New Capital', category: 'Editorial', year: '2023', client: '', image: '/images/New%20capital/NewCapital_architecture-%20Hero.JPG', aspect: 'landscape' },
 ]
 
 async function seed() {

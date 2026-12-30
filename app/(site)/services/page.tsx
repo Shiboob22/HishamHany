@@ -42,7 +42,7 @@ export default function ServicesPage() {
       <ServicesSheet frames={frames} />
 
       {services.map((service, i) => (
-        <ProductionBlock key={service.slug} service={service} flip={i % 2 === 1} />
+        <ProductionBlock key={service.slug} service={service} image={frames.find((f) => f.slug === service.slug)?.image} flip={i % 2 === 1} />
       ))}
 
       <WorkflowSection />

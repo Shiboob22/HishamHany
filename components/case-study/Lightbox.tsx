@@ -196,7 +196,7 @@ export default function Lightbox({ images, open, title, label, onClose, onNaviga
         type="button"
         onClick={(e) => { e.stopPropagation(); onClose() }}
         aria-label="Close viewer"
-        className="tap-target absolute top-6 right-6 text-paper/70 hover:text-paper font-sans text-[0.7rem] tracking-[0.3em] uppercase"
+        className="tap-target absolute top-6 right-6 text-paper/70 hover:text-paper font-sans text-label-xs uppercase"
       >
         Close
       </button>
@@ -218,7 +218,7 @@ export default function Lightbox({ images, open, title, label, onClose, onNaviga
         ›
       </button>
 
-      <span className="absolute bottom-6 left-1/2 -translate-x-1/2 font-sans text-[0.6rem] tracking-[0.25em] uppercase text-paper/50">
+      <span className="absolute bottom-6 left-1/2 -translate-x-1/2 font-sans text-label-xs uppercase text-paper/80">
         {label ? `${label} · ${position}` : position}
       </span>
     </div>

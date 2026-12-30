@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import PortfolioClient, { PortfolioArchive } from '@/components/portfolio/PortfolioClient'
-import { projects } from '@/lib/projects'
+import { gridProjects } from '@/lib/projects'
 import { SITE, portfolioJsonLd } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: `Fashion & Automotive Photography Portfolio, Cairo | ${SITE.name}`,
   description:
-    'The complete record — fashion, automotive, commercial, and editorial photography. Campaigns and case studies by Hisham Hany, Cairo.',
+    'Selected fashion, automotive, commercial, and editorial photography: campaigns and case studies by Hisham Hany, Cairo.',
   alternates: { canonical: '/portfolio' },
 }
 
@@ -25,7 +25,7 @@ export default function PortfolioPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
-            portfolioJsonLd(projects.map((p) => ({ name: p.title, url: `/work/${p.slug}` })))
+            portfolioJsonLd(gridProjects.map((p) => ({ name: p.title, url: `/work/${p.slug}` })))
           ),
         }}
       />

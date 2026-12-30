@@ -13,11 +13,12 @@ import { CHAPTER, MQ, SCENE, registerMotion } from '@/lib/motion'
  * entering, 1 is the stage filling the screen, 1 + hold is its release.
  */
 const build: Record<SceneKind, (stage: HTMLElement, tl: gsap.core.Timeline, hold: number, scene: Scene) => void> = {
-  // The lit gap in the shade crosses the photo, then the lights come up.
+  // The lit gap in the shade crosses the photos as they rise, and the lights are
+  // up before the first one (the top row on a phone) is centred on the screen.
   beam(stage, tl, hold) {
     const shade = stage.querySelector('.scene-shade')
-    tl.fromTo(shade, { xPercent: -24, opacity: 1 }, { xPercent: 16, duration: 0.6 + hold * 0.6 }, 0.4)
-      .to(shade, { opacity: 0, duration: hold * 0.3 }, 1 + hold * 0.5)
+    tl.fromTo(shade, { xPercent: -24, opacity: 1 }, { xPercent: 16, duration: 0.55 }, 0.05)
+      .to(shade, { opacity: 0, duration: 0.25 }, 0.35)
       .fromTo(stage.querySelectorAll('img'), { scale: 1.12 }, { scale: 1, duration: 1 + hold * 0.8 }, 0)
   },
 

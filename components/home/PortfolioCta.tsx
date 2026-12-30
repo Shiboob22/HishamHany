@@ -5,7 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { gsap } from 'gsap'
 import type { GalleryImage } from '@/lib/galleries'
-import { projects } from '@/lib/projects'
+import { gridProjects } from '@/lib/projects'
 import { MOTION, MQ, registerMotion } from '@/lib/motion'
 
 /** Resting angle of each print while they lie in a pile, degrees. */
@@ -57,7 +57,7 @@ export default function PortfolioCta({ plates }: { plates: GalleryImage[] }) {
         <h2 id="portfolio-title" className="normal-case font-serif text-display text-paper">
           Portfolio
         </h2>
-        <p className="font-sans text-body-sm text-paper/70">{projects.length} projects</p>
+        <p className="font-sans text-body-sm text-paper/70">{gridProjects.length} projects</p>
       </div>
 
       <Link href="/portfolio" data-cursor="View" className="portfolio-link block text-center">

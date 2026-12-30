@@ -41,11 +41,16 @@ test.describe('server-rendered HTML', () => {
     expect(html).toContain('mailto:')
   })
 
-  test('portfolio ships its heading and a link to every case study', async ({ request }) => {
+  test('portfolio ships its heading and a link to every listed case study; archived ones stay live', async ({ request }) => {
     const html = renderedHtml(await (await request.get('/portfolio')).text())
     expect(html.match(/<h1[\s>]/g) ?? []).toHaveLength(1)
     for (const p of projects) {
-      expect(html, `missing link to /work/${p.slug}`).toContain(`href="/work/${p.slug}"`)
+      const link = `href="/work/${p.slug}"`
+      if (!p.archived) expect(html, `missing link to /work/${p.slug}`).toContain(link)
+      else {
+        expect(html).not.toContain(link)
+        expect((await request.get(`/work/${p.slug}`)).status()).toBe(200)
+      }
     }
   })
 

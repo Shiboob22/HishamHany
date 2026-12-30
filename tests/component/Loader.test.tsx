@@ -66,6 +66,7 @@ describe('Loader — the viewfinder intro', () => {
     timelines = []
     tickers = []
     sessionStorage.clear()
+    ;(window as Window & { __hhIntroAt?: number }).__hhIntroAt = performance.now()
     Object.defineProperty(window, 'scrollY', { value: 0, configurable: true })
   })
   afterEach(() => {
@@ -98,10 +99,9 @@ describe('Loader — the viewfinder intro', () => {
     expect(timelines).toHaveLength(0)
   })
 
-  it('claims the intro, remembers it for the session, and holds the release', () => {
+  it('claims the intro and holds the release', () => {
     const { onEntered } = mount('full')
     expect(html.dataset.intro).toBe('run')
-    expect(sessionStorage.getItem('hh-intro')).toBe('1')
     expect(onEntered).not.toHaveBeenCalled()
     // The count runs on the ticker, driven by real progress.
     expect(tickers).toHaveLength(1)
@@ -109,6 +109,13 @@ describe('Loader — the viewfinder intro', () => {
 
   it('skips straight to the finished page when the reader arrives mid-page', () => {
     Object.defineProperty(window, 'scrollY', { value: 1200, configurable: true })
+    const { onEntered } = mount('full')
+    expect(html.dataset.intro).toBe('done')
+    expect(onEntered).toHaveBeenCalledOnce()
+  })
+
+  it('shows the page instead when it hydrates too late to finish in time', () => {
+    ;(window as Window & { __hhIntroAt?: number }).__hhIntroAt = performance.now() - LOAD.maxWait * 1000 - 1
     const { onEntered } = mount('full')
     expect(html.dataset.intro).toBe('done')
     expect(onEntered).toHaveBeenCalledOnce()
@@ -148,9 +155,9 @@ describe('Loader — the viewfinder intro', () => {
   })
 
   it('hands the starting state back if unmounted mid-intro, so a re-run replays', () => {
-    const { unmount } = mount('short')
+    const { unmount } = mount('full')
     expect(html.dataset.intro).toBe('run')
     unmount()
-    expect(html.dataset.intro).toBe('short')
+    expect(html.dataset.intro).toBe('full')
   })
 })

@@ -71,7 +71,8 @@ export default function Logo({ className = '', size = 48, variant = 'mark', show
       aria-label="Hisham Hany"
     >
       {variant === 'mark' ? (
-        <path d={COMPACT_MONOGRAM} />
+        // The drawn hairlines are under a fifth of a pixel at header size: the stroke gives them body.
+        <path d={COMPACT_MONOGRAM} stroke="currentColor" strokeWidth={24} />
       ) : (
         <>
           <path d={MONOGRAM} />

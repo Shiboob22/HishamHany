@@ -48,9 +48,11 @@ test.describe('Reduced motion', () => {
     expect(['none', 'inset(0% 0%)', 'inset(0px 0px)']).toContain(clip)
   })
 
-  test('portfolio featured strip swipes natively (no pinning)', async ({ page }) => {
+  test('portfolio is one plain grid (no pinning, each project once)', async ({ page }) => {
     await page.goto('/portfolio')
-    await expect(page.getByText('Featured — scroll')).toBeVisible()
+    const hrefs = await page.locator('main a[href^="/work/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
+    expect(hrefs.length).toBeGreaterThan(0)
+    expect(new Set(hrefs).size).toBe(hrefs.length)
     expect(await page.locator('.pin-spacer').count()).toBe(0)
   })
 })
@@ -67,5 +69,21 @@ test.describe('Full motion', () => {
     await expect(page.locator('#contact')).toBeVisible({ timeout: 30_000 })
     const cursor = await page.evaluate(() => getComputedStyle(document.body).cursor)
     expect(cursor).not.toBe('none')
+  })
+
+  test('a full-bleed chapter keeps its title above the photograph', async ({ page }) => {
+    await page.goto('/')
+    const title = page.locator('#work .chapter-line', { hasText: 'New Administrative Capital' })
+    await title.evaluate((el) => el.scrollIntoView({ block: 'center' }))
+    await expect
+      .poll(() =>
+        title.evaluate((el) => {
+          const r = el.getBoundingClientRect()
+          const stack = document.elementsFromPoint(r.left + 20, r.top + r.height / 2)
+          const photo = stack.findIndex((e) => e.matches('.plate-img'))
+          return stack.includes(el) && (photo === -1 || stack.indexOf(el) < photo)
+        }),
+      )
+      .toBe(true)
   })
 })

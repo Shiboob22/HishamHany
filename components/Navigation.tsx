@@ -24,6 +24,9 @@ const navLinks = [
   { label: 'Contact',    href: '/contact',    num: '05' },
 ]
 
+/** Inline from this width (Tailwind lg); the menu button takes over below it. */
+const WIDE = '(min-width: 1024px)'
+
 const MENU_ID = 'site-menu'
 
 /** Case studies live under /work but belong to the Portfolio section. */
@@ -74,18 +77,21 @@ export default function Navigation() {
   //
   // On home the header also takes the stage's dark roles (.stage-vars) while
   // it sits over the always-ink stage — the hero, the chapters, the portfolio button and
-  // the Statement — so a light-theme visitor never gets ink type on ink.
+  // the Statement — so a light-theme visitor never gets ink type on ink. A case
+  // study's cover is the same dark stage.
   useEffect(() => {
     const header = headerRef.current
     if (!header) return
-    const stageEnd = isHome ? document.getElementById('about-section') : null
     let raf = 0
     const update = () => {
       raf = 0
       const p = Math.min(1, Math.max(0, (window.scrollY - 80) / 120))
       header.style.setProperty('--nav-p', p.toFixed(3))
       header.toggleAttribute('data-scrolled', p > 0)
-      header.classList.toggle('stage-vars', !!stageEnd && stageEnd.getBoundingClientRect().top > header.offsetHeight)
+      const about = isHome && document.getElementById('about-section')
+      const cover = document.querySelector('.cover-hold')
+      const stageEnd = about ? about.getBoundingClientRect().top : cover ? cover.getBoundingClientRect().bottom : 0
+      header.classList.toggle('stage-vars', stageEnd > header.offsetHeight)
     }
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update)
@@ -97,7 +103,7 @@ export default function Navigation() {
       if (raf) cancelAnimationFrame(raf)
       header.classList.remove('stage-vars')
     }
-  }, [isHome])
+  }, [isHome, pathname])
 
   // Menu open/close animation
   useEffect(() => {
@@ -141,6 +147,15 @@ export default function Navigation() {
     return () => document.removeEventListener('keydown', onKey)
   }, [open, closeMenu])
 
+  // Growing past the breakpoint hides the toggle, so an open menu closes with it.
+  useEffect(() => {
+    if (!open) return
+    const wide = window.matchMedia(WIDE)
+    const onChange = () => wide.matches && closeMenu(false)
+    wide.addEventListener('change', onChange)
+    return () => wide.removeEventListener('change', onChange)
+  }, [open, closeMenu])
+
   // Menu links are real anchors (prefetch, open in new tab), marked
   // data-route-direct so RouteWipe leaves them alone: the open overlay is
   // already covering the page, so there's no shutter to play — the route
@@ -181,6 +196,24 @@ export default function Navigation() {
 
         {/* Right side */}
         <div className="flex items-center gap-6 md:gap-8">
+          <nav aria-label="Primary" className="hidden lg:flex items-center gap-8">
+            {navLinks.slice(1).map(({ label, href }) => {
+              const active = isCurrent(href, pathname)
+              return (
+                <Link
+                  key={label}
+                  href={href}
+                  aria-current={active ? 'page' : undefined}
+                  className={`tap-target font-sans text-label-sm uppercase transition-colors duration-300 ${
+                    active ? 'text-ember' : 'text-bone hover:text-silver'
+                  }`}
+                >
+                  {label}
+                </Link>
+              )
+            })}
+          </nav>
+
           <a
             ref={inquireRef}
             href="/contact"
@@ -188,7 +221,7 @@ export default function Navigation() {
             // is open underneath the header.
             onClick={() => open && closeMenu(false)}
             data-cursor="Inquire"
-            className="magnetic-btn tap-target font-sans text-[0.6rem] tracking-[0.06em] uppercase text-silver hover:text-bone transition-colors duration-300"
+            className="magnetic-btn tap-target lg:hidden font-sans text-label-sm uppercase text-bone hover:text-silver transition-colors duration-300"
           >
             Inquire
           </a>
@@ -203,7 +236,7 @@ export default function Navigation() {
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls={MENU_ID}
-            className="tap-target flex flex-col gap-[5px] group"
+            className="tap-target flex lg:hidden flex-col gap-[5px] group"
           >
             <span className={`block h-px w-6 bg-bone transition-all duration-swift origin-center ${open ? 'rotate-45 translate-y-[6px]' : ''}`} />
             <span className={`block h-px bg-bone transition-all duration-swift ${open ? 'w-0 opacity-0' : 'w-4'}`} />
@@ -243,7 +276,7 @@ export default function Navigation() {
                   className="group flex items-baseline gap-6 py-3 w-full text-left"
                 >
                   <span
-                    className={`font-sans text-[0.55rem] tracking-[0.06em] uppercase transition-colors duration-swift min-w-[2rem] ${
+                    className={`font-sans text-label-xs uppercase transition-colors duration-swift min-w-[2rem] ${
                       active ? 'text-ember' : 'text-muted group-hover:text-ember'
                     }`}
                   >
@@ -271,7 +304,7 @@ export default function Navigation() {
                 key={label}
                 href={href}
                 {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className="link-underline font-sans text-[0.55rem] tracking-[0.05em] uppercase text-muted hover:text-bone transition-colors duration-300"
+                className="link-underline eyebrow hover:text-bone transition-colors duration-300"
               >
                 {label}
               </a>
@@ -279,7 +312,7 @@ export default function Navigation() {
           </div>
           <div className="flex items-center gap-4">
             <Logo size={30} className="text-muted" />
-            <p className="font-sans text-[0.55rem] tracking-[0.04em] uppercase text-muted">
+            <p className="eyebrow">
               Available for projects
             </p>
           </div>

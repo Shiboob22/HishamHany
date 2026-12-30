@@ -50,13 +50,14 @@ module.exports = {
       },
       fontSize: {
         // Mono label ladder — eyebrows, nav, meta captions. Tracking is part
-        // of the token so labels read identically everywhere.
-        'label-xs': ['0.5625rem', { letterSpacing: '0.3em',  lineHeight: '1.4' }],
-        'label-sm': ['0.625rem',  { letterSpacing: '0.25em', lineHeight: '1.4' }],
-        'label':    ['0.6875rem', { letterSpacing: '0.2em',  lineHeight: '1.5' }],
+        // of the token so labels read identically everywhere. Floors: labels 12px,
+        // body 16px (tests/unit/design-tokens.test.ts).
+        'label-xs': ['0.75rem',   { letterSpacing: '0.1em',  lineHeight: '1.4' }],
+        'label-sm': ['0.8125rem', { letterSpacing: '0.1em',  lineHeight: '1.4' }],
+        'label':    ['0.875rem',  { letterSpacing: '0.1em',  lineHeight: '1.5' }],
         // Body ladder — mirrors the prose defaults in globals.css.
-        'body-sm':  ['0.8125rem', { lineHeight: '1.7'  }],
-        'body':     ['0.9375rem', { lineHeight: '1.75' }],
+        'body-sm':  ['1rem',      { lineHeight: '1.65' }],
+        'body':     ['1.0625rem', { lineHeight: '1.75' }],
         'body-lg':  ['1.125rem',  { lineHeight: '1.7'  }],
         // Bodoni fluid display ladder — the editorial voice. Line-height
         // tightens as size grows, matching the global h1-h3 treatment.
@@ -68,7 +69,7 @@ module.exports = {
       spacing: {
         // Fluid layout rhythm — matches the existing 10vw/6vw section cadence.
         'gutter':     'clamp(1.5rem, 4vw, 3rem)',
-        'section-sm': 'clamp(4rem, 6vw, 7rem)',
+        'section-sm': 'clamp(3rem, 6vw, 7rem)',
         'section':    'clamp(6rem, 10vw, 12rem)',
         'stack-sm':   'clamp(1rem, 2vw, 1.5rem)',
         'stack':      'clamp(2rem, 4vw, 3.5rem)',

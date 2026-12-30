@@ -22,6 +22,7 @@ import {
   MQ,
 } from '@/animations/tokens'
 import { PRESETS } from '@/animations/presets'
+import { MOTION } from '@/lib/motion'
 
 describe('motion tokens v2', () => {
   it('derives the duration scale from the base unit', () => {
@@ -75,16 +76,16 @@ describe('motion tokens v2', () => {
   it('keeps the intro honest and bounded', () => {
     // A warm cache still reads as a deliberate beat, but the count can never
     // be held past the asset deadline.
-    expect(LOAD.minCount).toBe(DUR.cinematic)
     expect(LOAD.minCount).toBeLessThan(LOAD.maxWait)
     // Hero copy starts rising before the page is released, both inside the open.
     expect(LOAD.copyAt).toBeGreaterThan(0)
     expect(LOAD.copyAt).toBeLessThan(LOAD.releaseAt)
     expect(LOAD.releaseAt).toBeLessThan(1)
-    // The bootstrap's failsafe must outlast the slowest legitimate intro, or
-    // it would yank a slow connection's intro mid-handoff.
-    expect(LOAD.failsafe).toBeGreaterThan(LOAD.maxWait + LOAD.hold + LOAD.out + LOAD.open)
-    expect(LOAD.watchdog).toBeGreaterThan(0)
+    // The page is free within 800ms, header fade included.
+    const openAt = LOAD.maxWait + LOAD.out * 0.5
+    expect(LOAD.cap).toBeLessThanOrEqual(0.8)
+    expect(openAt + LOAD.open).toBeLessThan(LOAD.cap)
+    expect(openAt + LOAD.open * LOAD.releaseAt + MOTION.load.nav.dur).toBeLessThan(LOAD.cap)
   })
 
   it('keeps every chapter drift inside the image overscan', () => {

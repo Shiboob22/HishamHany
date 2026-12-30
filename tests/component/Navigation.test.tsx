@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen, fireEvent, within } from '@testing-library/react'
 
 // Mock the router + the animation engine; we assert DOM/state, not tweens.
 const push = vi.fn()
@@ -43,9 +43,20 @@ describe('Navigation', () => {
 
   it('exposes all primary navigation links', () => {
     render(<Navigation />)
+    const menu = within(document.getElementById('site-menu')!)
     for (const label of ['Home', 'Portfolio', 'Services', 'About', 'Contact']) {
-      expect(screen.getByText(label)).toBeInTheDocument()
+      expect(menu.getByText(label)).toBeInTheDocument()
     }
+  })
+
+  it('shows the four sections inline from lg, and the menu button only below it', () => {
+    pathname.mockReturnValue('/services')
+    render(<Navigation />)
+    const inline = screen.getByRole('navigation', { name: 'Primary' })
+    expect(inline).toHaveClass('hidden', 'lg:flex')
+    expect(within(inline).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/portfolio', '/services', '/about', '/contact'])
+    expect(within(inline).getByRole('link', { name: 'Services' })).toHaveAttribute('aria-current', 'page')
+    expect(openButton()).toHaveClass('lg:hidden')
   })
 
   // Journal lives in the footer until it is posting regularly again; a quiet
@@ -70,6 +81,21 @@ describe('Navigation', () => {
     pathname.mockReturnValue('/work/mercedes-benz-gle-450-detail-study')
     render(<Navigation />)
     expect(screen.getByRole('link', { name: /02\s*Portfolio/i })).toHaveAttribute('aria-current', 'page')
+  })
+
+  it('takes the dark roles over a case-study cover, in either theme, and drops them below it', () => {
+    pathname.mockReturnValue('/work/seat-ibiza-dealer-campaign')
+    const { container } = render(<><Navigation /><div className="cover-hold" /></>)
+    const header = container.querySelector('header')!
+    const bottom = (px: number) => vi.spyOn(container.querySelector('.cover-hold')!, 'getBoundingClientRect').mockReturnValue({ bottom: px } as DOMRect)
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => { cb(0); return 0 })
+    bottom(800)
+    fireEvent.scroll(window)
+    expect(header).toHaveClass('stage-vars')
+    bottom(-1)
+    fireEvent.scroll(window)
+    expect(header).not.toHaveClass('stage-vars')
+    vi.restoreAllMocks()
   })
 
   it('locks page scroll when the menu opens and restores it on close', () => {

@@ -27,8 +27,6 @@ const chapter: ChapterData = {
   title: 'Seat',
   subtitle: 'Ibiza',
   category: 'Automotive',
-  creditLabel: 'Commission',
-  credit: 'Dealer campaign',
   year: '2024',
   image: { src: '/images/Automotive/Seat%20ibiza/Hero.JPG', w: 2500, h: 1667, alt: 'White Seat Ibiza' },
   composition: 'bleed',

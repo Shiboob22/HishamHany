@@ -31,7 +31,7 @@ export default function HeaderControls() {
         onClick={() => startThemeTransition(s.toggleTheme, { originEl: themeBtnRef.current })}
         aria-label={nextMode ? `Switch to ${nextMode.toLowerCase()} theme` : 'Toggle theme'}
         data-cursor={nextMode ?? 'Theme'}
-        className="magnetic-btn tap-target group inline-flex items-center gap-2 font-sans text-[0.55rem] tracking-[0.14em] uppercase text-silver hover:text-bone transition-colors duration-300"
+        className="magnetic-btn tap-target group inline-flex items-center gap-2 font-sans text-label-xs uppercase text-bone hover:text-silver transition-colors duration-300"
       >
         {!mounted ? <ContrastIcon /> : isDark ? <SunIcon /> : <MoonIcon />}
         <span className="hidden sm:inline">{nextMode ?? 'Theme'}</span>
@@ -44,7 +44,7 @@ export default function HeaderControls() {
           onClick={() => setOpen((v) => !v)}
           aria-label="Appearance & motion settings"
           aria-expanded={open}
-          className="tap-target group flex h-7 w-7 items-center justify-center text-silver hover:text-bone transition-colors duration-300"
+          className="tap-target group flex h-7 w-7 items-center justify-center text-bone hover:text-silver transition-colors duration-300"
         >
           <TuneIcon />
         </button>
@@ -64,13 +64,13 @@ export default function HeaderControls() {
               aria-label="Settings"
               className="absolute right-0 top-10 z-popover w-64 border border-line bg-bg/95 backdrop-blur-md p-5 shadow-[0_24px_60px_-24px_rgb(var(--ink-rgb)/0.55)]"
             >
-              <p className="font-sans text-[0.5rem] tracking-[0.3em] uppercase text-muted mb-4">
+              <p className="eyebrow mb-4">
                 Appearance
               </p>
 
               {/* Accent */}
               <div className="flex items-center justify-between mb-5">
-                <label htmlFor="hh-accent" className="font-sans text-[0.62rem] text-fg/80">Accent</label>
+                <label htmlFor="hh-accent" className="font-sans text-xs text-fg/80">Accent</label>
                 <div className="flex items-center gap-2">
                   <input
                     id="hh-accent"
@@ -83,7 +83,7 @@ export default function HeaderControls() {
                   <button
                     type="button"
                     onClick={s.resetAccent}
-                    className="font-sans text-[0.5rem] tracking-[0.15em] uppercase text-muted hover:text-accent transition-colors"
+                    className="eyebrow hover:text-accent transition-colors"
                   >
                     Reset
                   </button>
@@ -92,7 +92,7 @@ export default function HeaderControls() {
 
               {/* Motion intensity */}
               <div className="mb-5">
-                <p className="font-sans text-[0.62rem] text-fg/80 mb-2">Motion</p>
+                <p className="font-sans text-xs text-fg/80 mb-2">Motion</p>
                 <div className="grid grid-cols-3 gap-1 border border-line p-1">
                   {(['subtle', 'balanced', 'bold'] as Intensity[]).map((i) => (
                     <button
@@ -100,7 +100,7 @@ export default function HeaderControls() {
                       type="button"
                       onClick={() => s.setIntensity(i)}
                       aria-pressed={s.intensity === i}
-                      className={`font-sans text-[0.5rem] tracking-[0.12em] uppercase py-1.5 transition-colors duration-200 ${
+                      className={`font-sans text-label-xs uppercase py-1.5 transition-colors duration-200 ${
                         s.intensity === i ? 'bg-accent text-paper' : 'text-muted hover:text-fg'
                       }`}
                     >
@@ -133,7 +133,7 @@ export default function HeaderControls() {
 function Toggle({ label, on, onChange }: { label: string; on: boolean; onChange: (v: boolean) => void }) {
   return (
     <div className="flex items-center justify-between py-2">
-      <span className="font-sans text-[0.62rem] text-fg/80">{label}</span>
+      <span className="font-sans text-xs text-fg/80">{label}</span>
       <button
         type="button"
         role="switch"

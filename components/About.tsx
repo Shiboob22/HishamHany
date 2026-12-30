@@ -9,16 +9,13 @@ import { useCountUp } from '@/hooks/useCountUp'
 registerMotion()
 
 const stats = [
-  { num: '6+',   label: 'Years of Practice' },
-  { num: '300+', label: 'Images Per Project' },
-  { num: '3',    label: 'Major Clients' },
-  { num: '200+', label: 'Campaign Visuals' },
+  { num: '6+', label: 'Years of Practice' },
 ]
 
 const philosophy = [
   'Photography is the art of translating brand identity into a single, indelible frame. With 6+ years producing high-impact imagery for brands, media organizations, and cultural institutions — I approach every project as a precise visual problem to solve.',
   'From sleek automotive campaigns to editorial fashion — my work lives at the intersection of commercial precision and cinematic atmosphere. Studio or on-location, I bring controlled light, composition, and narrative to every brief.',
-  'Trusted to deliver 300+ publication-ready images per project under tight advertising and editorial deadlines. Precision is my discipline. The image is the message.',
+  'Publication-ready images, delivered under tight advertising and editorial deadlines. Precision is my discipline. The image is the message.',
 ]
 
 export default function About() {
@@ -68,7 +65,7 @@ export default function About() {
       <div className="lg:grid lg:grid-cols-12">
         {/* Text column */}
         <div className="lg:col-span-7 lg:col-start-6 flex flex-col justify-center" ref={textRef}>
-          <p className="font-sans text-[0.58rem] tracking-[0.08em] uppercase text-silver mb-8 flex items-center">
+          <p className="font-sans text-label-xs uppercase text-silver mb-8 flex items-center">
             The Photographer — Philosophy
           </p>
 
@@ -82,7 +79,7 @@ export default function About() {
 
           <div className="flex flex-col gap-6 mt-4">
             {philosophy.map((text, i) => (
-              <p key={i} className="about-para font-sans text-[0.78rem] leading-[1.85] text-silver opacity-0">
+              <p key={i} className="about-para font-sans text-body-sm text-silver opacity-0">
                 {text}
               </p>
             ))}
@@ -92,19 +89,19 @@ export default function About() {
             <p className="about-signature font-serif text-[2.2rem] text-bone">
               Hisham Hany
             </p>
-            <p className="font-sans text-[0.55rem] tracking-[0.06em] uppercase text-silver mt-1">
-              Commercial &amp; Fashion Photographer · Cairo, Egypt
+            <p className="font-sans text-label-xs uppercase text-silver mt-1">
+              Commercial &amp; Automotive Photographer · Cairo, Egypt
             </p>
           </div>
         </div>
       </div>
 
       {/* Stats row */}
-      <div ref={statsRef} className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-24 pt-16 border-t border-line">
+      <div ref={statsRef} className="mt-14 pt-10 md:mt-20 md:pt-14 border-t border-line">
         {stats.map(({ num, label }) => (
           <div key={label} className="stat-num opacity-0">
             <StatValue value={num} />
-            <p className="font-sans text-[0.58rem] tracking-[0.05em] uppercase text-silver mt-3">
+            <p className="font-sans text-label-xs uppercase text-silver mt-3">
               {label}
             </p>
           </div>

@@ -14,7 +14,7 @@ export default function ContactCta() {
   const ctaRef = useMagnetic<HTMLAnchorElement>(0.4)
 
   return (
-    <section ref={revealRef} id="contact" className="section-pad min-h-[70vh] flex flex-col justify-center relative">
+    <section ref={revealRef} id="contact" className="section-pad md:min-h-[60vh] flex flex-col justify-center relative">
       {/* Threshold rule — expands from center before the invitation fades in */}
       <div data-reveal-line className="absolute top-0 left-0 w-full h-px bg-fg/15" aria-hidden="true" />
       <div className="w-full text-center">
@@ -25,7 +25,7 @@ export default function ContactCta() {
           Start a<br />
           <em className="text-accent italic">project</em>
         </h2>
-        <div className="cta-item mt-14">
+        <div className="cta-item mt-10">
           <Link
             ref={ctaRef}
             href="/contact"
@@ -50,7 +50,7 @@ export default function ContactCta() {
           </a>
         </p>
         {/* Closing bookend — the page opens on the name and closes on the line. */}
-        <p className="cta-item mt-16 font-serif italic text-display-sm text-muted" style={{ lineHeight: 1.1 }}>
+        <p className="cta-item mt-12 font-serif italic text-display-sm text-muted" style={{ lineHeight: 1.1 }}>
           Where light becomes language.
         </p>
       </div>

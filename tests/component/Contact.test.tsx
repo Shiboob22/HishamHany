@@ -37,11 +37,11 @@ describe('Contact form brief fields', () => {
   it('sends the chosen usage, budget, location and month', async () => {
     fetchMock.mockResolvedValue({ ok: true, json: async () => ({ ok: true }) })
     render(<ContactForm />)
-    const month = screen.getByLabelText('Shoot Month') as HTMLSelectElement
+    const month = screen.getByLabelText('Shoot Month (optional)') as HTMLSelectElement
     expect(month.options).toHaveLength(13) // Flexible + next 12 months
-    fireEvent.change(screen.getByLabelText('Usage'), { target: { value: 'Social only' } })
-    fireEvent.change(screen.getByLabelText('Budget'), { target: { value: '$300–700 (15k–40k EGP)' } })
-    fireEvent.change(screen.getByLabelText('Shoot Location'), { target: { value: 'KSA' } })
+    fireEvent.change(screen.getByLabelText('Usage (optional)'), { target: { value: 'Social only' } })
+    fireEvent.change(screen.getByLabelText('Budget (optional)'), { target: { value: '$300–700 (15k–40k EGP)' } })
+    fireEvent.change(screen.getByLabelText('Shoot Location (optional)'), { target: { value: 'KSA' } })
     fireEvent.change(month, { target: { value: month.options[1].value } })
     fillAndSubmit()
     await waitFor(() => expect(fetchMock).toHaveBeenCalledOnce())
@@ -55,14 +55,14 @@ describe('Contact form prefill', () => {
   it('fills Project Type from ?project= (links from case studies)', () => {
     window.history.replaceState({}, '', '/contact?project=Automotive')
     render(<ContactForm />)
-    expect(screen.getByLabelText('Project Type')).toHaveValue('Automotive')
+    expect(screen.getByLabelText('Project Type (optional)')).toHaveValue('Automotive')
     window.history.replaceState({}, '', '/')
   })
 
   it('ignores an oversized ?project= value', () => {
     window.history.replaceState({}, '', `/contact?project=${'x'.repeat(200)}`)
     render(<ContactForm />)
-    expect(screen.getByLabelText('Project Type')).toHaveValue('')
+    expect(screen.getByLabelText('Project Type (optional)')).toHaveValue('')
     window.history.replaceState({}, '', '/')
   })
 })

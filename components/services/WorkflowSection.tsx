@@ -33,7 +33,7 @@ export default function WorkflowSection() {
   return (
     <section className="section-rule">
       <div ref={pinRef} className="px-6 md:px-12 py-stack-lg md:min-h-screen md:flex md:flex-col md:justify-center">
-        <div className="mb-14 max-w-5xl">
+        <div className="mb-10 md:mb-14 max-w-5xl">
           <p className="eyebrow mb-5">The Client Experience</p>
           <h2 className="font-serif text-display-sm text-fg" style={{ fontWeight: 300 }}>
             One conversation

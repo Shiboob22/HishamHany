@@ -27,14 +27,18 @@ import { isMorphArrival, morphTransitionName, signalMorphTargetReady } from '@/l
  * in flight, and signalMorphTargetReady() tells the dispatcher this frame is
  * painted and safe to capture.
  */
-export default function CaseCover({ project, size, from = 0, x = 50 }: {
+export default function CaseCover({ project, size, from = 0, x = 50, span }: {
   project: Project
   size: { w: number; h: number }
   /** Where a tall photo starts, as a share of its tilt. */
   from?: number
   /** Side a phone's crop keeps, 0 left to 100 right. */
   x?: number
+  /** Part of the width (from%, to%) a phone shows whole; the photo shrinks to fit it. */
+  span?: [number, number]
 }) {
+  const share = span ? (span[1] - span[0]) / 100 : 1
+  const focusX = span ? span[0] / (1 - share) : x
   const rootRef = useRef<HTMLElement>(null)
   const coverRef = useRef<HTMLDivElement>(null) // clip-path slot→full + scale
   const photoRef = useRef<HTMLDivElement>(null) // whole photo, may be taller than the frame
@@ -68,7 +72,7 @@ export default function CaseCover({ project, size, from = 0, x = 50 }: {
     const mm = gsap.matchMedia()
     mm.add({ immersive: MQ.immersive, pointer: MQ.pointer }, (ctx) => {
       if (!ctx.conditions!.immersive) return
-      const foot = () => photo.parentElement!.offsetHeight - photo.offsetHeight
+      const foot = () => Math.min(0, photo.parentElement!.offsetHeight - photo.offsetHeight)
       gsap.fromTo(photo, { y: () => foot() * from }, {
         y: foot,
         ease: 'none',
@@ -127,24 +131,29 @@ export default function CaseCover({ project, size, from = 0, x = 50 }: {
             transform: `scale(${MOTION.reveal.startScale})`,
           }}
         >
-          <div ref={photoRef} className="cover-photo absolute inset-x-0 top-0">
+          <div
+            ref={photoRef}
+            data-span={span && ''}
+            className="cover-photo absolute inset-x-0 top-0"
+            style={{ '--span': share } as CSSProperties}
+          >
             <Image
               src={project.image}
-              alt={`${project.title} ${project.subtitle ?? ''} — ${project.category} photography for ${project.client}`.trim()}
+              alt={`${project.title} ${project.subtitle ?? ''} — ${project.category} photography${project.client ? ` for ${project.client}` : ''}`}
               fill
               priority
               sizes={fillSizes(size.w, size.h)}
               quality={90}
               className="object-cover"
-              style={{ objectPosition: `${x}% 50%` }}
+              style={{ objectPosition: `${focusX}% 50%` }}
             />
           </div>
-          {/* Cinematic scrim — keeps the ink title block readable on any frame */}
+          {/* Cinematic scrim — keeps the title block, and the header at the top, readable on any frame */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(to top, rgb(var(--ink-rgb) / 0.82) 0%, rgb(var(--ink-rgb) / 0.25) 42%, rgb(var(--ink-rgb) / 0.12) 100%)',
+                'linear-gradient(to bottom, rgb(var(--ink-rgb) / 0.62) 3.5rem, rgb(var(--ink-rgb) / 0) 11rem), linear-gradient(to top, rgb(var(--ink-rgb) / 0.82) 0%, rgb(var(--ink-rgb) / 0.25) 42%, rgb(var(--ink-rgb) / 0.12) 100%)',
             }}
           />
         </div>
@@ -178,11 +187,13 @@ export default function CaseCover({ project, size, from = 0, x = 50 }: {
               </p>
             </div>
           )}
-          <div className="overflow-hidden mt-6">
-            <p className="cover-line font-sans text-label-xs uppercase text-paper/60">
-              Client — {project.client}
-            </p>
-          </div>
+          {project.client && (
+            <div className="overflow-hidden mt-6">
+              <p className="cover-line font-sans text-label-xs uppercase text-paper/70">
+                Client — {project.client}
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </section>

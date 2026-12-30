@@ -9,8 +9,9 @@ import { services } from '@/lib/services'
 import { getProject } from '@/lib/projects'
 import { DUR, MQ, gsapEase, registerMotion } from '@/lib/motion'
 
-const PRODUCTIONS = services.map(({ num, title, eyebrow, coverProject }) => ({
+const PRODUCTIONS = services.map(({ num, slug, title, eyebrow, coverProject }) => ({
   num,
+  slug,
   title,
   note: eyebrow,
   img: getProject(coverProject)?.image,
@@ -22,8 +23,8 @@ const CLIP_SHOWN = 'inset(0% 0% 0% 0%)'
 const PREVIEW_OFFSET = 32
 
 /**
- * Index-style services teaser for the home narrative. Each line points at the
- * full production breakdown on /services.
+ * Index-style services teaser for the home narrative. Each line points at its
+ * own section on /services.
  *
  * Fine pointers: hovering a line dims its siblings and floats that
  * production's cover beside the cursor. The preview is one fixed-size frame;
@@ -97,7 +98,7 @@ export default function ServicesTeaser() {
 
   return (
     <section id="services" className="section-pad section-rule">
-      <div className="mb-16 max-w-5xl">
+      <div className="mb-10 md:mb-14 max-w-5xl">
         <p className="eyebrow mb-5">
           Productions
         </p>
@@ -107,10 +108,10 @@ export default function ServicesTeaser() {
       </div>
 
       <div ref={revealRef} className="group/list relative">
-        {PRODUCTIONS.map(({ num, title, note }, i) => (
+        {PRODUCTIONS.map(({ num, slug, title, note }, i) => (
           <Link
             key={num}
-            href="/services"
+            href={`/services#${slug}`}
             data-cursor="Services"
             onPointerEnter={() => activate.current(i)}
             className="service-line group flex items-baseline gap-6 md:gap-10 py-6 border-t border-line last:border-b"

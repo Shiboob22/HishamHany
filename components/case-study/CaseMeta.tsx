@@ -45,7 +45,7 @@ export default function CaseMeta({ project }: { project: Project }) {
             {project.clientLogo && (
               <img
                 src={project.clientLogo}
-                alt={`${project.client} logo`}
+                alt={project.client ? `${project.client} logo` : ''}
                 className="client-logo h-10 w-auto opacity-60"
               />
             )}

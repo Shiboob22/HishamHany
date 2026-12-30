@@ -1,7 +1,7 @@
 # Hisham Hany — Portfolio
 
 Editorial photography portfolio. Fashion, automotive, commercial — Cairo, worldwide by commission.
-Live: https://hishamhany.vercel.app
+Live: https://hishamhanyphoto.vercel.app
 
 ## Getting started
 
@@ -23,7 +23,7 @@ npm run dev        # http://localhost:3000
 
 ```
 /            Curated home — loader, hero, featured work, teasers, commission CTA
-/portfolio   Complete archive — category filter (?category=), featured strip, hover index
+/portfolio   Complete archive — one grid with a category filter (?category=)
 /work/[slug] Magazine case studies — cover, fact sheet, overview, sequenced spread
 /services    Five productions + client-experience workflow (pinned on desktop)
 /about       Creative-partner story + working principles

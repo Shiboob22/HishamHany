@@ -28,24 +28,17 @@ export default function ContactPage() {
         title="Start a"
         accent="project"
         lead="Tell me what the images need to do — campaign, launch, story, or portrait. Replies within 24 hours, Cairo time."
-        frameCaption="Your frame"
-        frame={
-          // Empty on purpose: the brief fills it.
-          <div className="aspect-[4/3] grid place-items-center" aria-hidden="true">
-            <span className="block w-6 h-px bg-current" />
-          </div>
-        }
       />
 
       <section className="px-6 md:px-12 pb-section-sm">
-        <div className="grid md:grid-cols-12 gap-x-8 gap-y-16">
+        <div className="grid lg:grid-cols-12 gap-x-8 gap-y-12">
           {/* Form */}
-          <div className="md:col-span-7">
+          <div className="lg:col-span-7">
             <ContactForm />
           </div>
 
           {/* Direct channels */}
-          <aside className="md:col-span-4 md:col-start-9">
+          <aside className="lg:col-span-4 lg:col-start-9">
             <div className="border-t border-line pt-6">
               <p className="eyebrow mb-4">Direct</p>
               <a

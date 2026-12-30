@@ -16,7 +16,7 @@ const ContactSheet = forwardRef<HTMLDivElement, { images: GalleryImage[]; title:
   function ContactSheet({ images, title, onOpen }, ref) {
     return (
       <div ref={ref} className="bg-ink text-paper px-6 md:px-12 pt-24 pb-16">
-        <h2 className="eyebrow mb-10 text-paper/60">
+        <h2 className="eyebrow mb-10 text-paper/70">
           {title}: {images.length} frames
         </h2>
         <ol className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-x-3 gap-y-6 md:gap-x-6 md:gap-y-10">
@@ -38,7 +38,7 @@ const ContactSheet = forwardRef<HTMLDivElement, { images: GalleryImage[]; title:
                 </span>
                 <span className="frame-marks sheet-marks" aria-hidden="true" />
               </button>
-              <span className="sheet-num mt-2 block font-sans text-[0.6rem] tracking-[0.25em] text-paper/50" aria-hidden="true">
+              <span className="sheet-num mt-2 block font-sans text-label-xs text-paper/70" aria-hidden="true">
                 {pad(i + 1)}
               </span>
             </li>

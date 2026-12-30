@@ -23,9 +23,8 @@ export interface ChapterData {
   title: string
   subtitle?: string
   category: Category
-  /** "Client" for a named client; "Commission" when the work had none. */
-  creditLabel: 'Client' | 'Commission'
-  credit: string
+  /** A named client only; the row is left out when there is none. */
+  client?: string
   year: string
   image: { src: string; w: number; h: number; alt: string }
   composition: Composition
@@ -48,18 +47,34 @@ interface ChapterEntry {
   composition?: Composition
   side?: 'left' | 'right'
   copyZone?: CopyZone
-  /** For projects whose registry `client` holds a scope, not a client. */
-  commission?: string
 }
 
 /**
  * The exhibition, in viewing order. Curated for full-screen viewing and kept
- * separate from `featured` (which still drives the portfolio's featured strip):
- * disciplines alternate, compositions alternate, and only sources sharp enough
+ * separate from `featured` (an editorial flag on the project):
+ * disciplines rotate, compositions alternate, and only sources sharp enough
  * for full-bleed (≥2400px wide) are hung that way. Edit this list to re-hang
- * the show; every project not listed is still in /portfolio.
+ * the show; /portfolio is curated separately, by `archived`.
  */
 const EXHIBITION: ChapterEntry[] = [
+  {
+    slug: 'glitch-goods-street-edition',
+    // A tall frame: the project's own cover is square.
+    cover: '/images/Fashion/GLITCH%20GOODS/GLITCH%20CLUB_outdoor/Glitch_outdoor-042.jpg',
+    alt: 'Model seen from behind in a dark green sweatshirt with a white collar, looking out through a wire fence',
+    side: 'right',
+  },
+  {
+    slug: 'mercedes-benz-gle-450-detail-study',
+    alt: 'Black Mercedes GLE 450 on a palm-lined avenue in soft daylight',
+    side: 'left',
+  },
+  {
+    slug: 'new-administrative-capital-architectural-editorial',
+    cover: '/images/New%20capital/NewCapital_architecture-005.JPG',
+    alt: 'Brass lanterns glowing beneath an ornate carved ceiling',
+    copyZone: 'bottom-left',
+  },
   {
     slug: 'glitch-goods-germany-tour-editorial',
     alt: 'Model in a cream Glitch Club polo sweatshirt standing before a painted classical landscape backdrop',
@@ -67,32 +82,15 @@ const EXHIBITION: ChapterEntry[] = [
   },
   {
     slug: 'seat-ibiza-dealer-campaign',
-    alt: 'White Seat Ibiza photographed head-on across paving stones against a dark background',
-    copyZone: 'top-left',
-    commission: 'Dealer campaign',
-  },
-  {
-    slug: 'glitch-goods-party-till-die-capsule',
-    alt: 'Model in a black Party Till Die T-shirt and white shorts standing beneath a concrete canopy, looking down',
+    // The project's own cover is the hero photograph.
+    cover: '/images/Automotive/Seat%20ibiza/Auto_ibiza-004.JPG',
+    alt: 'Left headlight and bumper of a white Seat Ibiza parked on paving stones by a dark wall',
     side: 'left',
-  },
-  {
-    slug: 'mercedes-benz-gle-450-detail-study',
-    alt: 'Black Mercedes GLE 450 on a palm-lined avenue in soft daylight',
-    side: 'right',
-  },
-  {
-    slug: 'new-administrative-capital-architectural-editorial',
-    cover: '/images/New%20capital/NewCapital_architecture-005.JPG',
-    alt: 'Brass lanterns glowing beneath an ornate carved ceiling',
-    copyZone: 'bottom-left',
-    commission: 'Architectural editorial',
   },
   {
     slug: 'hands-of-clay-documentary-essay',
     alt: 'Potter with tousled grey hair studying a pierced clay vessel in warm window light',
-    side: 'left',
-    commission: 'Independent reportage',
+    side: 'right',
   },
 ]
 
@@ -127,8 +125,7 @@ export function getChapters(): ChapterData[] {
       title: project.title,
       subtitle: project.subtitle,
       category: project.category,
-      creditLabel: entry.commission ? 'Commission' : 'Client',
-      credit: entry.commission ?? project.client,
+      client: project.client,
       year: project.year,
       image: { src, w, h, alt: entry.alt },
       composition,
@@ -147,8 +144,8 @@ export const EXHIBITION_SLUGS = EXHIBITION.map((e) => e.slug)
 /** Covers on the home portfolio button, in row order. None of them hangs in the
     exhibition above it, so the button shows work the visitor hasn't seen yet. */
 export const PORTFOLIO_PLATE_SLUGS = [
-  'glitch-goods-kanta-product-story',
-  'glitch-goods-street-edition',
+  'binghatti-cairo-launch-activation',
+  'cairo-international-festival-experimental-theatre-29th-edition',
   'volkswagen-jetta-showroom-campaign',
   'glide-electric-scooter-launch',
   'baby-gang-childrenswear-campaign',

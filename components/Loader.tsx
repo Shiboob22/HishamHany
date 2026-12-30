@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import Logo from '@/components/Logo'
 import Viewfinder from '@/components/Viewfinder'
-import { DUR, LOAD, gsapEase, registerMotion } from '@/lib/motion'
+import { LOAD, gsapEase, registerMotion } from '@/lib/motion'
 import { formatCount, heroReady, nextCount, trackIntroAssets } from '@/lib/preload'
 
 // Layout effect so the intro claims its starting state before first paint
@@ -45,22 +45,25 @@ export default function Loader({ onOpening, onEntered }: LoaderProps) {
     const html = document.documentElement
     const initial = html.dataset.intro
 
-    // No intro this load (reload, deep link, in-app return, reduced motion).
-    if (!root || (initial !== 'full' && initial !== 'short')) {
+    // No intro this load (seen already, reload, deep link, in-app return, reduced motion).
+    if (!root || initial !== 'full') {
       onEntered()
       return
     }
 
+    // Seconds since the page started painting: the whole intro fits in LOAD.cap.
+    const startedAt = (window as Window & { __hhIntroAt?: number }).__hhIntroAt ?? 0
+    const elapsed = () => (performance.now() - startedAt) / 1000
+
     // Arrived somewhere the intro can't be seen, or too late to be worth it:
     // put the finished page up immediately.
-    if (window.scrollY > 0 || document.hidden || performance.now() / 1000 > LOAD.maxWait) {
+    if (window.scrollY > 0 || document.hidden || elapsed() > LOAD.maxWait) {
       html.dataset.intro = 'done'
       onEntered()
       return
     }
 
     registerMotion()
-    const full = initial === 'full'
     const ease = gsapEase()
     const q = gsap.utils.selector(root)
     const [top, bottom, left, right] = ['top', 'bottom', 'left', 'right'].map((s) => q(`.intro-bar--${s}`)[0])
@@ -70,23 +73,20 @@ export default function Loader({ onOpening, onEntered }: LoaderProps) {
     const brackets = q('.viewfinder > span')
     const counter = countRef.current
 
-    try { sessionStorage.setItem('hh-intro', '1') } catch { /* private mode — the intro just stays "full" */ }
-
     let finished = false
     let handoff: gsap.core.Timeline | null = null
-    const timers: number[] = []
+    let watchdog = 0
 
-    // ── Beat 1: the wordmark tracks in (full intro only). Two stacked copies
+    // ── Beat 1: the wordmark tracks in. Two stacked copies
     //    of the lockup — one statically blurred — cross-fade, so the focus pull
     //    is an opacity change, never an animated filter.
     const intro = gsap.timeline()
-    if (full) {
-      intro
-        .fromTo(q('.intro-mark'), { opacity: 0, scale: 1.03 }, { opacity: 1, scale: 1, duration: DUR.reveal, ease }, 0)
-        .fromTo(q('.logo-glyph'), { x: (i: number) => glyphOffset(i) * LOAD.trackSpread }, { x: 0, duration: DUR.reveal, ease }, 0)
-        .fromTo(q('.intro-mark-blur'), { opacity: 0.9 }, { opacity: 0, duration: DUR.reveal, ease }, 0)
-        .fromTo(counter, { opacity: 0 }, { opacity: 1, duration: DUR.swift, ease }, DUR.micro)
-    }
+    const beat = { duration: LOAD.minCount, ease }
+    intro
+      .fromTo(q('.intro-mark'), { opacity: 0, scale: 1.03 }, { opacity: 1, scale: 1, ...beat }, 0)
+      .fromTo(q('.logo-glyph'), { x: (i: number) => glyphOffset(i) * LOAD.trackSpread }, { x: 0, ...beat }, 0)
+      .fromTo(q('.intro-mark-blur'), { opacity: 0.9 }, { opacity: 0, ...beat }, 0)
+      .fromTo(counter, { opacity: 0 }, { opacity: 1, ...beat }, 0)
 
     // ── Beat 3: the handoff. Built when it starts, so the bracket travel is
     //    measured against the viewport as it is then.
@@ -102,12 +102,11 @@ export default function Loader({ onOpening, onEntered }: LoaderProps) {
       const vw = window.innerWidth
       const vh = window.innerHeight
       const w = win.getBoundingClientRect()
-      const hold = full ? LOAD.hold : 0
-      const openAt = hold + (full ? LOAD.out * 0.5 : 0)
+      const openAt = LOAD.out * 0.5
 
       handoff = gsap.timeline({ onComplete: finish })
-      if (full) handoff.to(caption, { opacity: 0, y: -12, duration: LOAD.out, ease }, hold)
       handoff
+        .to(caption, { opacity: 0, y: -12, duration: LOAD.out, ease }, 0)
         .call(onOpening, undefined, openAt)
         .to(top, { yPercent: -100, duration: LOAD.open, ease }, openAt)
         .to(bottom, { yPercent: 100, duration: LOAD.open, ease }, openAt)
@@ -125,11 +124,11 @@ export default function Loader({ onOpening, onEntered }: LoaderProps) {
     }
 
     // ── Beat 2: the count. Real progress, paced (lib/preload.ts); deadlines
-    //    are measured from navigation start, not from hydration.
+    //    are measured from the first paint, not from hydration.
     const tracker = trackIntroAssets()
     let shown = 0
     function tick(_time: number, deltaMs: number) {
-      const now = performance.now() / 1000
+      const now = elapsed()
       shown = nextCount(
         { real: tracker.read(), shown, dt: deltaMs / 1000, elapsed: now },
         { minCount: LOAD.minCount, deadline: now >= LOAD.maxWait },
@@ -138,19 +137,11 @@ export default function Loader({ onOpening, onEntered }: LoaderProps) {
       if (shown >= 1) startHandoff()
     }
 
-    if (full) {
-      gsap.ticker.add(tick)
-      // The photo develops once the wordmark has settled — one beat at a time.
-      const markSettled = new Promise<void>((resolve) => { intro.eventCallback('onComplete', () => resolve()) })
-      Promise.all([heroReady(), markSettled]).then(() => {
-        if (!handoff && !finished) gsap.to(veil, { opacity: 0, duration: DUR.swift, ease })
-      })
-    } else {
-      // Short intro: assets are cached this session — open as soon as the
-      // photo is decoded (or the deadline passes), no count.
-      heroReady().then(() => { startHandoff() })
-      timers.push(window.setTimeout(() => { startHandoff() }, Math.max(0, LOAD.maxWait * 1000 - performance.now())))
-    }
+    gsap.ticker.add(tick)
+    // The photo develops in the window as soon as it is decoded.
+    heroReady().then(() => {
+      if (!handoff && !finished) gsap.to(veil, { opacity: 0, duration: LOAD.out, ease })
+    })
 
     // Any input fast-forwards — synchronously, so the header and copy are
     // already visible when the browser acts on the key or the scroll.
@@ -163,22 +154,14 @@ export default function Loader({ onOpening, onEntered }: LoaderProps) {
     INPUTS.forEach((type) => window.addEventListener(type, skip, { passive: true }))
     function detach() {
       INPUTS.forEach((type) => window.removeEventListener(type, skip))
-      timers.forEach(clearTimeout)
+      clearTimeout(watchdog)
       gsap.ticker.remove(tick)
     }
 
     // JS watchdog: if rAF stalls (or anything above throws later), finish.
-    const ceiling = LOAD.maxWait + LOAD.hold + LOAD.out + LOAD.open + DUR.reveal
-    timers.push(window.setTimeout(skip, Math.max(0, ceiling * 1000 - performance.now())))
+    watchdog = window.setTimeout(skip, Math.max(0, (LOAD.cap - elapsed()) * 1000))
 
-    // Short intro: no veil or caption to play, so hide them before 'run'
-    // reveals the overlay's CSS-gated starting state.
-    if (!full) {
-      gsap.set(veil, { opacity: 0 })
-      gsap.set(caption, { display: 'none' })
-    }
-
-    // Claimed: from here the bootstrap's first failsafe stands down.
+    // Claimed: from here the bootstrap's first timer stands down.
     html.dataset.intro = 'run'
 
     return () => {

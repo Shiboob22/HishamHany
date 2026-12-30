@@ -43,8 +43,7 @@ export const MOTION = {
   /**
    * Durations, seconds — legacy keys mapped onto the tokens-v2 scale.
    * `hero` here rides the *cinematic* tier: it drives headline lines and case
-   * covers on scroll. The true 2.2s hero tier belongs to the intro only
-   * (LOAD.minCount).
+   * covers on scroll.
    */
   dur: {
     fast: DUR.micro,
@@ -123,7 +122,7 @@ export const MOTION = {
    * (its own animation duration, seconds). Home's intro lives in LOAD.
    */
   load: {
-    nav: { at: 0.0, dur: 0.7 },
+    nav: { at: 0.0, dur: DUR.micro },
     eyebrow: { at: 0.9, dur: 0.8 },
     title: { at: 1.15, dur: 1.1 },
     desc: { at: 1.85, dur: 0.9 },

@@ -139,14 +139,12 @@ export const STACK_SHALLOW = {
  * Intro choreography — the aperture handoff (Loader.tsx → Hero.tsx). The hero
  * photo is painted from the first frame; ink bars hold a small window open over
  * it while the wordmark and a real 000→100 count play beneath, then the bars
- * part and the photo becomes the hero. Every beat is a DUR tier.
+ * part and the photo becomes the hero. Plays once per session, in seconds from
+ * the moment the page starts painting.
  *
- *   minCount  → the count never finishes faster than this on the full intro,
- *               so a warm cache still reads as a deliberate beat, not a blink.
- *   maxWait   → hard ceiling on waiting for assets, measured from navigation
- *               start (performance.timeOrigin), not from hydration. Anything
+ *   minCount  → the count never finishes faster than this.
+ *   maxWait   → hard ceiling on waiting for hydration and assets. Anything
  *               still pending at this point is treated as settled.
- *   hold      → the pause at 100 before the handoff.
  *   out       → wordmark + count leave; overlaps the open (no hard cut).
  *   open      → bars part to full-bleed while the photo settles.
  *   copyAt    → fraction of the open where the hero copy starts rising.
@@ -154,28 +152,19 @@ export const STACK_SHALLOW = {
  *               counts as entered.
  *   trackSpread → wordmark tracking: viewBox units each glyph starts away from
  *               its resting x, scaled by its distance from the word's centre.
- *   failsafe  → seconds after which the inline bootstrap forces the final
- *               state if JS never claimed the intro — derived, so it always
- *               outlasts the slowest legitimate intro plus hydration slack.
- *   watchdog  → extra seconds a claimed-but-stalled intro gets before the
- *               bootstrap forces it done too.
+ *   cap       → whatever happens, the page is free by now.
+ *   failsafe  → seconds React gets to hydrate before data-js is dropped.
  */
-const LOAD_MAX_WAIT = BASE_UNIT * 5
-const LOAD_HOLD = DUR.micro
-const LOAD_OUT = DUR.swift
-const LOAD_OPEN = DUR.cinematic
-
 export const LOAD = {
-  minCount: DUR.cinematic,
-  maxWait: LOAD_MAX_WAIT,
-  hold: LOAD_HOLD,
-  out: LOAD_OUT,
-  open: LOAD_OPEN,
-  copyAt: 0.35,
-  releaseAt: 0.6,
+  minCount: 0.25,
+  maxWait: 0.3,
+  out: 0.1,
+  open: 0.35,
+  copyAt: 0.2,
+  releaseAt: 0.4,
+  cap: 0.8,
   trackSpread: 14,
-  failsafe: LOAD_MAX_WAIT + LOAD_HOLD + LOAD_OUT + LOAD_OPEN + DUR.hero,
-  watchdog: DUR.hero * 2,
+  failsafe: 8,
 } as const
 
 /**
@@ -222,6 +211,7 @@ export const APERTURE = {
  *                 the plate, so at copyAt it would rise at the screen's edge.
  *   phoneHeight → svh cap on a plate's height below md, so plate and copy
  *                 fit one stage.
+ *   phoneRatio  → widest plate ratio below md: a 3:2 loses its outer 10% a side.
  *   scrub       → seconds of smoothing between scroll and the scene timeline.
  *                 Wheel and trackpad only: touch scroll is native, so on touch
  *                 the timeline follows the finger directly or it trails it.
@@ -240,6 +230,7 @@ export const CHAPTER = {
   copyAt: 0.6,
   copyAtTouch: 0.85,
   phoneHeight: 40,
+  phoneRatio: 1.2,
   scrub: 0.5,
 } as const
 
@@ -266,7 +257,7 @@ export const HERO_DEPTH = {
  *   slices → strips each photo is cut into.
  */
 export const SCENE = {
-  hold: { beam: 130, strips: 150, burst: 220, film: 230, push: 220 },
+  hold: { beam: 60, strips: 150, burst: 220, film: 230, push: 220 },
   slices: 7,
 } as const
 
@@ -349,18 +340,6 @@ export const AMBIENT = {
  * should be clearly felt on the few buttons that matter, invisible elsewhere.
  */
 export const MAGNETIC_MAX = 12
-
-/**
- * Desaturate-at-rest, colour-on-attention — the archive grid's covers sit at
- * a quiet grade until hovered/focused, when they resolve to full colour.
- * Grid/feed thumbnails only; case-study imagery itself is never graded (the
- * work has to read honestly once you're looking at it).
- */
-export const ATTENTION = {
-  restGrayscale: 0.85,
-  restContrast: 1.02,
-  dur: 0.6,
-} as const
 
 /**
  * Cursor-follow lag — the trailing preview box in HoverIndexList. Per-frame

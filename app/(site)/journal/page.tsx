@@ -19,7 +19,7 @@ export default function JournalIndex() {
 
       <section className="px-6 md:px-12 pb-24 max-w-3xl">
         {posts.length === 0 ? (
-          <p className="font-sans text-[0.75rem] text-silver">No entries yet.</p>
+          <p className="font-sans text-body-sm text-silver">No entries yet.</p>
         ) : (
           <PostList posts={posts.map((p) => ({ slug: p.slug, title: p.title, excerpt: p.excerpt, date: formatDate(p.date) }))} />
         )}

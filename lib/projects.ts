@@ -45,7 +45,7 @@ export interface Project {
   subtitle?: string            // italic accent line, e.g. "GLE 450 4MATIC"
   category: Category
   year: string
-  client: string
+  client?: string              // a real, named client only; never a category or scope
   agency?: string              // commissioning agency, when not the client directly
   usage?: string               // licence scope, e.g. "Digital campaign, 12 months"
   credits?: string             // key crew, e.g. "Styling: X · Hair & MUA: Y"
@@ -55,6 +55,7 @@ export interface Project {
   description?: string         // 3-5 sentence editorial body
   image: string                // URL-encoded path under /public
   aspect: Aspect
+  archived?: boolean           // left out of the /portfolio grid; its /work page stays live
   featured?: boolean           // curated onto the home Featured Work feed
   colorized?: boolean          // renders GlitchColorGrid instead of standard gallery
   clientLogo?: string          // path to client logo SVG/image under /public
@@ -140,6 +141,7 @@ const raw: Omit<Project, 'slug'>[] = [
     id: 8,
     title: 'Ayman & Salma',
     subtitle: 'Private Celebration',
+    archived: true,
     category: 'Editorial',
     year: '2024',
     client: 'Ayman & Salma',
@@ -169,6 +171,7 @@ const raw: Omit<Project, 'slug'>[] = [
     id: 11,
     title: 'Glitch Goods',
     subtitle: 'Party Till Die Capsule',
+    archived: true,
     category: 'Fashion',
     year: '2024',
     client: 'Glitch Goods',
@@ -184,6 +187,7 @@ const raw: Omit<Project, 'slug'>[] = [
     id: 12,
     title: 'Glitch Goods',
     subtitle: 'Monochrome Color Study',
+    archived: true,
     category: 'Fashion',
     year: '2024',
     client: 'Glitch Goods',
@@ -200,6 +204,7 @@ const raw: Omit<Project, 'slug'>[] = [
     id: 13,
     title: 'Glitch Goods',
     subtitle: 'Kanta Product Story',
+    archived: true,
     category: 'Fashion',
     year: '2024',
     client: 'Glitch Goods',
@@ -215,6 +220,7 @@ const raw: Omit<Project, 'slug'>[] = [
     id: 14,
     title: 'Glitch Goods',
     subtitle: 'Circle KK Capsule',
+    archived: true,
     category: 'Fashion',
     year: '2024',
     client: 'Glitch Goods',
@@ -230,6 +236,7 @@ const raw: Omit<Project, 'slug'>[] = [
     id: 15,
     title: 'Glitch Goods',
     subtitle: 'Accessories Campaign',
+    archived: true,
     category: 'Fashion',
     year: '2024',
     client: 'Glitch Goods',
@@ -245,9 +252,9 @@ const raw: Omit<Project, 'slug'>[] = [
     id: 4,
     title: 'Isis Festival',
     subtitle: 'Press Coverage',
+    archived: true,
     category: 'Editorial',
     year: '2023',
-    client: 'Events & Press',
     location: 'Cairo',
     scope: 'Press Coverage',
     output: 'Editorial selects',
@@ -292,11 +299,10 @@ const raw: Omit<Project, 'slug'>[] = [
     subtitle: 'Ibiza Dealer Campaign',
     category: 'Automotive',
     year: '2024',
-    client: 'Automotive Campaign',
     location: 'Cairo',
     scope: 'Dealer Campaign',
     output: '4 hero frames',
-    description: 'The SEAT Ibiza dealer campaign was a compact shoot built around speed of turnaround. We worked in one location under controlled light and held the edit to four hero frames, nothing more. Working to that limit produced the deck the dealer then used to close the regional rollout.',
+    description: 'The SEAT Ibiza dealer campaign was a compact shoot built around speed of turnaround. We worked in one location and held the edit to four hero frames, nothing more.',
     image: '/images/Automotive/Seat%20ibiza/Hero.JPG',
     aspect: 'landscape',
   },
@@ -306,7 +312,6 @@ const raw: Omit<Project, 'slug'>[] = [
     subtitle: 'Architectural Editorial',
     category: 'Editorial',
     year: '2023',
-    client: 'Architectural Editorial',
     location: 'New Administrative Capital',
     scope: 'Architectural Editorial',
     output: '26 frames',
@@ -321,7 +326,6 @@ const raw: Omit<Project, 'slug'>[] = [
     subtitle: 'Documentary Essay',
     category: 'Editorial',
     year: '2023',
-    client: 'Independent Reportage',
     location: 'Egypt',
     scope: 'Documentary Photo Essay',
     output: 'Photo essay — 6 selects',
@@ -511,6 +515,9 @@ export const projects: Project[] = raw.map((p) => {
   return { ...p, slug, editorial: EDITORIAL[slug] }
 })
 
+/** The curated /portfolio grid. Everything else in `projects` is reachable by URL. */
+export const gridProjects = projects.filter((p) => !p.archived)
+
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug)
 }
@@ -574,7 +581,7 @@ export async function getProjectsFromDB(): Promise<Project[]> {
         subtitle: fallback?.subtitle,
         category: r.category as Category,
         year: r.year,
-        client: r.client,
+        client: r.client || undefined,
         location: fallback?.location,
         scope: fallback?.scope,
         output: fallback?.output,

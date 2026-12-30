@@ -351,12 +351,12 @@ h1, h2, h3 {
 
 /* ─── Section spacing ────────────────────────────────────── */
 .section-pad {
-  padding: 10vw 6vw;
+  padding: 7vw 6vw;
 }
 
 @media (max-width: 768px) {
   .section-pad {
-    padding: 20vw 6vw;
+    padding: 14vw 6vw;
   }
 }
 
@@ -396,8 +396,8 @@ h1, h2, h3 {
   background: var(--fg);
   color: var(--bg);
   font-family: var(--font-mono), monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.15em;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   transform: translateY(-200%);
   transition: transform var(--dur-fast) var(--ease-premium);
@@ -576,8 +576,8 @@ html[data-vt]::view-transition-group(*) { animation-duration: var(--dur-medium);
 .prose-journal {
   font-family: var(--font-mono), 'IBM Plex Mono', monospace;
   color: rgb(var(--fg-rgb) / 0.72);
-  font-size: 0.95rem;
-  line-height: 1.85;
+  font-size: 1rem;
+  line-height: 1.8;
 }
 .prose-journal > * + * { margin-top: 1.4em; }
 .prose-journal h2 {
@@ -687,16 +687,6 @@ html[data-vt]::view-transition-group(*) { animation-duration: var(--dur-medium);
   .productions-name { letter-spacing: 0.08em; opacity: var(--open, 1); }
 }
 
-/* Desaturate-at-rest, colour-on-attention (ATTENTION token) — the archive
-   grid's own idle state: it reverses on mouseleave/blur, so it can sit on an always-visible
-   grid rather than a scroll-gated feed. Grid/feed thumbnails only. */
-.attention-grade {
-  filter: grayscale(var(--attention-grayscale, 0.85)) contrast(var(--attention-contrast, 1.02));
-  transition: filter var(--dur-medium) var(--ease-touch);
-}
-.group:hover .attention-grade,
-.group:focus-within .attention-grade { filter: grayscale(0) contrast(1); }
-
 /* ─── Scroll-progress bar + readout ──────────────────────────── */
 .scroll-progress-track {
   position: fixed;
@@ -728,7 +718,6 @@ html[data-vt]::view-transition-group(*) { animation-duration: var(--dur-medium);
 
 @media (prefers-reduced-motion: reduce) {
   .scroll-progress-fill { transition: none; }
-  .attention-grade { filter: none !important; transition: none; }
 }
 
 /* ─── 05 · Outline → Fill ─── */
@@ -815,7 +804,7 @@ html[data-vt]::view-transition-group(*) { animation-duration: var(--dur-medium);
    sits on a page that opens on the hero. */
 .stage-scope,
 .stage-vars,
-html:not([data-js]) .site-header:has(~ main [data-scene="hero"]) {
+html:not([data-js]) .site-header:has(~ main :is([data-scene="hero"], .cover-hold)) {
   --bg-rgb:     var(--ink-rgb);
   --fg-rgb:     var(--paper-rgb);
   --muted-rgb:  170 164 152;
@@ -842,14 +831,14 @@ html[data-js] .site-header { opacity: 0; }
 
 /* ─── Intro (aperture) ──────────────────────────────────────────────────────
    html[data-intro] is set by the inline bootstrap (app/layout.tsx) only on a
-   full load of "/" with motion allowed: "full" | "short" before JS claims it,
+   full load of "/" with motion allowed: "full" before JS claims it,
    "run" while the Loader plays, "done" after. Every JS-owned starting state is
-   gated on the three live values, so without JS — or once the bootstrap's
-   failsafe flips to "done" — the page is simply the finished composition. No
+   gated on the two live values, so without JS — or once the bootstrap's
+   timers flip to "done" — the page is simply the finished composition. No
    CSS keyframes here on purpose: an animation would override GSAP's inline
    styles in the cascade. */
 .intro-overlay { display: none; }
-html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .intro-overlay { display: block; }
+html:is([data-intro="full"], [data-intro="run"]) .intro-overlay { display: block; }
 
 .intro-overlay {
   --ap-w: 26vw;
@@ -877,11 +866,8 @@ html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .intro-ov
   width: var(--ap-w);
   height: var(--ap-h);
 }
-/* The develop veil: ink over the window that lifts once the photo is ready.
-   Short intros (assets already cached) start with the photo showing. */
+/* The develop veil: ink over the window that lifts once the photo is ready. */
 .intro-veil { position: absolute; inset: 0; background: var(--ink); }
-html[data-intro="short"] .intro-veil { opacity: 0; }
-html[data-intro="short"] .intro-caption { display: none; }
 .intro-caption {
   position: absolute;
   left: 0;
@@ -905,9 +891,9 @@ html[data-intro="full"] .intro-count { opacity: 0; }
    paints in the first frame (behind the ink bars) so it is the page's LCP —
    Chrome skips a viewport-filling photo as a background — and Hero.tsx tucks
    it below its masks only as the bars start to part. */
-html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .hero-media { transform: scale(1.12); }
-html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .hero-fade { opacity: 0; }
-html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .site-header { opacity: 0; pointer-events: none; }
+html:is([data-intro="full"], [data-intro="run"]) .hero-media { transform: scale(1.12); }
+html:is([data-intro="full"], [data-intro="run"]) .hero-fade { opacity: 0; }
+html:is([data-intro="full"], [data-intro="run"]) .site-header { opacity: 0; pointer-events: none; }
 
 /* The scroll cue: a dot falls down a hairline, on the drift curve. */
 .hero-cue-dot { animation: hero-cue 2.2s var(--ease-drift) infinite; }
@@ -919,6 +905,27 @@ html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .site-hea
 /* ─── Hero + chapters: base (mobile, reduced motion, no JS) ─────────────────
    Static exhibition plates in normal flow — everything visible. */
 .hero-media { transform: scale(1.06); transform-origin: center 40%; }
+.hero-photo {
+  /* Landscape: hung to the right, so the car stands beside the name; its dark wall melts into the ink. */
+  --tall: 56vw;
+  left: 22vw;
+  width: 84vw;
+  height: min(100%, var(--tall));
+  mask-image: linear-gradient(to right, transparent, #000 18%), linear-gradient(to bottom, transparent, #000 14%);
+  mask-composite: intersect;
+}
+.hero-scrim { background: linear-gradient(to right, rgb(var(--ink-rgb) / 0.75) 30%, rgb(var(--ink-rgb) / 0) 46%); }
+@media (max-aspect-ratio: 1/1) {
+  /* Portrait: below the copy. 80% of the photo's width fills the screen, so both headlights show. */
+  .hero-photo {
+    --tall: calc(100vw / 0.8 / 1.5);
+    left: 0;
+    width: 100%;
+    bottom: clamp(0px, 56svh - var(--tall), 5svh);
+    mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 84%, transparent);
+  }
+  .hero-scrim { background: none; }
+}
 .hero-layer { will-change: transform; pointer-events: none; }
 /* The hero's recede (useChapterScroll tweens --recede on .scene-recede). Applied to the media
    groups only, so the display copy is never scaled; both groups share the box, so they stay
@@ -1055,6 +1062,16 @@ html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .site-hea
    photos. With motion, sticky stages sized in lvh like the chapters above. */
 .cover-hold { --spare: max(0px, 100vw / var(--ratio) - 100lvh); /* photo below the screen */ }
 .cover-photo { height: max(100%, 100vw / var(--ratio)); transform: translateY(calc(var(--spare) * var(--from) * -1)); }
+/* A phone's cover that must show a wide subject whole (coverSpan): the photo
+   shrinks until that share of its width fills the screen, and its edges melt into the ink. */
+@media (max-aspect-ratio: 1/1) {
+  .cover-photo[data-span] {
+    --tall: calc(100vw / var(--ratio) / var(--span));
+    top: max(14svh, 43svh - var(--tall) / 2); /* centred between the header and the title */
+    height: var(--tall);
+    mask-image: linear-gradient(transparent, #000 12%, #000 82%, transparent);
+  }
+}
 html:not([data-js]) .cover-media { clip-path: none !important; transform: none !important; } /* no JS to open the slot */
 .scene-frames { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 0.75rem; align-items: start; }
 .scene-frame > img + img, .scene-shade { display: none; }
@@ -1114,7 +1131,7 @@ html:not([data-js]) .cover-media { clip-path: none !important; transform: none !
 .lens { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
 .lens-stage { display: contents; }
 .lens-quote { grid-row: 1; }
-.lens-optics { grid-row: 2; background: var(--ink); padding-bottom: 12vw; }
+.lens-optics { grid-row: 2; background: var(--ink); padding-bottom: 8vw; }
 .lens-still { display: none; }
 .lens-portrait { display: block; width: min(80vw, 34rem); height: auto; margin-inline: auto; }
 .lens-about, .lens-mark { grid-row: 3; grid-column: 1; }
