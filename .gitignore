@@ -26,5 +26,12 @@ public/.images-originals/
 # TypeScript incremental build state (regenerated every build)
 tsconfig.tsbuildinfo
 
-# Local Claude Code session config
-.claude/
+# Local Claude Code session config; only the shared Impeccable skill is tracked
+.claude/*
+!.claude/settings.json
+!.claude/agents/
+.claude/agents/*
+!.claude/agents/impeccable-*.md
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/impeccable/

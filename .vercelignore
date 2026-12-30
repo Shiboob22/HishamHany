@@ -13,6 +13,7 @@ blob-report
 
 # Local docs & preview scratch
 docs
+.claude
 PREVIEW.html
 .debug
 .motion-preview-*.png
