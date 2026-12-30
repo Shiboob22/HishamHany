@@ -98,14 +98,7 @@ export default function ServicesTeaser() {
 
   return (
     <section id="services" className="section-pad section-rule">
-      <div className="mb-16 max-w-5xl">
-        <p className="eyebrow mb-5">
-          Productions
-        </p>
-        <h2 className="font-serif text-display-sm text-fg" style={{ fontWeight: 300 }}>
-          What I <em className="text-accent italic">produce</em>
-        </h2>
-      </div>
+      <h2 className="mb-stack normal-case font-serif text-display text-fg">What I produce</h2>
 
       <div ref={revealRef} className="group/list relative">
         {PRODUCTIONS.map(({ slug, num, title, note }, i) => (

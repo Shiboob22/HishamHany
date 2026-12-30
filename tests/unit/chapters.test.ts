@@ -64,8 +64,16 @@ describe('the exhibition', () => {
     const seat = chapters.find((c) => c.slug === 'seat-ibiza-dealer-campaign')!
     expect(seat.creditLabel).toBe('Commission')
     expect(seat.credit).not.toBe('Automotive Campaign')
+    expect(chapters.find((c) => c.slug === 'hands-of-clay-documentary-essay')!.credit).toBe('Independent reportage')
     const mercedes = chapters.find((c) => c.slug === 'mercedes-benz-gle-450-detail-study')!
     expect(mercedes).toMatchObject({ creditLabel: 'Client', credit: 'El Koptan' })
+  })
+
+  it('leaves out a credit the title or subtitle already says', () => {
+    const credit = (slug: string) => chapters.find((c) => c.slug === slug)!.credit
+    expect(credit('glitch-goods-germany-tour-editorial')).toBeUndefined()
+    expect(credit('seat-ibiza-dealer-campaign')).toBeUndefined()
+    expect(credit('new-administrative-capital-architectural-editorial')).toBeUndefined()
   })
 
   it('gives full-bleed scenes the longest hold', () => {

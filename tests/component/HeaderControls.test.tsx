@@ -65,6 +65,18 @@ describe('HeaderControls', () => {
     expect(document.activeElement).toBe(knob)
   })
 
+  it('shows the accent in use: the stored one, then the default in force where the header sits', () => {
+    window.localStorage.setItem('hh-accent', '204 51 0')
+    const { container } = render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /settings/i }))
+    const swatch = screen.getByLabelText('Accent colour')
+    expect(swatch).toHaveValue('#cc3300')
+
+    container.querySelectorAll<HTMLElement>('div').forEach((el) => el.style.setProperty('--accent-rgb', '122 119 255'))
+    fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
+    expect(swatch).toHaveValue('#7a77ff')
+  })
+
   it('hydrates cleanly when the bootstrap script set dark mode before React', async () => {
     // 1. "Server" render: no data-theme on <html>, so the default (light) HTML
     //    is what gets serialized — same as a real SSR pass.

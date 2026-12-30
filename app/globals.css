@@ -364,12 +364,12 @@ h1, h2, h3 {
 
 /* ─── Section spacing ────────────────────────────────────── */
 .section-pad {
-  padding: 10vw 6vw;
+  padding: 10vw theme('spacing.gutter');
 }
 
 @media (max-width: 768px) {
   .section-pad {
-    padding: 20vw 6vw;
+    padding-block: 20vw;
   }
 }
 
@@ -937,6 +937,13 @@ html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .site-hea
 .hero-copy { padding-top: max(7.5rem, 16svh); }
 .hero-role { margin-top: 1.5rem; letter-spacing: normal; line-height: 1.6; }
 .hero-jump { margin-top: 2.5rem; }
+/* The narrowest phones: the links reach past the photo's own shade, onto the chandelier. */
+@media (max-width: 359px) {
+  .hero-copy {
+    padding-bottom: 4rem;
+    background: linear-gradient(to bottom, transparent 30%, rgb(var(--ink-rgb) / 0.45) 60%, rgb(var(--ink-rgb) / 0.45) 82%, transparent);
+  }
+}
 @media (max-height: 860px) and (min-aspect-ratio: 3/2) {
   .hero-stage .hero-copy {
     z-index: 35;
@@ -984,7 +991,7 @@ html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .site-hea
 /* A whole scene is one link: the title's anchor stretches over the stage. */
 .stretched-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
 .chapter-stage:has(.stretched-link:focus-visible) {
-  outline: 1px solid rgb(var(--paper-rgb) / 0.6);
+  outline: 2px solid var(--paper);
   outline-offset: -12px;
 }
 .chapter-stage .stretched-link:focus-visible { outline: none; }
@@ -1175,9 +1182,9 @@ html:not([data-js]) .cover-media { clip-path: none !important; transform: none !
    mark LENS.openAt of the pass (asserted by tests/unit/lens.test.ts). About is
    closed until useLensScroll opens it. */
 @media (prefers-reduced-motion: no-preference) and (min-height: 500px) {
-  html[data-js] .lens { display: block; height: 320lvh; }
+  html[data-js] .lens { display: block; height: 260lvh; }
   html[data-js] .lens-stage { display: block; position: sticky; top: 0; height: 100lvh; overflow: hidden; background: var(--ink); }
-  html[data-js] .lens-mark { position: absolute; inset: 198lvh 0 0; }
+  html[data-js] .lens-mark { position: absolute; inset: 144lvh 0 0; }
   html[data-js] .lens-stage > * { position: absolute; inset: 0; padding-bottom: calc(100lvh - 100svh); }
   html[data-js] .lens-quote { display: grid; align-items: center; z-index: 3; background: none; pointer-events: none; }
   html[data-js] .lens-optics { z-index: 0; padding: 0; background: none; }

@@ -300,13 +300,13 @@ export const MQ = {
  *   scrub     → smoothing on wheel and trackpad, as CHAPTER.scrub.
  */
 export const LENS = {
-  span: 320,
-  quoteOut: [0.12, 0.2],
-  reveal: [0.12, 0.3],
-  turn: [0.12, 0.5],
-  iris: [0.5, 0.78],
-  glareOut: [0.46, 0.56],
-  dolly: [0.7, 0.95],
+  span: 260,
+  quoteOut: [0.04, 0.14],
+  reveal: [0.04, 0.16],
+  turn: [0.04, 0.34],
+  iris: [0.28, 0.7],
+  glareOut: [0.24, 0.36],
+  dolly: [0.64, 0.95],
   openAt: 0.9,
   tilt: 0.95,
   blades: 9,

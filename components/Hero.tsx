@@ -122,7 +122,7 @@ export default function Hero({ stageRef }: { stageRef?: RefObject<HTMLElement> }
                 <span className="hero-fade hero-role block font-sans text-body-sm text-paper first-letter:uppercase">photographer in Cairo</span>
               </h1>
 
-              <p className="hero-fade mt-1 font-sans text-body-sm text-paper/80">
+              <p className="hero-fade mt-1 font-sans text-body-sm text-paper/90">
                 Fashion · Automotive · Cinematic
               </p>
 
@@ -133,7 +133,7 @@ export default function Hero({ stageRef }: { stageRef?: RefObject<HTMLElement> }
                     <span className="hero-cue-dot absolute inset-x-0 top-0 h-2 bg-paper" />
                   </span>
                 </a>
-                <a href="#portfolio" className="tap-target link-underline font-sans text-body-sm text-paper/80 hover:text-paper transition-colors duration-swift ease-touch">
+                <a href="#portfolio" className="tap-target link-underline font-sans text-body-sm text-paper">
                   Portfolio
                 </a>
               </nav>

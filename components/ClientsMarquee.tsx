@@ -36,7 +36,7 @@ export default function ClientsMarquee() {
       }}
     >
       <div
-        className="clients-marquee-track"
+        className="clients-marquee-track [--logo:0.65] md:[--logo:1]"
         style={{
           display: 'flex',
           width: 'max-content',
@@ -47,12 +47,7 @@ export default function ClientsMarquee() {
         {track.map((logo, i) => (
           <div
             key={i}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              padding: '0 40px',
-              flexShrink: 0,
-            }}
+            className="flex shrink-0 items-center px-5 md:px-10"
           >
             <img
               src={logo.src}
@@ -60,7 +55,7 @@ export default function ClientsMarquee() {
               alt={i < logos.length ? logo.alt : ''}
               className={logo.themed ? 'client-logo' : undefined}
               style={{
-                height: `${logo.h}px`,
+                height: `calc(${logo.h}px * var(--logo))`,
                 width: 'auto',
                 display: 'block',
                 // .client-logo (globals.css) already swaps black/white with
@@ -73,8 +68,9 @@ export default function ClientsMarquee() {
         ))}
       </div>
 
+      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-gutter bg-gradient-to-r from-bg to-transparent" />
       {/* Nothing to pause under reduced motion: the strip never moves. */}
-      <div className="absolute inset-y-0 right-0 flex items-center bg-bg pl-6 pr-6 motion-reduce:hidden md:pr-12">
+      <div className="absolute inset-y-0 right-0 flex items-center bg-gradient-to-l from-bg from-60% to-transparent pl-14 pr-gutter motion-reduce:hidden">
         <button
           type="button"
           onClick={() => setPaused((p) => !p)}

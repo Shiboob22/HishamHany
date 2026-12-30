@@ -18,7 +18,7 @@ test.describe('Public testimonials section', () => {
     )
 
     await page.goto('/')
-    await expect(page.getByText('Client Voices')).toBeVisible({ timeout: 30_000 })
+    await expect(page.getByRole('heading', { name: 'What they say' })).toBeVisible({ timeout: 30_000 })
     await expect(page.getByText('Jane Doe')).toBeVisible()
     await expect(page.getByText(/Exceptional work/)).toBeVisible()
     await expect(page.getByText('John Roe')).toBeVisible()
@@ -38,7 +38,7 @@ test.describe('Public testimonials section', () => {
 
     await page.goto('/')
     await expect(page.locator('#contact')).toBeVisible({ timeout: 30_000 })
-    await expect(page.getByText('Client Voices')).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: 'What they say' })).toHaveCount(0)
   })
 
   test('renders nothing when there are no testimonials', async ({ page }) => {
@@ -48,6 +48,6 @@ test.describe('Public testimonials section', () => {
 
     await page.goto('/')
     await expect(page.locator('#contact')).toBeVisible({ timeout: 30_000 })
-    await expect(page.getByText('Client Voices')).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: 'What they say' })).toHaveCount(0)
   })
 })

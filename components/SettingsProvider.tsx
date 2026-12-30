@@ -31,7 +31,7 @@ export interface Settings {
   resetAccent: () => void
 }
 
-const DEFAULT_ACCENT = '#2421c9'
+export const DEFAULT_ACCENT = '#2421c9'
 const INTENSITY_VALUE: Record<Intensity, number> = { subtle: 0.6, balanced: 1, bold: 1.5 }
 
 const SettingsContext = createContext<Settings | null>(null)
@@ -42,6 +42,11 @@ function hexToChannels(hex: string): string | null {
   if (!m) return null
   const n = parseInt(m[1], 16)
   return `${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255}`
+}
+
+/** The way back: "36 33 201" → "#2421c9", for the colour input. */
+export function channelsToHex(channels: string): string {
+  return '#' + channels.trim().split(/\s+/).map((c) => Number(c).toString(16).padStart(2, '0')).join('')
 }
 
 function readInitialTheme(): Theme {
@@ -66,10 +71,7 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
     setTheme(readInitialTheme())
 
     const storedAccent = ls.getItem('hh-accent')
-    if (storedAccent) {
-      const hex = '#' + storedAccent.split(/\s+/).map((c) => Number(c).toString(16).padStart(2, '0')).join('')
-      setAccentState(hex)
-    }
+    if (storedAccent) setAccentState(channelsToHex(storedAccent))
 
     const storedIntensity = (ls.getItem('hh-intensity') as Intensity) || 'balanced'
     setIntensityState(storedIntensity)

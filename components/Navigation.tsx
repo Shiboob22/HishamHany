@@ -227,7 +227,7 @@ export default function Navigation() {
         role="dialog"
         aria-modal="true"
         aria-label="Menu"
-        className="fixed inset-0 z-menu bg-bg/95 hidden flex-col pt-20"
+        className="fixed inset-0 z-menu bg-bg hidden flex-col pt-20"
       >
         {/* Background ambient */}
         <div

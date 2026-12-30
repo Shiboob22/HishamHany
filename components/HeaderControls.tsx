@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { useSettings, type Intensity } from '@/components/SettingsProvider'
+import { DEFAULT_ACCENT, channelsToHex, useSettings, type Intensity } from '@/components/SettingsProvider'
 import { startThemeTransition } from '@/lib/theme-transition'
 
 /**
@@ -41,6 +41,14 @@ export default function HeaderControls() {
       document.removeEventListener('keydown', onKey)
     }
   }, [open])
+
+  // The default accent is lighter over dark scenes: show the one in use there.
+  const [accent, setAccent] = useState(s.accent)
+  useEffect(() => {
+    if (!open) return
+    const inUse = getComputedStyle(knobsRef.current!).getPropertyValue('--accent-rgb')
+    setAccent(s.accent === DEFAULT_ACCENT && inUse ? channelsToHex(inUse) : s.accent)
+  }, [open, s.accent])
 
   const isDark = s.theme === 'dark'
   const nextMode = mounted ? (isDark ? 'Light' : 'Dark') : null
@@ -91,7 +99,7 @@ export default function HeaderControls() {
                 <input
                   id="hh-accent"
                   type="color"
-                  value={s.accent}
+                  value={accent}
                   onChange={(e) => s.setAccent(e.target.value)}
                   className="h-8 w-10 cursor-pointer rounded-sm border border-fg/15 bg-transparent p-0"
                   aria-label="Accent colour"
@@ -132,12 +140,14 @@ export default function HeaderControls() {
               on={s.smoothScroll}
               onChange={s.setSmoothScroll}
             />
-            {/* Custom cursor */}
-            <Toggle
-              label="Custom cursor"
-              on={s.cursor}
-              onChange={s.setCursor}
-            />
+            {/* Touch screens have no cursor to customise. */}
+            <div className="hidden [@media(hover:hover)_and_(pointer:fine)]:block">
+              <Toggle
+                label="Custom cursor"
+                on={s.cursor}
+                onChange={s.setCursor}
+              />
+            </div>
           </div>
         )}
       </div>

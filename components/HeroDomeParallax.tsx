@@ -47,7 +47,6 @@ function layer(l: (typeof LAYERS)[number]) {
         // Phones ask for half of that: four layers at 3x density cost megabytes, and the file
         // still carries ~1.4 pixels per point.
         sizes="(max-width: 768px) and (max-aspect-ratio: 3/2) 75vh, (max-aspect-ratio: 3/2) 160vh, 100vw"
-        quality={90}
         // sync: the compositor may not skip these on a re-raster (Chrome's deferred image decode
         // would paint the layer as bare ink for a frame or two mid-scroll).
         decoding="sync"

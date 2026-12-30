@@ -23,7 +23,7 @@ export default function Footer() {
         {/* Identity */}
         <div className="md:col-span-5">
           <Logo size={36} className="text-fg/80" />
-          <p className="font-sans text-label-sm uppercase text-muted mt-5 max-w-measure-narrow leading-relaxed">
+          <p className="font-sans text-label-sm uppercase text-muted mt-5 max-w-measure-narrow text-balance leading-relaxed">
             {SITE.title}
           </p>
           <p className="font-sans text-label-sm uppercase text-muted mt-3">
