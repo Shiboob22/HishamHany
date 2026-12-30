@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
-import { SITE, SITE_URL, personJsonLd } from '@/lib/site'
+import { SITE, SITE_URL, THEME_COLOR, personJsonLd } from '@/lib/site'
 import { LOAD } from '@/animations/tokens'
 import { SettingsProvider } from '@/components/SettingsProvider'
 import { Analytics } from '@vercel/analytics/next'
@@ -46,6 +46,7 @@ const themeBootstrap = `(function(){try{
   var t=ls.getItem('hh-theme');
   if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
   d.dataset.theme=t;
+  var m=document.createElement('meta'); m.name='theme-color'; m.content=t==='dark'?'${THEME_COLOR.dark}':'${THEME_COLOR.light}'; document.head.appendChild(m);
   var a=ls.getItem('hh-accent'); if(a){d.style.setProperty('--accent-rgb',a);}
   var i=ls.getItem('hh-intensity')||'balanced'; d.dataset.intensity=i;
   d.style.setProperty('--motion-intensity', i==='subtle'?'0.6':i==='bold'?'1.5':'1');
@@ -94,9 +95,7 @@ export const metadata: Metadata = {
     siteName: SITE.name,
   },
   twitter: {
-    card: 'summary_large_image',
-    title: SITE.title,
-    description: 'Where light becomes language.',
+    card: 'summary_large_image', // title, text and image follow each page's openGraph
   },
 }
 

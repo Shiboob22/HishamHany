@@ -1,17 +1,16 @@
-import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import PageHeader from '@/components/PageHeader'
 import About from '@/components/About'
 import Process from '@/components/about/Process'
-import { SITE, aboutJsonLd } from '@/lib/site'
+import { SITE, aboutJsonLd, pageMetadata } from '@/lib/site'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: `About — ${SITE.name}`,
   description:
     'Cairo-based photographer working across fashion, automotive, and commercial campaigns — philosophy, working principles, and the practice behind the frames.',
-  alternates: { canonical: '/about' },
-}
+  path: '/about',
+})
 
 /**
  * The creative-partner story: headline positioning, the portrait/philosophy/

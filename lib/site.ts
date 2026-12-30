@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+
 // Single source of truth for site-wide identity used by metadata, sitemap,
 // robots, and structured data. Override the URL per environment with
 // NEXT_PUBLIC_SITE_URL (e.g. a custom domain) — defaults to the Vercel URL.
@@ -21,6 +23,31 @@ export const SITE = {
     linkedin: 'https://www.linkedin.com/in/hisham-hany-238301315',
     whatsapp: 'https://wa.me/201112805807',
   },
+}
+
+/** Browser bar colours: paper in the light theme, ink in the dark one. */
+export const THEME_COLOR = { light: '#ECE7DC', dark: '#16140F' }
+
+/**
+ * Metadata for one page, link preview included. Next replaces the layout's
+ * `openGraph` whole, so every page states its own title, URL and image here.
+ */
+export function pageMetadata(page: { title: string; description: string; path: string; openGraph?: Metadata['openGraph'] }): Metadata {
+  return {
+    title: page.title,
+    description: page.description,
+    alternates: { canonical: page.path },
+    openGraph: {
+      title: page.title,
+      description: page.description,
+      type: 'website',
+      url: page.path,
+      siteName: SITE.name,
+      // app/opengraph-image.jpg
+      images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630, alt: `${SITE.name} — Cairo-based commercial, automotive and fashion photographer.` }],
+      ...page.openGraph,
+    },
+  }
 }
 
 // Footer / nav link list. Profiles feed Person.sameAs; WhatsApp + Call are contact actions.

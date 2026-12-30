@@ -1,15 +1,14 @@
-import type { Metadata } from 'next'
 import PageHeader from '@/components/PageHeader'
 import ContactForm from '@/components/contact/ContactForm'
 import SocialIcon from '@/components/SocialIcons'
-import { SITE, SOCIAL_LINKS, contactJsonLd } from '@/lib/site'
+import { SITE, SOCIAL_LINKS, contactJsonLd, pageMetadata } from '@/lib/site'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: `Send a Brief — Photographer in Cairo | ${SITE.name}`,
   description:
     'Start a project — commissions for fashion, automotive, commercial, and editorial photography. Replies within 24 hours, Cairo time.',
-  alternates: { canonical: '/contact' },
-}
+  path: '/contact',
+})
 
 /**
  * The luxury contact experience: one oversized invitation, a minimal form,

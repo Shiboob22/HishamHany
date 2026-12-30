@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import { getAllPosts, getPost, formatDate } from '@/lib/journal'
-import { SITE, SITE_URL } from '@/lib/site'
+import { SITE, SITE_URL, pageMetadata } from '@/lib/site'
 
 export function generateStaticParams() {
   return getAllPosts().map((p) => ({ slug: p.slug }))
@@ -12,18 +12,12 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const post = getPost(params.slug)
   if (!post) return {}
-  return {
+  return pageMetadata({
     title: `${post.title} — ${SITE.name}`,
     description: post.excerpt,
-    alternates: { canonical: `/journal/${post.slug}` },
-    openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      type: 'article',
-      url: `${SITE_URL}/journal/${post.slug}`,
-      publishedTime: post.date || undefined,
-    },
-  }
+    path: `/journal/${post.slug}`,
+    openGraph: { title: post.title, type: 'article', publishedTime: post.date || undefined },
+  })
 }
 
 export default function JournalPost({ params }: { params: { slug: string } }) {

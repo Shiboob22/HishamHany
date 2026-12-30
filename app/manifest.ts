@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { SITE } from '@/lib/site'
+import { SITE, THEME_COLOR } from '@/lib/site'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -9,11 +9,11 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: '/',
     display: 'browser',
     // Atelier constants — ink on paper.
-    background_color: '#ECE7DC',
-    theme_color: '#16140F',
+    background_color: THEME_COLOR.light,
+    theme_color: THEME_COLOR.dark,
     icons: [
       { src: '/icon.svg', type: 'image/svg+xml', sizes: 'any' },
-      { src: '/apple-icon.svg', type: 'image/svg+xml', sizes: 'any' },
+      { src: '/apple-icon.png', type: 'image/png', sizes: '180x180' },
     ],
   }
 }

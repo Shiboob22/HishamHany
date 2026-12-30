@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { setIntensity as applyMotionIntensity } from '@/lib/motion'
+import { THEME_COLOR } from '@/lib/site'
 
 /**
  * Site-wide settings: the light/dark theme plus the tweakable "knobs" the brief
@@ -96,6 +97,11 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
     mq.addEventListener('change', onChange)
     return () => mq.removeEventListener('change', onChange)
   }, [])
+
+  // The phone's address bar follows the theme (the bootstrap script adds the tag).
+  useEffect(() => {
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[theme])
+  }, [theme])
 
   const toggleTheme = useCallback(() => {
     setTheme((prev) => {

@@ -95,6 +95,7 @@
 
 /* Dark theme — invert the reactive roles; constants stay put. */
 [data-theme="dark"] {
+  color-scheme: dark;
   /* Ultramarine reads as black on ink — lift it for dark ground. */
   --accent-rgb: 122 119 255;
   --bg-rgb:    var(--ink-rgb);
@@ -156,7 +157,15 @@ body {
 /* ─── Selection ─────────────────────────────────────────── */
 ::selection {
   background: var(--accent);
-  color: var(--paper);
+  color: var(--bg);
+}
+
+/* ─── Browser-filled fields ─────────────────────────────── */
+/* The browser's own pale blue can only be covered, not recoloured. */
+input:autofill {
+  -webkit-text-fill-color: var(--fg);
+  caret-color: var(--fg);
+  box-shadow: inset 0 0 0 6rem var(--bg);
 }
 
 /* ─── Keyboard focus ────────────────────────────────────────
@@ -672,7 +681,6 @@ html[data-vt='filter']::view-transition-new(*) { height: 100%; object-fit: cover
   color: var(--paper);
   isolation: isolate;            /* contain the spotlight blend */
 }
-.dark-section ::selection { background: var(--accent); color: var(--paper); }
 
 /* Accent spotlight that follows the cursor over dark sections. Position is
    driven by --mx/--my (px) set on the element from JS; opacity by --spot. */
@@ -803,12 +811,13 @@ html[data-vt='filter']::view-transition-new(*) { height: 100%; object-fit: cover
 /* ─── 20 · Fill-sweep button (pair with useMagnetic) ─── */
 .btn-fill { position: relative; overflow: hidden; isolation: isolate; transition: color var(--dur-fast) var(--ease-premium); }
 .btn-fill::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--accent); transform: translateY(101%); transition: transform var(--dur-medium) var(--ease-premium); }
-.btn-fill:hover, .btn-fill:focus-visible { color: var(--paper); }
+/* --bg, not paper: on the dark theme's lighter violet, paper misses AA contrast. */
+.btn-fill:hover, .btn-fill:focus-visible { color: var(--bg); }
 .btn-fill:hover::before, .btn-fill:focus-visible::before { transform: translateY(0); }
 
 /* Submit-state choreography: the fill holds down (as if hovered) and the
    label breathes, so a pending request reads as engaged, not frozen. */
-.btn-fill.is-sending { color: var(--paper); }
+.btn-fill.is-sending { color: var(--bg); }
 .btn-fill.is-sending::before { transform: translateY(0); }
 .btn-fill.is-sending .btn-fill__label { animation: btn-sending-pulse 1.4s ease-in-out infinite; }
 @keyframes btn-sending-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
@@ -1248,6 +1257,8 @@ html:not([data-js]) .cover-media { clip-path: none !important; transform: none !
    scroll-driven and pointer-driven chrome gone and every reveal finished. */
 @media print {
   @page { margin: 12mm; }
+  /* Always the light theme, or "print backgrounds" puts ink on ink. */
+  :root { color-scheme: light !important; --bg-rgb: var(--paper-rgb) !important; --fg-rgb: var(--ink-rgb) !important; --muted-rgb: 96 88 76 !important; }
   .site-header, .skip-link, .scroll-progress-track, .scene-dim, .featured-strip, .workflow-held,
   .z-preview, .z-cursor-ring, .z-cursor, .grain::after { display: none !important; }
   body, body * { color: var(--ink) !important; animation: none !important; transition: none !important; }

@@ -1,14 +1,13 @@
-import type { Metadata } from 'next'
 import PostList from '@/components/journal/PostList'
 import PageHeader from '@/components/PageHeader'
 import { getAllPosts, formatDate } from '@/lib/journal'
-import { SITE } from '@/lib/site'
+import { SITE, pageMetadata } from '@/lib/site'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: `Journal — ${SITE.name}`,
   description: 'Notes on light, composition, and the craft of commercial photography.',
-  alternates: { canonical: '/journal' },
-}
+  path: '/journal',
+})
 
 export default function JournalIndex() {
   const posts = getAllPosts()

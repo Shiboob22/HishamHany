@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation'
 import { projects, getProject, getAdjacent, getRelated } from '@/lib/projects'
 import { getGallery, getColorGroups, withDimensions } from '@/lib/galleries'
 import { scenes, sceneImages } from '@/lib/scenes'
-import { SITE, SITE_URL, breadcrumbJsonLd } from '@/lib/site'
+import { SITE, SITE_URL, breadcrumbJsonLd, pageMetadata } from '@/lib/site'
 import CaseCover from '@/components/case-study/CaseCover'
 import CaseMeta from '@/components/case-study/CaseMeta'
 import CaseOverview from '@/components/case-study/CaseOverview'
@@ -32,18 +32,16 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     project.editorial?.overview?.[0] ??
     project.description ??
     `${project.category} photography for ${project.client} (${project.year}) by ${SITE.name}.`
-  return {
+  return pageMetadata({
     title,
     description,
-    alternates: { canonical: `/work/${project.slug}` },
+    path: `/work/${project.slug}`,
     openGraph: {
-      title,
-      description,
       type: 'article',
-      url: `${SITE_URL}/work/${project.slug}`,
-      images: [{ url: project.image }],
+      // Resized: chat apps drop preview photos as heavy as the originals.
+      images: [{ url: `/_next/image?url=${encodeURIComponent(project.image)}&w=1200&q=75`, alt: project.title }],
     },
-  }
+  })
 }
 
 /**
