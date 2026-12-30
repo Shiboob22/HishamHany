@@ -62,8 +62,9 @@ function layer(l: (typeof LAYERS)[number]) {
 /**
  * The hero's media stage. Layers travel on the chapter journey's hero-exit
  * timeline (useChapterScroll reads `data-depth`). `children` — the display
- * copy — sit at z-25, above the chandelier and below the framing frieze. The
- * two groups share every transform, so they stay registered.
+ * copy — sit at z-25, above the chandelier and below the framing frieze (in
+ * front of it on short windows: globals.css, .hero-copy). The two groups share
+ * every transform, so they stay registered.
  */
 export default function HeroDomeParallax({ children }: { children: ReactNode }) {
   return (
@@ -84,6 +85,11 @@ export default function HeroDomeParallax({ children }: { children: ReactNode }) 
           </div>
         </div>
       </div>
+      {/* The header's own shade: fixed to the stage, so the drifting photo never slides out from under it. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 z-20 h-40 bg-gradient-to-b from-ink/80 via-ink/55 to-transparent pointer-events-none"
+      />
       {children}
       <div className="hero-media absolute inset-0 z-30 pointer-events-none will-change-transform">
         <div className="scene-drift absolute inset-0">

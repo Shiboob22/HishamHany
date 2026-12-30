@@ -11,15 +11,19 @@ const pad = (n: number) => String(n).padStart(2, '0')
  * to the DOM — no per-frame React state.
  *
  * While a home chapter holds the stage, a quiet counter names it ("03 / 06",
- * from useChapterScroll's live geometry). Everywhere else there is nothing to
- * count, so nothing sits over the page.
+ * from useChapterScroll's live geometry). It fades out while scenes change
+ * hands, so it never crosses arriving copy, and is absent on other pages.
  */
 export default function ScrollProgress() {
   const fillRef = useRef<HTMLDivElement>(null)
-  const [scene, setScene] = useState<ChapterEventDetail>({ index: -1, total: 0 })
+  const [scene, setScene] = useState<ChapterEventDetail & { on: boolean }>({ index: -1, total: 0, on: false })
 
   useEffect(() => {
-    const onScene = (e: Event) => setScene((e as CustomEvent<ChapterEventDetail>).detail)
+    const onScene = (e: Event) => {
+      const detail = (e as CustomEvent<ChapterEventDetail>).detail
+      // Leaving keeps the last number, so it fades rather than blanks.
+      setScene((prev) => (detail.index < 0 ? { ...prev, on: false } : { ...detail, on: true }))
+    }
     window.addEventListener(CHAPTER_EVENT, onScene)
     return () => window.removeEventListener(CHAPTER_EVENT, onScene)
   }, [])
@@ -58,7 +62,7 @@ export default function ScrollProgress() {
       </div>
       {scene.index >= 0 && (
         <div
-          className="fixed bottom-10 left-10 z-progress hidden md:flex items-baseline gap-2 pointer-events-none mix-blend-difference"
+          className={`fixed bottom-10 left-10 z-progress hidden md:flex items-baseline gap-2 pointer-events-none mix-blend-difference transition-opacity duration-swift ${scene.on ? 'opacity-100' : 'opacity-0'}`}
           aria-hidden="true"
         >
           <span className="font-serif italic text-paper text-lg tabular-nums leading-none">{pad(scene.index + 1)}</span>

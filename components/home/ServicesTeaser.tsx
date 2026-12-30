@@ -148,7 +148,7 @@ export default function ServicesTeaser() {
       <Link
         href="/services"
         data-cursor="View"
-        className="magnetic-btn mt-12 inline-flex items-center gap-3 font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300 group"
+        className="magnetic-btn tap-line mt-12 inline-flex items-center gap-3 font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300 group"
       >
         Process, deliverables &amp; investment
         <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>

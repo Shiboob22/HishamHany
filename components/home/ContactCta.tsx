@@ -18,9 +18,6 @@ export default function ContactCta() {
       {/* Threshold rule — expands from center before the invitation fades in */}
       <div data-reveal-line className="absolute top-0 left-0 w-full h-px bg-fg/15" aria-hidden="true" />
       <div className="w-full text-center">
-        <p className="cta-item eyebrow mb-8">
-          Commission
-        </p>
         <h2 className="cta-item font-serif text-display-lg text-fg" style={{ fontWeight: 300 }}>
           Start a<br />
           <em className="text-accent italic">project</em>
@@ -29,10 +26,10 @@ export default function ContactCta() {
           <Link
             ref={ctaRef}
             href="/contact"
-            data-cursor="Contact"
+            data-cursor="Inquire"
             className="btn-fill btn-cta btn-cta--lg magnetic-btn"
           >
-            Get in touch
+            Inquire
           </Link>
         </div>
         <p className="cta-item font-sans text-label-sm uppercase text-muted mt-10">

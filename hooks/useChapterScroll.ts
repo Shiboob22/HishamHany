@@ -6,10 +6,10 @@ import { gsap } from 'gsap'
 import { CHAPTER, DUR, HERO_DEPTH, MQ, STAGGER, gsapEase, registerMotion } from '@/lib/motion'
 import { getLenis } from '@/lib/lenis'
 
-/** Fired on window whenever the scene holding the reader's eye line changes. */
+/** Fired on window whenever the scene holding the stage changes. */
 export const CHAPTER_EVENT = 'hh:chapter'
 export interface ChapterEventDetail {
-  /** 0-based chapter index, or -1 outside the journey. */
+  /** 0-based chapter index, or -1 between scenes and outside the journey. */
   index: number
   total: number
 }
@@ -185,22 +185,19 @@ function setupImmersive(items: HTMLElement[], hero: HTMLElement | null) {
   }
 }
 
-/** Which scene holds the reader's eye line — the counter's source of truth. */
+/** Which scene has the stage to itself — the counter's source of truth. */
 function trackActiveChapter(items: HTMLElement[]) {
-  // What follows arrives over the last scene, which is still held beneath it.
-  const after = document.querySelector('.after-chapters')
+  // Each scene is held until the next one, or what follows the last, rises over it.
+  const next = [...items.slice(1), document.querySelector('.after-chapters')]
   let current = -2
   let raf = 0
   const update = () => {
     raf = 0
-    const mid = window.innerHeight / 2
-    let index = -1
-    items.forEach((li, i) => {
+    const h = window.innerHeight
+    const index = items.findIndex((li, i) => {
       const r = li.getBoundingClientRect()
-      // Later scenes overlap earlier ones, so the last match is the one on top.
-      if (r.top <= mid && r.bottom > mid) index = i
+      return r.top <= h * 0.1 && (next[i]?.getBoundingClientRect().top ?? r.bottom) >= h * 0.9
     })
-    if (after && after.getBoundingClientRect().top <= mid) index = -1
     if (index !== current) {
       current = index
       window.dispatchEvent(new CustomEvent<ChapterEventDetail>(CHAPTER_EVENT, { detail: { index, total: items.length } }))

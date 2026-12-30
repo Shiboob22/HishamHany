@@ -852,6 +852,8 @@ html:not([data-js]):has(.cover-hold) .site-header {
    the full-strength role to read over it. */
 html:has(.cover-hold) .site-header.stage-vars,
 html:not([data-js]):has(.cover-hold) .site-header { --muted-rgb: var(--fg-rgb); }
+/* The same at the top of home, where the header has no surface of its own yet. */
+.site-header.stage-vars:not([data-scrolled]) { --muted-rgb: var(--fg-rgb); }
 /* Without JS the header can't change roles past the cover, so it stays on it. */
 html:not([data-js]):has(.cover-hold) .site-header { position: absolute; }
 
@@ -928,6 +930,23 @@ html[data-intro="full"] .intro-count { opacity: 0; }
 html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .hero-media { transform: scale(1.12); }
 html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .hero-fade { opacity: 0; }
 html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .site-header { opacity: 0; pointer-events: none; }
+
+/* The opening copy. In a wide, short window the carved frieze rises to meet the
+   small text, so there the copy comes in front of it, tightens, and brings its
+   own shade. */
+.hero-copy { padding-top: max(7.5rem, 16svh); }
+.hero-role { margin-top: 1.5rem; letter-spacing: normal; line-height: 1.6; }
+.hero-jump { margin-top: 2.5rem; }
+@media (max-height: 860px) and (min-aspect-ratio: 3/2) {
+  .hero-stage .hero-copy {
+    z-index: 35;
+    padding-top: max(5.5rem, 13svh);
+    /* Full height, so the shade fades out inside the box, not at its edge. */
+    min-height: 100%;
+    background: radial-gradient(ellipse 34rem 42% at 6rem 58%, rgb(var(--ink-rgb) / 0.78) 0%, rgb(var(--ink-rgb) / 0.6) 45%, rgb(var(--ink-rgb) / 0) 100%);
+  }
+  .hero-stage .hero-jump { margin-top: 1.5rem; }
+}
 
 /* The scroll cue: a dot falls down a hairline, on the drift curve. */
 .hero-cue-dot { animation: hero-cue 2.2s var(--ease-drift) infinite; }

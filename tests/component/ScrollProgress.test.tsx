@@ -18,8 +18,10 @@ describe('ScrollProgress', () => {
   it('counts the scene while a chapter holds the stage, then leaves', () => {
     const { container } = render(<ScrollProgress />)
     enterScene(2)
-    expect(container.textContent).toBe('03/ 06')
+    const counter = container.querySelector('.scroll-progress-track + div')!
+    expect(counter.textContent).toBe('03/ 06')
+    expect(counter).toHaveClass('opacity-100')
     enterScene(-1)
-    expect(container.textContent).toBe('')
+    expect(counter).toHaveClass('opacity-0')
   })
 })

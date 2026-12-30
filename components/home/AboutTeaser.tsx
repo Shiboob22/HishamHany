@@ -48,7 +48,7 @@ export default function AboutTeaser() {
           <Link
             href="/about"
             data-cursor="About"
-            className="magnetic-btn mt-10 inline-flex items-center gap-3 font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300 group"
+            className="magnetic-btn tap-line mt-10 inline-flex items-center gap-3 font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300 group"
           >
             The full story
             <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>

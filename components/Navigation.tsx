@@ -196,7 +196,7 @@ export default function Navigation() {
             // is open underneath the header.
             onClick={() => open && closeMenu(false)}
             data-cursor="Inquire"
-            className="magnetic-btn tap-target font-sans text-[0.6875rem] tracking-[0.06em] uppercase text-silver hover:text-bone transition-colors duration-300"
+            className="magnetic-btn tap-target border border-line-strong px-3 py-2 font-sans text-[0.6875rem] tracking-[0.06em] uppercase text-bone hover:border-bone transition-colors duration-300"
           >
             Inquire
           </a>
