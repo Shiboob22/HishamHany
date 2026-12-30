@@ -487,8 +487,21 @@ h1, h2, h3 {
 html[data-vt]::view-transition-old(root) { animation: vt-fade-out var(--dur-medium) var(--ease-premium) both; }
 html[data-vt]::view-transition-new(root) { animation: vt-fade-in var(--dur-medium) var(--ease-premium) both; }
 html[data-vt]::view-transition-group(*) { animation-duration: var(--dur-medium); }
+/* Pixels that don't change must not dip mid-fade. */
+html[data-vt]::view-transition-old(root),
+html[data-vt]::view-transition-new(root) { mix-blend-mode: plus-lighter; }
 @keyframes vt-fade-out { to { opacity: 0; } }
 @keyframes vt-fade-in { from { opacity: 0; } }
+/* Panels and messages that answer an action. */
+.fade-in { animation: vt-fade-in var(--dur-fast) var(--ease-premium); }
+
+/* ─── Portfolio filter (View Transitions) ───────────────────
+   Strip and grid crop the same photo differently: fill the moving frame.
+   The rail underneath keeps taking clicks. */
+html[data-vt='filter']::view-transition { pointer-events: none; }
+html[data-vt='filter']::view-transition-group(*) { overflow: clip; }
+html[data-vt='filter']::view-transition-old(*),
+html[data-vt='filter']::view-transition-new(*) { height: 100%; object-fit: cover; }
 
 /* Hover or focus closes the viewfinder brackets on a frame. */
 .sheet-marks {

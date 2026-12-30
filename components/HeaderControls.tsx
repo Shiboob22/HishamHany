@@ -86,7 +86,7 @@ export default function HeaderControls() {
             role="dialog"
             aria-label="Settings"
             data-lenis-prevent
-            className="absolute inset-x-6 top-16 z-popover max-h-[calc(100svh-5rem)] overflow-y-auto overscroll-contain border border-line bg-bg/95 backdrop-blur-md p-5 shadow-[0_24px_60px_-24px_rgb(var(--ink-rgb)/0.55)] sm:inset-x-auto sm:right-0 sm:top-10 sm:w-72"
+            className="fade-in absolute inset-x-6 top-16 z-popover max-h-[calc(100svh-5rem)] overflow-y-auto overscroll-contain border border-line bg-bg/95 backdrop-blur-md p-5 shadow-[0_24px_60px_-24px_rgb(var(--ink-rgb)/0.55)] sm:inset-x-auto sm:right-0 sm:top-10 sm:w-72"
           >
             <p className="eyebrow mb-4">
               Appearance

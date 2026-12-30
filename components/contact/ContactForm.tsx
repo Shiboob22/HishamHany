@@ -226,14 +226,14 @@ export default function ContactForm() {
             required
           />
           {problems.message && (
-            <p id={`${FIELD_ID.message}-problem`} className="mt-2 font-sans text-label-sm text-danger">
+            <p id={`${FIELD_ID.message}-problem`} className="fade-in mt-2 font-sans text-label-sm text-danger">
               {problems.message}
             </p>
           )}
         </div>
 
         {error && (
-          <div role="alert" className="md:col-span-2">
+          <div role="alert" className="fade-in md:col-span-2">
             <p className="font-sans text-label-sm text-danger">{error}</p>
             {undelivered && (
               <p className="eyebrow mt-4 flex flex-wrap gap-6">
@@ -379,7 +379,7 @@ function InputField({
         />
       </div>
       {problem && (
-        <p id={`${id}-problem`} className="mt-2 font-sans text-label-sm text-danger">
+        <p id={`${id}-problem`} className="fade-in mt-2 font-sans text-label-sm text-danger">
           {problem}
         </p>
       )}

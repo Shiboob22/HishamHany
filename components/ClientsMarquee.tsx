@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { MOTION } from '@/lib/motion'
 import { useStackedSeam } from '@/hooks/useStackedSeam'
 
@@ -23,6 +23,14 @@ export default function ClientsMarquee() {
   const sectionRef = useRef<HTMLElement>(null)
   useStackedSeam({ trigger: sectionRef, target: sectionRef, rotate: false })
 
+  // The loop rests while the strip is off screen.
+  const [away, setAway] = useState(false)
+  useEffect(() => {
+    const io = new IntersectionObserver(([entry]) => setAway(!entry.isIntersecting))
+    io.observe(sectionRef.current!)
+    return () => io.disconnect()
+  }, [])
+
   return (
     <section
       ref={sectionRef}
@@ -40,7 +48,7 @@ export default function ClientsMarquee() {
         style={{
           display: 'flex',
           width: 'max-content',
-          animation: `marquee-scroll ${MOTION.ambient.logoMarquee}s linear infinite ${paused ? 'paused' : 'running'}`,
+          animation: `marquee-scroll ${MOTION.ambient.logoMarquee}s linear infinite ${paused || away ? 'paused' : 'running'}`,
           willChange: 'transform',
         }}
       >

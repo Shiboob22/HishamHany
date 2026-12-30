@@ -58,6 +58,7 @@ export default function FeaturedStrip() {
             className="group shrink-0 snap-start w-[78vw] sm:w-[52vw] md:w-[38vw] lg:w-[30vw]"
           >
             <div
+              data-photo={p.slug}
               className="relative overflow-hidden bg-fg/5"
               style={{
                 '--attention-grayscale': ATTENTION.restGrayscale,

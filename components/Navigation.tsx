@@ -111,12 +111,14 @@ export default function Navigation() {
     if (!menu) return
 
     if (open) {
-      gsap.set(menu, { display: 'flex' })
-      gsap.fromTo(menu, { opacity: 0 }, { opacity: 1, duration: MOTION.dur.fast, ease: gsapEase() })
+      // Reopened mid-close it fades back up from where it is. `overwrite` also
+      // drops the old close, whose onComplete would hide the open menu.
+      if (menu.style.display !== 'flex') gsap.set(menu, { display: 'flex', opacity: 0 })
+      gsap.to(menu, { opacity: 1, duration: MOTION.dur.fast, ease: gsapEase(), overwrite: true })
       if (links) {
         gsap.fromTo(links,
-          { yPercent: 100, opacity: 0 },
-          { yPercent: 0, opacity: 1, duration: MOTION.dur.reveal, ease: gsapEase(), stagger: MOTION.stagger, delay: 0.1 }
+          { yPercent: prefersReducedMotion() ? 0 : 100, opacity: 0 },
+          { yPercent: 0, opacity: 1, duration: MOTION.dur.medium, ease: gsapEase(), stagger: MOTION.stagger / 2, overwrite: true }
         )
       }
       lockScroll(true)
@@ -128,6 +130,7 @@ export default function Navigation() {
         opacity: 0,
         duration: MOTION.dur.fast,
         ease: 'power2.in',
+        overwrite: true,
         onComplete: () => gsap.set(menu, { display: 'none' }),
       })
       lockScroll(false)

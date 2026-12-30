@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { MOTION, registerMotion, prefersReducedMotion } from '@/lib/motion'
 
@@ -22,7 +22,9 @@ export function useHorizontalGallery<
   const trackRef = useRef<T>(null)
   const onProgress = opts.onProgress
 
-  useEffect(() => {
+  // Layout effect: its cleanup unwraps the pin-spacer before React removes the
+  // section. A passive one runs after, and removeChild throws.
+  useLayoutEffect(() => {
     const section = sectionRef.current
     const track = trackRef.current
     if (!section || !track) return
