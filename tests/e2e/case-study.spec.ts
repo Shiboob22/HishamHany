@@ -62,6 +62,19 @@ test.describe('Case-study page (magazine template)', () => {
     expect(await relatedLinks.count()).toBeGreaterThan(0)
   })
 
+  // The page clips sideways overflow, so a too-wide title loses letters silently.
+  test('fits the longest next-project title on a small phone', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 })
+    await page.goto('/work/seat-ibiza-dealer-campaign')
+    const title = page.getByRole('link', { name: /^Next project/ }).getByText('New Administrative Capital')
+    const right = await title.evaluate((el) => {
+      const range = document.createRange()
+      range.selectNodeContents(el)
+      return range.getBoundingClientRect().right
+    })
+    expect(right).toBeLessThanOrEqual(320)
+  })
+
   test('unknown slug returns 404', async ({ page }) => {
     const res = await page.goto('/work/not-a-real-project')
     expect(res?.status()).toBe(404)

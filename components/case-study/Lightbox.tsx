@@ -235,7 +235,7 @@ export default function Lightbox({ images, open, title, label, onClose, onNaviga
         type="button"
         onClick={(e) => { e.stopPropagation(); turn(-1) }}
         aria-label="Previous image"
-        className="absolute left-4 md:left-8 text-paper/60 hover:text-paper text-3xl px-3 py-2"
+        className="absolute left-4 md:left-8 bg-ink/80 text-paper/80 hover:text-paper text-3xl px-3 py-2"
       >
         ‹
       </button>
@@ -243,12 +243,12 @@ export default function Lightbox({ images, open, title, label, onClose, onNaviga
         type="button"
         onClick={(e) => { e.stopPropagation(); turn(1) }}
         aria-label="Next image"
-        className="absolute right-4 md:right-8 text-paper/60 hover:text-paper text-3xl px-3 py-2"
+        className="absolute right-4 md:right-8 bg-ink/80 text-paper/80 hover:text-paper text-3xl px-3 py-2"
       >
         ›
       </button>
 
-      <span className="absolute bottom-6 left-1/2 -translate-x-1/2 font-sans text-[0.6875rem] tracking-[0.17em] uppercase text-paper/50">
+      <span className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-ink/80 px-2 py-1 font-sans text-[0.6875rem] tracking-[0.17em] uppercase text-paper/80">
         {label ? `${label} · ${position}` : position}
       </span>
     </div>

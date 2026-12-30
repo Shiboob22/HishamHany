@@ -168,6 +168,9 @@ body {
   border-radius: 1px;
 }
 
+/* Tabbing to a control stops it below the fixed header, not under it. */
+:where(a, button, input, select, textarea) { scroll-margin-top: 5rem; }
+
 /* ─── Lenis smooth scroll ───────────────────────────────── */
 html.lenis, html.lenis body {
   height: auto;
@@ -1016,7 +1019,7 @@ html:is([data-intro="full"], [data-intro="short"], [data-intro="run"]) .site-hea
 
 /* A whole scene is one link: the title's anchor stretches over the stage. */
 .stretched-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
-.chapter-stage:has(.stretched-link:focus-visible) {
+.chapter-stage .stretched-link:focus-visible::after {
   outline: 2px solid var(--paper);
   outline-offset: -12px;
 }

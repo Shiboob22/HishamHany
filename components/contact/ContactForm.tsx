@@ -72,8 +72,10 @@ export default function ContactForm() {
   // the marks in place and skips the blink.
   useEffect(() => {
     if (!sent) return
-    successRef.current?.focus()
     const box = sentRef.current
+    // The page just got shorter: focus alone can leave the message under the header.
+    successRef.current?.focus({ preventScroll: true })
+    box?.scrollIntoView({ block: 'center' })
     if (!box || prefersReducedMotion()) return
     const ease = gsapEase()
     const peak = DUR.micro / 3

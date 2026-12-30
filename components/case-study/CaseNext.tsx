@@ -100,8 +100,9 @@ export default function CaseNext({
         </div>
         <div className="relative px-gutter py-stack-lg md:py-32 text-center">
           <p className="eyebrow mb-6">Next Project</p>
+          {/* 8.5: ADMINISTRATIVE, the longest word, in ems, as on the cover. */}
           <p
-            className="font-serif uppercase text-fg leading-[0.9] tracking-tight text-[clamp(2.5rem,8vw,7rem)] group-hover:text-accent transition-colors duration-swift"
+            className="font-serif uppercase text-fg leading-[0.9] tracking-tight text-[length:min(clamp(2.5rem,8vw,7rem),calc((100vw-2*var(--gutter))/8.5))] group-hover:text-accent transition-colors duration-swift"
             style={{ fontWeight: 400 }}
           >
             {next.title}
