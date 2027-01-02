@@ -65,6 +65,8 @@ export const categories = ['All', 'Fashion', 'Automotive', 'Commercial', 'Editor
 
 function slugify(title: string): string {
   return title
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '') // é → e, so accents never cut a slug short
     .toLowerCase()
     .replace(/[—–]/g, '-')
     .replace(/&/g, 'and')
@@ -356,6 +358,21 @@ const raw: Omit<Project, 'slug'>[] = [
     description: 'The 29th Cairo International Festival for Experimental Theatre carried the name of Peter Brook, and its opening night drew ministers, directors and actors from across the region and beyond. Minister of Culture Neveen El Kilany opened the festival alongside its president, Gamal Yakout, with guests including Québécois playwright Dominic Champagne and Syrian actress Marwa Al-Atrash. We covered the night from the red carpet into the hall, photographing arrivals, interviews and greetings as they happened. Twelve selects make up the series.',
     image: '/images/Events/Cairo%20theatre%20festival/CIFET_theatre-002.jpg',
     aspect: 'landscape',
+  },
+  {
+    id: 20,
+    title: 'Maré Social',
+    subtitle: 'Restaurant and Bar',
+    category: 'Commercial',
+    year: '2023',
+    client: 'Maré Social',
+    location: 'Cairo',
+    scope: 'Restaurant Photography',
+    output: '12 selects',
+    description: 'Maré Social is a restaurant and bar in Cairo. The set covers its rooms after dark: brick arches, pendant lamps hung low over laid tables, the open kitchen at work, a Christmas tree lit beside the palms. At the bar the camera moves in close, to hazelnuts, almonds and walnuts in martini glasses and the condensation on a bottle of lemon water. Twelve selects make up the series.',
+    image: '/images/Mare%20social/Mare_social-001.jpg',
+    aspect: 'landscape',
+    featured: true,
   },
 ]
 

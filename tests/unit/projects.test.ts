@@ -14,6 +14,10 @@ describe('projects registry', () => {
     }
   })
 
+  it('keeps the letter when a title is accented', () => {
+    expect(getProject('mare-social-restaurant-and-bar')?.title).toBe('Maré Social')
+  })
+
   it('every project image points under /images', () => {
     for (const p of projects) expect(p.image.startsWith('/images/')).toBe(true)
   })

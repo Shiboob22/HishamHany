@@ -10,7 +10,7 @@ import { ATTENTION } from '@/animations/tokens'
 const featured = projects.filter((p) => p.featured)
 
 /**
- * The featured six as a horizontal gallery: on desktop the section pins and
+ * The featured projects as a horizontal gallery: on desktop the section pins and
  * vertical scroll carries the strip sideways; on touch and reduced motion it
  * is a native swipe row. One deliberate cinematic beat before the archive.
  * A thin rule + counter track the pinned scrub — the only affordance that
