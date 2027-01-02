@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
-import { SITE, SITE_URL, personJsonLd } from '@/lib/site'
+import { SITE, SITE_URL, THEME_COLOR, personJsonLd } from '@/lib/site'
 import { LOAD } from '@/animations/tokens'
 import { SettingsProvider } from '@/components/SettingsProvider'
 import { Analytics } from '@vercel/analytics/next'
@@ -46,6 +46,7 @@ const themeBootstrap = `(function(){try{
   var t=ls.getItem('hh-theme');
   if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
   d.dataset.theme=t;
+  var m=document.createElement('meta'); m.name='theme-color'; m.content=t==='dark'?'${THEME_COLOR.dark}':'${THEME_COLOR.light}'; document.head.appendChild(m);
   var a=ls.getItem('hh-accent'); if(a){d.style.setProperty('--accent-rgb',a);}
   var i=ls.getItem('hh-intensity')||'balanced'; d.dataset.intensity=i;
   d.style.setProperty('--motion-intensity', i==='subtle'?'0.6':i==='bold'?'1.5':'1');
@@ -63,6 +64,7 @@ const themeBootstrap = `(function(){try{
  * and a claimed intro that stalls gets LOAD.watchdog more before the same.
  * The first timer also drops data-js when React never hydrated (e.g. a chunk
  * failed to load), releasing every data-js-gated starting state site-wide.
+ * Printing drops it too, for as long as the page is on paper.
  */
 const introBootstrap = `(function(){try{
   var d=document.documentElement;
@@ -74,6 +76,8 @@ const introBootstrap = `(function(){try{
     if(!window.__hhHydrated){delete d.dataset.js;}
     var s=d.dataset.intro; if(s==='full'||s==='short'){d.dataset.intro='done';}
   },${Math.round(LOAD.failsafe * 1000)});
+  var js; addEventListener('beforeprint',function(){js=d.dataset.js;delete d.dataset.js;});
+  addEventListener('afterprint',function(){if(js)d.dataset.js=js;});
   setTimeout(function(){if(d.dataset.intro==='run'){d.dataset.intro='done';}},${Math.round((LOAD.failsafe + LOAD.watchdog) * 1000)});
 }catch(e){}})();`
 
@@ -91,9 +95,7 @@ export const metadata: Metadata = {
     siteName: SITE.name,
   },
   twitter: {
-    card: 'summary_large_image',
-    title: SITE.title,
-    description: 'Where light becomes language.',
+    card: 'summary_large_image', // title, text and image follow each page's openGraph
   },
 }
 

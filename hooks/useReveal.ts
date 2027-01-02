@@ -14,6 +14,8 @@ interface RevealOptions {
   stagger?: string
   /** Extra delay before the reveal starts (s). */
   delay?: number
+  /** False shows the element at once, no reveal. */
+  enabled?: boolean
 }
 
 /**
@@ -37,11 +39,11 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>(
   options: RevealOptions = {}
 ) {
   const ref = useRef<T>(null)
-  const { stagger, delay = 0 } = options
+  const { stagger, delay = 0, enabled = true } = options
 
   useEffect(() => {
     const el = ref.current
-    if (!el) return
+    if (!el || !enabled) return
 
     const ease = gsapEase()
     // Mobile adaptation: same choreography, tighter timing, shorter travel.
@@ -165,7 +167,7 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>(
     }, el)
 
     return () => ctx.revert()
-  }, [preset, stagger, delay])
+  }, [preset, stagger, delay, enabled])
 
   return ref
 }

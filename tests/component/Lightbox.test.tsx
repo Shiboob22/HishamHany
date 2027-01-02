@@ -69,11 +69,22 @@ describe('Lightbox focus management', () => {
 })
 
 describe('Lightbox content', () => {
-  it('pages with the arrow keys and wraps around', () => {
-    openViewer(2)
-    expect(screen.getByText('3 / 3')).toBeInTheDocument()
-    fireEvent.keyDown(document, { key: 'ArrowRight' })
+  it('pages with the arrow keys and wraps around', async () => {
+    const { dialog } = openViewer(0)
+    const stage = dialog.querySelector('img')!.parentElement!
     expect(screen.getByText('1 / 3')).toBeInTheDocument()
+    fireEvent.keyDown(document, { key: 'ArrowLeft' })
+    expect(stage.style.transform).toBe(`translateX(${window.innerWidth}px)`) // slides out first
+    expect(await screen.findByText('3 / 3')).toBeInTheDocument()
+    expect(stage.style.transform).toBe('')
+  })
+
+  it('keeps count of quick presses instead of dropping or queueing them', async () => {
+    openViewer(0)
+    for (let i = 0; i < 4; i++) fireEvent.keyDown(document, { key: 'ArrowRight' })
+    expect(screen.getByText('2 / 3')).toBeInTheDocument()
+    await new Promise((r) => setTimeout(r, 400))
+    expect(screen.getByText('2 / 3')).toBeInTheDocument()
   })
 
   it('follows a horizontal swipe, pages past the threshold, ignores vertical drags', async () => {

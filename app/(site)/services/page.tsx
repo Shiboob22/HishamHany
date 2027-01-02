@@ -1,4 +1,3 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import PageHeader from '@/components/PageHeader'
 import { getProject } from '@/lib/projects'
@@ -7,14 +6,14 @@ import ProductionBlock from '@/components/services/ProductionBlock'
 import ServicesSheet from '@/components/services/ServicesSheet'
 import WorkflowSection from '@/components/services/WorkflowSection'
 import { services } from '@/lib/services'
-import { SITE, servicesJsonLd } from '@/lib/site'
+import { SITE, servicesJsonLd, pageMetadata } from '@/lib/site'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: `Commercial Photographer in Cairo & Dubai — Services | ${SITE.name}`,
   description:
     'Five productions — fashion campaigns, automotive, commercial and product, portraits, editorial and events. Creative direction to delivery for agencies in Egypt, the UAE and Saudi Arabia.',
-  alternates: { canonical: '/services' },
-}
+  path: '/services',
+})
 
 /**
  * Services as premium productions: each engagement presented with real
@@ -42,13 +41,13 @@ export default function ServicesPage() {
       <ServicesSheet frames={frames} />
 
       {services.map((service, i) => (
-        <ProductionBlock key={service.slug} service={service} flip={i % 2 === 1} />
+        <ProductionBlock key={service.slug} service={service} image={frames.find((f) => f.slug === service.slug)?.image} flip={i % 2 === 1} />
       ))}
 
       <WorkflowSection />
 
       {/* Closing invitation */}
-      <section className="px-6 md:px-12 py-section-sm section-rule text-center">
+      <section className="px-gutter py-section-sm section-rule text-center">
         <p className="eyebrow mb-6">Begin</p>
         <p className="font-serif text-display-sm text-fg" style={{ fontWeight: 300 }}>
           Tell me what the images

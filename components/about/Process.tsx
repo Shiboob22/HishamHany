@@ -34,7 +34,7 @@ export default function Process() {
   const revealRef = useScrollReveal<HTMLDivElement>({ stagger: '.principle' })
 
   return (
-    <section className="px-6 md:px-12 py-section-sm section-rule">
+    <section className="px-gutter py-section-sm section-rule">
       <div className="mb-16 max-w-5xl">
         <p className="eyebrow mb-5">How I Work</p>
         <h2 className="font-serif text-display-sm text-fg" style={{ fontWeight: 300 }}>
@@ -63,7 +63,7 @@ export default function Process() {
         <Link
           href="/services"
           data-cursor="View"
-          className="link-underline font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300"
+          className="tap-line link-underline font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300"
         >
           See the client experience →
         </Link>

@@ -3,7 +3,6 @@
 import { useCallback, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { MotionProvider, type IntroPhase } from '@/components/MotionProvider'
-import type { Chapter as ProgressChapter } from '@/components/ScrollProgress'
 import type { ChapterData } from '@/lib/chapters'
 import Footer from '@/components/Footer'
 import Navigation from '@/components/Navigation'
@@ -22,17 +21,6 @@ const SmoothScroll   = dynamic(() => import('@/components/SmoothScroll'),   { ss
 const Cursor         = dynamic(() => import('@/components/Cursor'),          { ssr: false })
 const ScrollProgress = dynamic(() => import('@/components/ScrollProgress'),  { ssr: false })
 const TestimonialsDB = dynamic(() => import('@/components/TestimonialsDB'),  { ssr: false })
-
-// Section labels for the progress readout; while a chapter holds the stage the
-// readout shows its number instead (ScrollProgress listens for CHAPTER_EVENT).
-const SECTIONS: ProgressChapter[] = [
-  { id: 'portfolio', label: 'Portfolio' },
-  { id: 'statement-section', label: 'Statement' },
-  { id: 'about-section', label: 'About' },
-  { id: 'services-section', label: 'Services' },
-  { id: 'voices-section', label: 'Voices' },
-  { id: 'contact-section', label: 'Commission' },
-]
 
 /**
  * The home exhibition: the intro opens onto the hero, six full-screen chapters
@@ -59,7 +47,7 @@ export default function HomeClient({
     <MotionProvider phase={phase}>
       <Loader onOpening={onOpening} onEntered={onEntered} />
       {/* Mounted only after the intro, so no second counter sits under it. */}
-      {entered && <ScrollProgress chapters={SECTIONS} />}
+      {entered && <ScrollProgress />}
       {entered && <Cursor />}
       {/* Lenis attaches to the document, so SmoothScroll is a sibling, not a
           wrapper: an ssr:false wrapper would pull <main> out of the server HTML. */}

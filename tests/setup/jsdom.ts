@@ -42,6 +42,9 @@ class MockObserver {
 window.IntersectionObserver = MockObserver as unknown as typeof IntersectionObserver
 window.ResizeObserver = MockObserver as unknown as typeof ResizeObserver
 
+// jsdom has no layout, so scrollIntoView is missing.
+Element.prototype.scrollIntoView = () => {}
+
 // No GL context in jsdom — force WebGL components down their <img> fallback path.
 HTMLCanvasElement.prototype.getContext = vi.fn(() => null) as never
 

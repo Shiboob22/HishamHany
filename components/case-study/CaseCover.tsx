@@ -139,12 +139,12 @@ export default function CaseCover({ project, size, from = 0, x = 50 }: {
               style={{ objectPosition: `${x}% 50%` }}
             />
           </div>
-          {/* Cinematic scrim — keeps the title block and the header readable on any frame */}
+          {/* Scrim for the header; the title block carries its own. */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(to bottom, rgb(var(--ink-rgb) / 0.72) 0, rgb(var(--ink-rgb) / 0.6) 4.5rem, rgb(var(--ink-rgb) / 0) 13rem), linear-gradient(to top, rgb(var(--ink-rgb) / 0.82) 0%, rgb(var(--ink-rgb) / 0.25) 42%, rgb(var(--ink-rgb) / 0.12) 100%)',
+                'linear-gradient(to bottom, rgb(var(--ink-rgb) / 0.72) 0%, rgb(var(--ink-rgb) / 0.6) 3.75rem, rgb(var(--ink-rgb) / 0.3) 6.5rem, rgb(var(--ink-rgb) / 0.1) 9.5rem, rgb(var(--ink-rgb) / 0) 13rem), linear-gradient(rgb(var(--ink-rgb) / 0.12) 0 0)',
             }}
           />
         </div>
@@ -152,18 +152,28 @@ export default function CaseCover({ project, size, from = 0, x = 50 }: {
         {/* Title block — overlaid on the reveal; holds then lifts as it opens */}
         <div
           ref={titleRef}
-          className="relative w-full px-6 md:px-12 pb-16 md:pb-20 pt-48 will-change-transform"
+          className="relative w-full px-gutter pb-[min(4rem,10svh)] md:pb-[min(5rem,10svh)] pt-[--fade] will-change-transform"
+          style={{ '--fade': 'min(12rem, 30svh)' } as CSSProperties}
         >
+          {/* The text's shade: full strength from the first line down, however tall the
+              block is, so every line passes 4.5:1 on a white photo. Runs past the
+              block to cover the strip a phone's toolbar uncovers. */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 -bottom-[50lvh] -z-10"
+            style={{ background: 'linear-gradient(to bottom, rgb(var(--ink-rgb) / 0) 0, rgb(var(--ink-rgb) / 0.4) calc(var(--fade) * 0.55), rgb(var(--ink-rgb) / 0.68) var(--fade))' }}
+          />
           <div className="overflow-hidden">
-            <p className="cover-line font-sans text-label-sm uppercase text-paper/70">
+            <p className="cover-line font-sans text-label-sm uppercase text-paper/90">
               {project.category} · {project.year}
               {project.location ? ` · ${project.location}` : ''}
             </p>
           </div>
-          {/* Masks the rise from below only, so an accent on a capital (É) is not cut off. */}
+          {/* 8.5: ADMINISTRATIVE, the longest word, in ems, so the mask never cuts it.
+              Masks from below only, so an accent on a capital (É) is not cut off. */}
           <div className="mt-4 [clip-path:inset(-2.5rem_0_0)]">
             <h1
-              className="cover-line font-serif uppercase text-paper leading-[0.87] tracking-tight text-[clamp(2rem,9.5vw,10rem)] md:text-[clamp(3rem,11vw,10rem)]"
+              className="cover-line font-serif uppercase text-paper leading-[0.87] tracking-tight text-[length:max(9.5vw,min(2rem,10vw))] md:text-[length:min(11vw,10rem,20svh,calc((100vw-2*var(--gutter))/8.5))]"
               style={{ fontWeight: 400 }}
             >
               {project.title}
@@ -172,7 +182,7 @@ export default function CaseCover({ project, size, from = 0, x = 50 }: {
           {project.subtitle && (
             <div className="overflow-hidden">
               <p
-                className="cover-line font-serif italic text-paper/85 text-[clamp(1.5rem,4vw,3.5rem)] leading-[1.05]"
+                className="cover-line font-serif italic text-paper/90 text-[clamp(1.5rem,4vw,3.5rem)] leading-[1.05]"
                 style={{ fontWeight: 300 }}
               >
                 {project.subtitle}
@@ -180,7 +190,7 @@ export default function CaseCover({ project, size, from = 0, x = 50 }: {
             </div>
           )}
           <div className="overflow-hidden mt-6">
-            <p className="cover-line font-sans text-label-xs uppercase text-paper/60">
+            <p className="cover-line font-sans text-label-xs uppercase text-paper/90">
               Client — {project.client}
             </p>
           </div>

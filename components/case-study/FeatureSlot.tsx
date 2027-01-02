@@ -65,7 +65,7 @@ export default function FeatureSlot({ featureKey }: { featureKey: FeatureKey }) 
 
   return (
     <ErrorBoundary name={featureKey}>
-      <section className="px-6 md:px-12 pb-24">
+      <section className="px-gutter pb-24">
         <div className="border-t border-line pt-12 mb-6 flex items-baseline justify-between">
           <p className="eyebrow">{label}</p>
           <p className="eyebrow hidden md:block">

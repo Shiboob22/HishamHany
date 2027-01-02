@@ -140,4 +140,22 @@ describe('Navigation menu state chain', () => {
     fireEvent.click(screen.getByRole('link', { name: /03\s*Services/i }), { metaKey: true })
     expect(push).not.toHaveBeenCalled()
   })
+
+  // A case study opens on a photograph: the header reads in the dark roles
+  // there, but not once the menu's own surface is behind it.
+  it('takes the stage roles over a case-study cover, except under the open menu', () => {
+    pathname.mockReturnValue('/work/some-project')
+    const cover = document.createElement('div')
+    cover.className = 'cover-hold'
+    cover.getBoundingClientRect = () => ({ top: 0, bottom: 800 }) as DOMRect
+    document.body.appendChild(cover)
+
+    const { container } = render(<Navigation />)
+    const header = container.querySelector('header')!
+    expect(header).toHaveClass('stage-vars')
+    fireEvent.click(openButton())
+    expect(header).not.toHaveClass('stage-vars')
+
+    cover.remove()
+  })
 })

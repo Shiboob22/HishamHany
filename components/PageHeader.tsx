@@ -21,7 +21,6 @@ interface PageHeaderProps {
    */
   frame?: React.ReactNode
   /** Caption under the frame, eyebrow style. */
-  frameCaption?: string
 }
 
 /**
@@ -29,7 +28,7 @@ interface PageHeaderProps {
  * accent line, optional reading-measure lead, optional viewfinder frame.
  * Keeps every interior page opening on the same editorial beat.
  */
-export default function PageHeader({ eyebrow, title, accent, lead, frame, frameCaption }: PageHeaderProps) {
+export default function PageHeader({ eyebrow, title, accent, lead, frame }: PageHeaderProps) {
   const rootRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -59,10 +58,10 @@ export default function PageHeader({ eyebrow, title, accent, lead, frame, frameC
     <>
       <p className="eyebrow mb-5">{eyebrow}</p>
       <div className="overflow-hidden">
-        {/* Below md, size by width: PRODUCTIONS runs ~7x its font size, so 12vw
-            keeps the longest title inside the column down to a 320px phone. */}
+        {/* Capped by width: PRODUCTIONS runs ~7x its font size, so 12vw keeps the
+            longest title inside the column on a 320px phone or with enlarged text. */}
         <h1
-          className="reveal-inner font-serif uppercase text-fg leading-[0.9] tracking-tight text-[length:12vw] md:text-display-lg"
+          className="reveal-inner font-serif uppercase text-fg leading-[0.9] tracking-tight text-[length:12vw] md:text-[length:min(clamp(3.5rem,2rem+7vw,8.5rem),12vw)] md:leading-[0.87]"
           style={{ fontWeight: 400 }}
         >
           {title}
@@ -84,7 +83,7 @@ export default function PageHeader({ eyebrow, title, accent, lead, frame, frameC
 
   if (!frame) {
     return (
-      <div ref={rootRef} className="px-6 md:px-12 pt-36 pb-16">
+      <div ref={rootRef} className="px-gutter pt-36 pb-16">
         {titleBlock}
         <div className="grid gap-x-8 gap-y-8 lg:grid-cols-12">
           <div className="lg:col-span-7">{accentBlock}</div>
@@ -97,7 +96,7 @@ export default function PageHeader({ eyebrow, title, accent, lead, frame, frameC
   // The display title keeps the full measure (long words like PRODUCTIONS
   // clip in a narrower column); the frame sits beside the accent and lead.
   return (
-    <div ref={rootRef} className="px-6 md:px-12 pt-36 pb-16 grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-12 md:items-start">
+    <div ref={rootRef} className="px-gutter pt-36 pb-16 grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-12 md:items-start">
       <div className="md:col-span-12">{titleBlock}</div>
       <div className="md:col-span-7 -mt-12">
         {accentBlock}
@@ -108,7 +107,6 @@ export default function PageHeader({ eyebrow, title, accent, lead, frame, frameC
           {frame}
           <span aria-hidden="true" className="frame-marks" />
         </div>
-        {frameCaption && <figcaption className="eyebrow mt-5">{frameCaption}</figcaption>}
       </figure>
     </div>
   )

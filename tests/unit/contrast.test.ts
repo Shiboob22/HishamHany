@@ -57,6 +57,11 @@ describe('atelier palette — contrast audit', () => {
     expect(contrastRatio(ACCENT_DARK, INK)).toBeGreaterThanOrEqual(AA_TEXT)
   })
 
+  it('text on an accent fill (--bg on --accent) meets AA in both themes', () => {
+    expect(contrastRatio(PAPER, ACCENT_LIGHT)).toBeGreaterThanOrEqual(AA_TEXT)
+    expect(contrastRatio(INK, ACCENT_DARK)).toBeGreaterThanOrEqual(AA_TEXT)
+  })
+
   it('light theme: muted supporting text on paper clears the AA-large floor', () => {
     expect(contrastRatio(MUTED_LIGHT, PAPER)).toBeGreaterThanOrEqual(AA_SUPPORTING)
   })

@@ -127,23 +127,25 @@ export function navigateWithTransition(from: string, href: string, push: () => v
   return 'shutter'
 }
 
+let latest: ViewTransition | null = null
+
 /**
- * Run an in-page state change inside a View Transition (the contact sheet).
+ * Run an in-page state change inside a View Transition (the contact sheet,
+ * the portfolio filter).
  * `html[data-vt]` scopes the CSS that turns the root cross-fade on for this
  * transition only (the theme wipe relies on it being off). The caller flushes
  * its own React update (flushSync) inside `update`, so it can name elements
  * in the new DOM before the snapshot. Unsupported or reduced motion: `update`
  * runs plainly.
  */
-export function transitionState(kind: string, update: () => void): Promise<void> {
-  if (!supportsViewTransitions() || prefersReducedMotion()) {
-    update()
-    return Promise.resolve()
-  }
+export function transitionState(kind: string, update: () => void | Promise<void>): Promise<void> {
+  if (!supportsViewTransitions() || prefersReducedMotion()) return Promise.resolve(update())
   const html = document.documentElement
   html.dataset.vt = kind
-  return document
-    .startViewTransition(update)
-    .finished.catch(() => {})
-    .finally(() => { delete html.dataset.vt })
+  const transition = document.startViewTransition(update)
+  latest = transition
+  return transition.finished
+    .catch(() => {})
+    // Starting a new one skips the old, whose cleanup must not strip the new.
+    .finally(() => { if (latest === transition) delete html.dataset.vt })
 }

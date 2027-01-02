@@ -44,8 +44,9 @@ function layer(l: (typeof LAYERS)[number]) {
         fill
         priority
         // Taller-than-3:2 screens crop by height, so the photo renders ~1.5× the viewport height wide.
-        sizes="(max-aspect-ratio: 3/2) 160vh, 100vw"
-        quality={90}
+        // Phones ask for half of that: four layers at 3x density cost megabytes, and the file
+        // still carries ~1.4 pixels per point.
+        sizes="(max-width: 768px) and (max-aspect-ratio: 3/2) 75vh, (max-aspect-ratio: 3/2) 160vh, 100vw"
         // sync: the compositor may not skip these on a re-raster (Chrome's deferred image decode
         // would paint the layer as bare ink for a frame or two mid-scroll).
         decoding="sync"
@@ -60,8 +61,9 @@ function layer(l: (typeof LAYERS)[number]) {
 /**
  * The hero's media stage. Layers travel on the chapter journey's hero-exit
  * timeline (useChapterScroll reads `data-depth`). `children` — the display
- * copy — sit at z-25, above the chandelier and below the framing frieze. The
- * two groups share every transform, so they stay registered.
+ * copy — sit at z-25, above the chandelier and below the framing frieze (in
+ * front of it on short windows: globals.css, .hero-copy). The two groups share
+ * every transform, so they stay registered.
  */
 export default function HeroDomeParallax({ children }: { children: ReactNode }) {
   return (
@@ -82,6 +84,11 @@ export default function HeroDomeParallax({ children }: { children: ReactNode }) 
           </div>
         </div>
       </div>
+      {/* The header's own shade: fixed to the stage, so the drifting photo never slides out from under it. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 z-20 h-40 bg-gradient-to-b from-ink/80 via-ink/55 to-transparent pointer-events-none"
+      />
       {children}
       <div className="hero-media absolute inset-0 z-30 pointer-events-none will-change-transform">
         <div className="scene-drift absolute inset-0">

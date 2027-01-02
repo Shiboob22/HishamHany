@@ -13,7 +13,7 @@ import { FEATURE_CREDITS } from '@/components/case-study/features'
  * render alongside the client credit.
  */
 export default function CaseMeta({ project }: { project: Project }) {
-  const revealRef = useScrollReveal<HTMLDivElement>({ distance: 0 }) // small facts: fade, no travel
+  const revealRef = useScrollReveal<HTMLDListElement>({ distance: 0 }) // small facts: fade, no travel
   const metaFeatures = featuresFor(project.editorial?.features, 'meta')
 
   const facts: { label: string; value?: string }[] = [
@@ -29,8 +29,8 @@ export default function CaseMeta({ project }: { project: Project }) {
   ]
 
   return (
-    <section className="px-6 md:px-12 py-stack-lg border-b border-line">
-      <div ref={revealRef} className="grid grid-cols-2 md:grid-cols-12 gap-x-8 gap-y-10">
+    <section className="px-gutter py-stack-lg border-b border-line">
+      <dl ref={revealRef} className="grid grid-cols-2 md:grid-cols-12 gap-x-8 gap-y-10">
         {facts
           .filter((f): f is { label: string; value: string } => Boolean(f.value))
           .map(({ label, value }) => (
@@ -41,20 +41,23 @@ export default function CaseMeta({ project }: { project: Project }) {
           ))}
 
         {(project.clientLogo || metaFeatures.length > 0) && (
-          <div className="meta-cell md:col-span-2 flex items-center gap-5">
-            {project.clientLogo && (
-              <img
-                src={project.clientLogo}
-                alt={`${project.client} logo`}
-                className="client-logo h-10 w-auto opacity-60"
-              />
-            )}
-            {metaFeatures.map((key) => (
-              <FeatureSlot key={key} featureKey={key} />
-            ))}
+          <div className="meta-cell md:col-span-2">
+            <dt className="sr-only">Client logo</dt>
+            <dd className="flex items-center gap-5">
+              {project.clientLogo && (
+                <img
+                  src={project.clientLogo}
+                  alt={`${project.client} logo`}
+                  className="client-logo h-10 w-auto opacity-60"
+                />
+              )}
+              {metaFeatures.map((key) => (
+                <FeatureSlot key={key} featureKey={key} />
+              ))}
+            </dd>
           </div>
         )}
-      </div>
+      </dl>
       {metaFeatures.map((key) => {
         const { title, author, source } = FEATURE_CREDITS[key]
         return (

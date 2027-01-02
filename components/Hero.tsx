@@ -109,7 +109,7 @@ export default function Hero({ stageRef }: { stageRef?: RefObject<HTMLElement> }
           <HeroDomeParallax>
             <div
               ref={copyRef}
-              className="hero-copy relative z-[25] flex flex-col items-start px-gutter pt-[max(7.5rem,16svh)]"
+              className="hero-copy relative z-[25] flex flex-col items-start px-gutter"
             >
               <h1 id="hero-title" className="normal-case text-paper" style={{ letterSpacing: '-0.035em', lineHeight: 0.9 }}>
                 <span className="block overflow-hidden pb-[0.06em]">
@@ -118,21 +118,22 @@ export default function Hero({ stageRef }: { stageRef?: RefObject<HTMLElement> }
                 <span className="block overflow-hidden pb-[0.06em]">
                   <span className="hero-line block font-serif text-display-lg">Hany</span>
                 </span>
-                <span className="sr-only">, photographer in Cairo</span>
+                <span className="sr-only">,</span>{' '}
+                <span className="hero-fade hero-role block font-sans text-body-sm text-paper first-letter:uppercase">photographer in Cairo</span>
               </h1>
 
-              <p className="hero-fade mt-6 font-sans text-body-sm text-paper/70">
+              <p className="hero-fade mt-1 font-sans text-body-sm text-paper/90">
                 Fashion · Automotive · Cinematic
               </p>
 
-              <nav aria-label="Jump to" className="hero-fade mt-10 flex items-center gap-8">
+              <nav aria-label="Jump to" className="hero-fade hero-jump flex items-center gap-8">
                 <a href="#work" className="tap-target link-underline group inline-flex items-center gap-3 font-sans text-body-sm text-paper">
                   Scroll to the work
                   <span aria-hidden="true" className="hero-cue relative block h-6 w-px overflow-hidden bg-paper/30">
                     <span className="hero-cue-dot absolute inset-x-0 top-0 h-2 bg-paper" />
                   </span>
                 </a>
-                <a href="#portfolio" className="tap-target link-underline font-sans text-body-sm text-paper/70 hover:text-paper transition-colors duration-swift ease-touch">
+                <a href="#portfolio" className="tap-target link-underline font-sans text-body-sm text-paper">
                   Portfolio
                 </a>
               </nav>

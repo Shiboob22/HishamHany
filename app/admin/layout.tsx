@@ -13,7 +13,7 @@ const nav = [
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="admin-root">
-      <nav className="border-b border-gray-200 bg-white px-6 py-3 flex items-center gap-6">
+      <nav className="border-b border-gray-200 bg-white px-6 py-3 flex flex-wrap items-center gap-x-6 gap-y-3">
         <span className="font-semibold text-sm text-gray-800 mr-4">HH Admin</span>
         {nav.map((item) => (
           <Link

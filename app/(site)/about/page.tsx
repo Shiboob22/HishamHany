@@ -1,17 +1,16 @@
-import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import PageHeader from '@/components/PageHeader'
 import About from '@/components/About'
 import Process from '@/components/about/Process'
-import { SITE, aboutJsonLd } from '@/lib/site'
+import { SITE, aboutJsonLd, pageMetadata } from '@/lib/site'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: `About — ${SITE.name}`,
   description:
     'Cairo-based photographer working across fashion, automotive, and commercial campaigns — philosophy, working principles, and the practice behind the frames.',
-  alternates: { canonical: '/about' },
-}
+  path: '/about',
+})
 
 /**
  * The creative-partner story: headline positioning, the portrait/philosophy/
@@ -54,7 +53,7 @@ export default function AboutPage() {
       <Process />
 
       {/* Closing invitation */}
-      <section className="px-6 md:px-12 py-section-sm section-rule text-center">
+      <section className="px-gutter py-section-sm section-rule text-center">
         <p className="eyebrow mb-6">Next</p>
         <p className="font-serif text-display-sm text-fg" style={{ fontWeight: 300 }}>
           See the work, or
@@ -72,7 +71,7 @@ export default function AboutPage() {
           <Link
             href="/contact"
             data-cursor="Contact"
-            className="link-underline font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300"
+            className="tap-line link-underline font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300"
           >
             Start a project →
           </Link>

@@ -52,6 +52,9 @@ test.describe('Reduced motion', () => {
     await page.goto('/portfolio')
     await expect(page.getByText('Featured — scroll')).toBeVisible()
     expect(await page.locator('.pin-spacer').count()).toBe(0)
+    // Every card can be reached: the row itself scrolls sideways.
+    await page.locator('.featured-strip > div').last().evaluate((el) => { el.scrollLeft = el.scrollWidth })
+    await expect(page.locator('.featured-strip a').last()).toBeInViewport({ ratio: 0.5 })
   })
 })
 
@@ -59,6 +62,21 @@ test.describe('Full motion', () => {
   // Must override the same contextOptions key the global config sets — the
   // top-level reducedMotion option does not win over it.
   test.use({ contextOptions: { reducedMotion: 'no-preference' } })
+
+  test('pinned featured strip clears the header and follows the keyboard', async ({ page }) => {
+    await page.goto('/portfolio')
+    test.skip(!(await page.evaluate(() => matchMedia('(min-width: 768px) and (pointer: fine)').matches)), 'pinned with a mouse only')
+    await expect(page.locator('.pin-spacer')).toHaveCount(1)
+    const links = page.locator('.featured-strip a')
+    await page.getByRole('navigation', { name: 'Filter by category' }).getByRole('button').last().focus()
+    for (let i = 0; i < 5; i++) await page.keyboard.press('Tab')
+    await expect(links.nth(4)).toBeFocused()
+    await expect(links.nth(4)).toBeInViewport({ ratio: 0.95 })
+    const header = (await page.locator('.site-header').boundingBox())!
+    expect((await page.getByText('Featured — scroll').boundingBox())!.y).toBeGreaterThan(header.y + header.height)
+    // The page moved the row; the section itself never scrolls out of step.
+    expect(await page.locator('.featured-strip').evaluate((el) => el.scrollLeft)).toBe(0)
+  })
 
   // The follower ring is additive: the native pointer is never hidden, on any
   // device, with or without motion.

@@ -85,14 +85,14 @@ function BleedScene({ chapter, titleId, eager }: { chapter: ChapterData; titleId
       {/* Static scrim under the copy's zone — chosen per photograph. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 pointer-events-none hidden md:block"
+        className="bleed-scrim absolute inset-0 pointer-events-none hidden md:block"
         style={{
           background: top
-            ? 'linear-gradient(165deg, rgb(var(--ink-rgb) / 0.8) 0%, rgb(var(--ink-rgb) / 0.45) 32%, rgb(var(--ink-rgb) / 0) 60%)'
+            ? 'linear-gradient(165deg, rgb(var(--ink-rgb) / 0.85) 0%, rgb(var(--ink-rgb) / 0.74) 46%, rgb(var(--ink-rgb) / 0) 80%)'
             : 'linear-gradient(15deg, rgb(var(--ink-rgb) / 0.82) 0%, rgb(var(--ink-rgb) / 0.45) 34%, rgb(var(--ink-rgb) / 0) 62%)',
         }}
       />
-      <div className={`flex h-full flex-col px-gutter py-section-sm md:min-h-[100svh] ${top ? 'md:justify-start md:pt-[max(7.5rem,16svh)]' : 'md:justify-end'}`}>
+      <div className={`flex h-full flex-col px-gutter py-section-sm md:min-h-[100svh] md:short:pb-6 ${top ? 'md:justify-start md:pt-[max(7.5rem,16svh)] md:short:pt-20' : 'md:justify-end'}`}>
         <ChapterCopy chapter={chapter} titleId={titleId} large />
       </div>
     </>
@@ -119,7 +119,7 @@ function PlateImage({ chapter, eager }: { chapter: ChapterData; eager: boolean }
 function ChapterCopy({ chapter, titleId, large = false }: { chapter: ChapterData; titleId: string; large?: boolean }) {
   return (
     <div className={`chapter-copy text-paper ${large ? 'max-w-[34rem] md:max-w-[60rem]' : 'max-w-[34rem]'}`}>
-      <h3 id={titleId} className={`normal-case font-serif ${large ? 'text-[length:13vw] md:text-display-lg' : 'text-display'}`} style={{ letterSpacing: '-0.03em', lineHeight: 0.92 }}>
+      <h3 id={titleId} className={`normal-case font-serif ${large ? 'text-[length:13vw] md:text-[length:min(clamp(3.5rem,2rem+7vw,8.5rem),15svh)]' : 'text-display'}`} style={{ letterSpacing: '-0.03em', lineHeight: 0.92 }}>
         <a
           href={chapter.href}
           className="stretched-link"
@@ -139,15 +139,17 @@ function ChapterCopy({ chapter, titleId, large = false }: { chapter: ChapterData
           {chapter.subtitle}
         </p>
       )}
-      <dl className="chapter-fade mt-6 flex flex-wrap gap-x-8 gap-y-1 font-sans text-body-sm text-paper/70">
+      <dl className={`chapter-fade mt-6 flex flex-wrap gap-x-8 gap-y-1 font-sans text-body-sm ${large ? 'text-paper/90' : 'text-paper/70'}`}>
         <div>
           <dt className="sr-only">Discipline</dt>
           <dd>{chapter.category}</dd>
         </div>
-        <div>
-          <dt className="sr-only">{chapter.creditLabel}</dt>
-          <dd>{chapter.credit}</dd>
-        </div>
+        {chapter.credit && (
+          <div>
+            <dt className="sr-only">{chapter.creditLabel}</dt>
+            <dd>{chapter.credit}</dd>
+          </div>
+        )}
         <div>
           <dt className="sr-only">Year</dt>
           <dd>{chapter.year}</dd>
