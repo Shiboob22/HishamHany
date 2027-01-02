@@ -75,10 +75,11 @@ export default function Navigation() {
   // On home the header also takes the stage's dark roles (.stage-vars) while
   // it sits over the always-ink stage — the hero, the chapters, the portfolio button and
   // the Statement — so a light-theme visitor never gets ink type on ink.
-  // A case study's cover works the same way.
+  // A case study's cover works the same way. The open menu is page-coloured,
+  // so the header drops the stage roles until it closes (scroll is locked).
   useEffect(() => {
     const header = headerRef.current
-    if (!header) return
+    if (!header || open) return
     const stageEnd = isHome ? document.getElementById('about-section') : null
     const cover = document.querySelector('.cover-hold')
     let raf = 0
@@ -101,7 +102,7 @@ export default function Navigation() {
       if (raf) cancelAnimationFrame(raf)
       header.classList.remove('stage-vars', 'over-cover')
     }
-  }, [isHome, pathname])
+  }, [isHome, pathname, open])
 
   // Menu open/close animation
   useEffect(() => {
@@ -121,7 +122,8 @@ export default function Navigation() {
       lockScroll(true)
       // The page behind the dialog leaves the tab order and the a11y tree.
       document.querySelectorAll('main, footer').forEach((el) => el.setAttribute('inert', ''))
-      linksRef.current?.querySelector<HTMLElement>('a')?.focus()
+      menu.scrollTop = 0
+      linksRef.current?.querySelector<HTMLElement>('a')?.focus({ preventScroll: true })
     } else {
       gsap.to(menu, {
         opacity: 0,
@@ -216,18 +218,20 @@ export default function Navigation() {
         </div>
       </header>
 
-      {/* Fullscreen overlay menu */}
+      {/* Fullscreen overlay menu. Short windows scroll it; the clear top border
+          (not padding) keeps scrolled links from passing under the header. */}
       <div
         ref={menuRef}
         id={MENU_ID}
         role="dialog"
         aria-modal="true"
         aria-label="Menu"
-        className="fixed inset-0 z-menu bg-bg/95 hidden flex-col justify-between px-8 md:px-16 py-24"
+        data-lenis-prevent=""
+        className="fixed inset-0 z-menu bg-bg/95 hidden flex-col justify-between overflow-y-auto overscroll-contain border-t-[6rem] border-transparent px-8 md:px-16 pb-24"
       >
         {/* Background ambient */}
         <div
-          className="absolute inset-0 pointer-events-none"
+          className="fixed inset-0 pointer-events-none"
           style={{
             background: 'radial-gradient(ellipse 60% 60% at 80% 50%, rgb(var(--accent-rgb) / 0.10) 0%, transparent 70%)',
           }}
@@ -254,7 +258,7 @@ export default function Navigation() {
                     {num}
                   </span>
                   <span
-                    className={`font-serif text-[clamp(3rem,8vw,7rem)] transition-colors duration-swift uppercase ${
+                    className={`font-serif text-[clamp(3rem,min(8vw,20vh-6rem),7rem)] transition-colors duration-swift uppercase ${
                       active ? 'text-ember italic' : 'text-bone group-hover:text-silver'
                     }`}
                     style={{ fontWeight: 400, lineHeight: 1 }}

@@ -75,6 +75,26 @@ test.describe('Case-study page (magazine template)', () => {
     await expect(dialog).toBeHidden()
   })
 
+  test('Back closes an open photo and stays on the page', async ({ page }) => {
+    await page.goto('/portfolio')
+    await page.goto(`/work/${SLUG}`)
+    const frame = page.getByRole('button', { name: /open image 1 of/i })
+    const dialog = page.getByRole('dialog', { name: /gallery viewer/ })
+    await frame.click()
+    await page.keyboard.press('ArrowRight')
+    await page.goBack()
+    await expect(dialog).toBeHidden()
+    await expect(page).toHaveURL(new RegExp(`/work/${SLUG}$`))
+
+    // Closing any other way must not leave a spare Back press behind.
+    await frame.click()
+    await page.keyboard.press('Escape')
+    await expect(dialog).toBeHidden()
+    await expect.poll(() => page.evaluate(() => window.history.state?.lightbox)).toBeFalsy()
+    await page.goBack()
+    await expect(page).toHaveURL(/\/portfolio$/)
+  })
+
   test('shows related projects that link to other case studies', async ({ page }) => {
     await page.goto(`/work/${SLUG}`)
     await expect(page.getByText('Related Projects')).toBeVisible()
