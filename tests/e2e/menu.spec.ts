@@ -27,6 +27,30 @@ test.describe('Menu', () => {
     await expect(page.locator('main')).not.toHaveAttribute('inert', '')
   })
 
+  test('over a case study cover the header takes the menu colours while open', async ({ page }) => {
+    await page.goto('/work/mercedes-benz-gle-450-detail-study')
+    const header = page.locator('.site-header')
+    await expect(header).toHaveClass(/stage-vars/)
+    await page.getByRole('button', { name: 'Open menu' }).click({ timeout: 30_000 })
+    await expect(header).not.toHaveClass(/stage-vars/)
+    await page.keyboard.press('Escape')
+    await expect(header).toHaveClass(/stage-vars/)
+  })
+
+  test('every menu link fits a laptop, and a shorter window scrolls to them', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'sets its own desktop sizes')
+    await page.setViewportSize({ width: 1366, height: 768 })
+    await page.goto('/about')
+    await page.getByRole('button', { name: 'Open menu' }).click({ timeout: 30_000 })
+    const last = page.getByRole('dialog', { name: 'Menu' }).getByRole('link').last()
+    await expect(last).toBeInViewport({ ratio: 1 })
+    await page.setViewportSize({ width: 1024, height: 500 })
+    await expect(last).not.toBeInViewport({ ratio: 1 })
+    await page.mouse.move(500, 300)
+    await page.mouse.wheel(0, 1000)
+    await expect(last).toBeInViewport({ ratio: 1 })
+  })
+
   // The old close animation used to finish after the reopen and hide the menu
   // while the page behind it stayed inert.
   test('stays visible when reopened while it is still closing', async ({ page }) => {

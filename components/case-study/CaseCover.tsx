@@ -169,8 +169,9 @@ export default function CaseCover({ project, size, from = 0, x = 50 }: {
               {project.location ? ` · ${project.location}` : ''}
             </p>
           </div>
-          {/* 8.5: ADMINISTRATIVE, the longest word, in ems, so the mask never cuts it. */}
-          <div className="overflow-hidden mt-4">
+          {/* 8.5: ADMINISTRATIVE, the longest word, in ems, so the mask never cuts it.
+              Masks from below only, so an accent on a capital (É) is not cut off. */}
+          <div className="mt-4 [clip-path:inset(-2.5rem_0_0)]">
             <h1
               className="cover-line font-serif uppercase text-paper leading-[0.87] tracking-tight text-[length:max(9.5vw,min(2rem,10vw))] md:text-[length:min(11vw,10rem,20svh,calc((100vw-2*var(--gutter))/8.5))]"
               style={{ fontWeight: 400 }}

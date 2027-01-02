@@ -65,6 +65,8 @@ export const categories = ['All', 'Fashion', 'Automotive', 'Commercial', 'Editor
 
 function slugify(title: string): string {
   return title
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '') // é → e, so accents never cut a slug short
     .toLowerCase()
     .replace(/[—–]/g, '-')
     .replace(/&/g, 'and')
@@ -99,7 +101,7 @@ const raw: Omit<Project, 'slug'>[] = [
     location: 'Cairo',
     scope: 'Automotive Campaign',
     output: '27 selects + hero film',
-    description: 'El Koptan asked for the Mercedes-Benz GLE 450 to feel like an object of desire rather than inventory. The campaign was built entirely on detail: chrome badges catching light, tail lamps burning red against lacquered black, the precision of the interior. There are no wide establishing shots, so every frame becomes a portrait of engineering. A single sustained session delivered twenty-seven selects and a hero film.',
+    description: 'El Koptan asked for the Mercedes-Benz GLE 450 to feel like an object of desire rather than inventory. The campaign sets the car on a palm-lined street, then closes in on detail: chrome badges catching light, tail lamps burning red against black paint, the precision of the interior. A single sustained session delivered twenty-seven selects and a hero film.',
     image: '/images/Automotive/GLE-450/Hero_GLE450_car-004.JPG',
     aspect: 'landscape',
     featured: true,
@@ -357,6 +359,21 @@ const raw: Omit<Project, 'slug'>[] = [
     image: '/images/Events/Cairo%20theatre%20festival/CIFET_theatre-002.jpg',
     aspect: 'landscape',
   },
+  {
+    id: 20,
+    title: 'Maré Social',
+    subtitle: 'Restaurant and Bar',
+    category: 'Commercial',
+    year: '2023',
+    client: 'Maré Social',
+    location: 'Cairo',
+    scope: 'Restaurant Photography',
+    output: '12 selects',
+    description: 'Maré Social is a restaurant and bar in Cairo. The set covers its rooms after dark: brick arches, pendant lamps hung low over laid tables, the open kitchen at work, a Christmas tree lit beside the palms. At the bar the camera moves in close, to hazelnuts, almonds and walnuts in martini glasses and the condensation on a bottle of lemon water. Twelve selects make up the series.',
+    image: '/images/Mare%20social/Mare_social-001.jpg',
+    aspect: 'landscape',
+    featured: true,
+  },
 ]
 
 /**
@@ -369,8 +386,8 @@ const raw: Omit<Project, 'slug'>[] = [
 const EDITORIAL: Record<string, ProjectEditorial> = {
   'mercedes-benz-gle-450-detail-study': {
     overview: [
-      'A close-study automotive campaign built entirely on detail — light catching chrome badges, tail lamps burning red against lacquered black, the tactile precision of a luxury interior. No wide establishing shots. Every frame is a portrait of engineering.',
-      'The commission came from El Koptan, and the brief was simple to say and hard to do: make inventory feel like desire. The answer was to photograph the GLE the way a watchmaker is photographed — at the distance where craft becomes visible.',
+      'An automotive campaign built on detail: light catching chrome badges, tail lamps burning red against black paint, the leather and metal of the cabin. A few frames show the car on a palm-lined street. The rest move in close.',
+      'The commission came from El Koptan, and the brief was simple to say and hard to do: make inventory feel like desire. The answer was to photograph the GLE the way a watch is photographed — at the distance where craft becomes visible.',
     ],
     objectives: [
       'Position the GLE 450 as an object of desire, not inventory',
@@ -378,9 +395,9 @@ const EDITORIAL: Record<string, ProjectEditorial> = {
       'Lead the rollout with a hero film cut from the same visual language',
     ],
     direction:
-      'Darkness as the stage, light as the subject. The palette holds to black, chrome, and signal red; each frame isolates one engineering decision and lets it carry the composition. The series reads in sequence — badge, lamp, stitch, line — like turning the pages of a specification written in light.',
+      'Daylight on black paint. The palette holds to black, chrome and signal red, with the green of the street caught in the bodywork. Each close frame isolates one engineering decision and lets it carry the composition: badge, lamp, stitch, line.',
     approach:
-      'A controlled studio-style production applied to a full-size vehicle: incremental lighting passes over the body panels, long exposures for the lamp signatures, macro work through the cabin. Twenty-seven selects and a hero film were delivered from a single sustained session.',
+      'The GLE was photographed outdoors on a tree-lined street. From the full car the camera moves in: grille and star, lamp signatures, AMG wheels, then the cabin, down to the vents and the stitching on the dash. Twenty-seven selects and a hero film were delivered from a single sustained session.',
     features: ['mercedes-logo-3d'],
     related: ['volkswagen-jetta-showroom-campaign', 'glide-electric-scooter-launch', 'seat-ibiza-dealer-campaign'],
   },

@@ -52,6 +52,11 @@ export const scenes: Record<string, Scene> = {
   'hands-of-clay-documentary-essay': {
     kind: 'push', frames: ['-006', '-005', '-009'], through: [[37, 35], [80, 69], [80, 50]], opening: '50% 50% 50% 50%', coverX: 90,
   },
+
+  // Restaurant: in through the brick arches, from one room to the next.
+  'mare-social-restaurant-and-bar': {
+    kind: 'push', frames: ['-002', '-003', '-004'], through: [[39, 62], [84, 60], [30, 50]], opening: '50% 50% 0% 0%', coverX: 33,
+  },
 }
 
 /** The scene's photos, picked out of the project's image URLs. */

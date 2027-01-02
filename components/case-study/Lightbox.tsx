@@ -28,7 +28,8 @@ interface LightboxProps {
  * The one fullscreen viewer for every gallery (case-study spreads and colour
  * studies): modal dialog semantics, Escape/arrow keys, a Tab loop that stays
  * inside, focus returned to the frame that opened it, and the page (Lenis
- * included) locked underneath.
+ * included) locked underneath. It holds a history entry while open, so Back
+ * closes the photo instead of leaving the page.
  */
 export default function Lightbox({ images, open, title, label, onClose, onNavigate }: LightboxProps) {
   const dialogRef = useRef<HTMLDivElement>(null)
@@ -108,13 +109,16 @@ export default function Lightbox({ images, open, title, label, onClose, onNaviga
   )
 
   // Open/close lifecycle: remember who opened us, take focus, lock the page;
-  // give focus back and unlock on the way out.
+  // give focus back and unlock on the way out. Back has already dropped our
+  // history entry; any other way of closing drops it here.
   useEffect(() => {
     if (!isOpen) return
     const opener = document.activeElement as HTMLElement | null
     closeRef.current?.focus()
     lockScroll(true)
+    window.history.pushState({ lightbox: true }, '')
     return () => {
+      if (window.history.state?.lightbox) window.history.back()
       if (leaving.current) window.clearTimeout(leaving.current.timer)
       leaving.current = null
       lockScroll(false)
@@ -143,7 +147,11 @@ export default function Lightbox({ images, open, title, label, onClose, onNaviga
       }
     }
     document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
+    window.addEventListener('popstate', onClose)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      window.removeEventListener('popstate', onClose)
+    }
   }, [isOpen, onClose, turn])
 
   const idx = isOpen ? open! : shown
