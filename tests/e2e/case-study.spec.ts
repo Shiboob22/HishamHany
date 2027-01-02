@@ -44,6 +44,26 @@ test.describe('Case-study page (magazine template)', () => {
     await expect(cells).toHaveCount(0)
   })
 
+  test.describe('with smooth scroll', () => {
+    test.use({ contextOptions: { reducedMotion: 'no-preference' } })
+    test('closing the contact sheet returns to where the reader was', async ({ page }) => {
+      await page.goto('/work/mercedes-benz-gle-450-detail-study')
+      await expect(page.locator('html')).toHaveClass(/lenis/)
+      const last = page.getByRole('button', { name: /^Open image \d+ of/ }).last()
+      await last.scrollIntoViewIfNeeded()
+      await page.waitForTimeout(500) // let the scroll settle
+      const before = await page.evaluate(() => window.scrollY)
+      expect(before).toBeGreaterThan(10_000)
+      const pill = page.getByRole('button', { name: 'Contact sheet' })
+      await pill.click()
+      await expect(pill).toHaveAttribute('aria-pressed', 'true')
+      await page.waitForTimeout(1500)
+      await pill.click()
+      await expect(pill).toHaveAttribute('aria-pressed', 'false')
+      await expect.poll(async () => Math.abs((await page.evaluate(() => window.scrollY)) - before)).toBeLessThan(50)
+    })
+  })
+
   test('opens and closes the spread lightbox via keyboard', async ({ page }) => {
     await page.goto(`/work/${SLUG}`)
     await page.getByRole('button', { name: /open image \d+ of/i }).first().click()

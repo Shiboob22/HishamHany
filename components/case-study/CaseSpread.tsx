@@ -111,8 +111,11 @@ export default function CaseSpread({ images, title, scene }: {
       flushSync(() => setSheet(!sheet))
       const y = sheet ? savedY.current : root.getBoundingClientRect().top + window.scrollY
       const lenis = getLenis()
-      if (lenis) lenis.scrollTo(y, { immediate: true, force: true })
-      else window.scrollTo(0, y)
+      if (lenis) {
+        // The layout just changed height; without this Lenis clamps to the old one.
+        lenis.resize()
+        lenis.scrollTo(y, { immediate: true, force: true })
+      } else window.scrollTo(0, y)
       // Only twins that land on screen glide; the rest fade with the page.
       const to = sheet ? spreadRef.current : sheetRef.current
       visible.forEach((el) => {
@@ -178,7 +181,7 @@ export default function CaseSpread({ images, title, scene }: {
           type="button"
           onClick={() => setOpen(index)}
           aria-label={`Open image ${index + 1} of ${images.length} — ${title}`}
-          className="block w-full cursor-zoom-in"
+          className="frame-open block w-full cursor-zoom-in"
           data-cursor="Expand"
         >
           <Image
@@ -188,7 +191,7 @@ export default function CaseSpread({ images, title, scene }: {
             height={img.h}
             sizes={sizes}
             quality={90}
-            className="block w-full h-auto transition-opacity duration-300 [@media(hover:hover)]:opacity-80 [@media(hover:hover)]:hover:opacity-100"
+            className="block w-full h-auto"
           />
         </button>
       </figure>
@@ -216,7 +219,7 @@ export default function CaseSpread({ images, title, scene }: {
           type="button"
           onClick={() => setOpen(index)}
           aria-label={`Open image ${index + 1} of ${images.length} — ${title}`}
-          className="block h-full w-full cursor-zoom-in"
+          className="frame-open block h-full w-full cursor-zoom-in"
           data-cursor="Expand"
         >
           <Image
@@ -226,7 +229,7 @@ export default function CaseSpread({ images, title, scene }: {
             height={img.h}
             sizes={sizes}
             quality={90}
-            className="block h-full w-full object-cover transition-opacity duration-300 [@media(hover:hover)]:opacity-80 [@media(hover:hover)]:hover:opacity-100"
+            className="block h-full w-full object-cover"
           />
         </button>
       </figure>

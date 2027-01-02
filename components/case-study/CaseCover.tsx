@@ -139,12 +139,12 @@ export default function CaseCover({ project, size, from = 0, x = 50 }: {
               style={{ objectPosition: `${x}% 50%` }}
             />
           </div>
-          {/* Cinematic scrim — keeps the ink title block readable on any frame */}
+          {/* Cinematic scrim — keeps the title block and the header readable on any frame */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(to top, rgb(var(--ink-rgb) / 0.82) 0%, rgb(var(--ink-rgb) / 0.25) 42%, rgb(var(--ink-rgb) / 0.12) 100%)',
+                'linear-gradient(to bottom, rgb(var(--ink-rgb) / 0.72) 0, rgb(var(--ink-rgb) / 0.6) 4.5rem, rgb(var(--ink-rgb) / 0) 13rem), linear-gradient(to top, rgb(var(--ink-rgb) / 0.82) 0%, rgb(var(--ink-rgb) / 0.25) 42%, rgb(var(--ink-rgb) / 0.12) 100%)',
             }}
           />
         </div>

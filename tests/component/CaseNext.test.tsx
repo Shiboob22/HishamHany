@@ -12,16 +12,17 @@ const next = projects[1]
 
 // Case studies are where a buyer decides; each one should end with a direct,
 // pre-scoped way to start a project of the same kind.
-describe('CaseNext commission line', () => {
+describe('CaseNext commission block', () => {
   it('links to the contact form pre-scoped to the case study category', () => {
     render(<CaseNext related={[]} next={next} category="Automotive" />)
-    const link = screen.getByRole('link', { name: /commission an automotive production/i })
-    expect(link).toHaveAttribute('href', '/contact?project=Automotive')
+    expect(screen.getByRole('heading', { name: 'Commission an automotive production' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Send a brief' })).toHaveAttribute('href', '/contact?project=Automotive')
   })
 
   it('uses "a" before consonant categories', () => {
     render(<CaseNext related={[]} next={next} category="Fashion" />)
-    expect(screen.getByRole('link', { name: /commission a fashion production/i })).toHaveAttribute(
+    expect(screen.getByRole('heading', { name: 'Commission a fashion production' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Send a brief' })).toHaveAttribute(
       'href',
       '/contact?project=Fashion'
     )

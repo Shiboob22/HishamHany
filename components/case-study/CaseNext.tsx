@@ -10,7 +10,7 @@ import { useScrollReveal } from '@/hooks/useScrollReveal'
 import { useTilt } from '@/hooks/useTilt'
 
 /**
- * Case-study closer: three related projects as editorial cards, then a
+ * Case-study closer: the brief, then three related projects as editorial cards, then a
  * full-width invitation into the next project with its cover as the stage.
  * The next cover peeks in and settles as this section scrolls into view — a
  * plain scrub tied to the section's own entrance, no pin — so the handoff
@@ -55,6 +55,21 @@ export default function CaseNext({
 
   return (
     <>
+      {/* Commission — the direct route from this work to a project like it. */}
+      {category && (
+        <section className="px-6 md:px-12 py-section-sm section-rule flex flex-wrap items-center justify-between gap-x-12 gap-y-10">
+          <h2 className="font-serif text-display-sm text-fg max-w-[16ch] text-balance" style={{ fontWeight: 300 }}>
+            Commission {/^[aeiou]/i.test(category) ? 'an' : 'a'} <em className="italic text-accent">{category.toLowerCase()}</em> production
+          </h2>
+          <Link
+            href={`/contact?project=${encodeURIComponent(category)}`}
+            className="btn-fill btn-cta btn-cta--lg bg-fg text-[0.75rem] text-bg"
+          >
+            Send a brief
+          </Link>
+        </section>
+      )}
+
       {related.length > 0 && (
         <section className="px-6 md:px-12 py-section-sm section-rule">
           <p className="eyebrow mb-12">Related Projects</p>
@@ -63,19 +78,6 @@ export default function CaseNext({
               <RelatedCard key={p.slug} project={p} />
             ))}
           </div>
-        </section>
-      )}
-
-      {/* Commission — the direct route from this work to a project like it. */}
-      {category && (
-        <section className="px-6 md:px-12 py-stack section-rule flex flex-wrap items-baseline justify-between gap-4">
-          <p className="eyebrow">Commission</p>
-          <Link
-            href={`/contact?project=${encodeURIComponent(category)}`}
-            className="link-underline font-sans text-label-sm uppercase text-accent hover:text-fg transition-colors duration-300"
-          >
-            Commission {/^[aeiou]/i.test(category) ? 'an' : 'a'} {category.toLowerCase()} production →
-          </Link>
         </section>
       )}
 

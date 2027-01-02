@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import type { Project } from '@/lib/projects'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
 
@@ -30,6 +31,9 @@ export default function CaseOverview({ project }: { project: Project }) {
               {text}
             </p>
           ))}
+          <Link href={`/contact?project=${encodeURIComponent(project.category)}`} className="btn-fill btn-cta mt-12 text-[0.75rem]">
+            Send a brief
+          </Link>
         </div>
 
         {objectives.length > 0 && (

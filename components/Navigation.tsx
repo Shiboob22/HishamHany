@@ -75,17 +75,21 @@ export default function Navigation() {
   // On home the header also takes the stage's dark roles (.stage-vars) while
   // it sits over the always-ink stage — the hero, the chapters, the portfolio button and
   // the Statement — so a light-theme visitor never gets ink type on ink.
+  // A case study's cover works the same way.
   useEffect(() => {
     const header = headerRef.current
     if (!header) return
     const stageEnd = isHome ? document.getElementById('about-section') : null
+    const cover = document.querySelector('.cover-hold')
     let raf = 0
     const update = () => {
       raf = 0
       const p = Math.min(1, Math.max(0, (window.scrollY - 80) / 120))
       header.style.setProperty('--nav-p', p.toFixed(3))
       header.toggleAttribute('data-scrolled', p > 0)
-      header.classList.toggle('stage-vars', !!stageEnd && stageEnd.getBoundingClientRect().top > header.offsetHeight)
+      const overCover = !!cover && cover.getBoundingClientRect().bottom > header.offsetHeight
+      header.classList.toggle('over-cover', overCover)
+      header.classList.toggle('stage-vars', overCover || (!!stageEnd && stageEnd.getBoundingClientRect().top > header.offsetHeight))
     }
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update)
@@ -95,9 +99,9 @@ export default function Navigation() {
     return () => {
       window.removeEventListener('scroll', onScroll)
       if (raf) cancelAnimationFrame(raf)
-      header.classList.remove('stage-vars')
+      header.classList.remove('stage-vars', 'over-cover')
     }
-  }, [isHome])
+  }, [isHome, pathname])
 
   // Menu open/close animation
   useEffect(() => {
